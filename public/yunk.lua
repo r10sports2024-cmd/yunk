@@ -35864,24 +35864,15 @@ end end local function copiedBefore()local ok,v=pcall(function()return isfile(
 STATE_FILE)and readfile(STATE_FILE)or''end)return ok and type(v)=='string'and v:
 find('discord=1',1,true)~=nil end local function rememberCopied()pcall(function(
 )if not isfolder('Yunk')then makefolder('Yunk')end writefile(STATE_FILE,
-'discord=1')end)end local function openInApp()task.spawn(function()pcall(
-function()local req=(syn and syn.request)or(http and http.request)or
-http_request or request if type(req)~='function'then return end req({Url=
-'http://127.0.0.1:6463/rpc?v=1',Method='POST',Headers={['Content-Type']=
-'application/json',['Origin']='https://discord.com'},Body=hs:JSONEncode({cmd=
-'INVITE_BROWSER',args={code=INVITE},nonce=hs:GenerateGUID(false)})})end)end)end
-local function openPlus()if _G._nv_setWrapVisible then pcall(_G.
-_nv_setWrapVisible,true)end task.delay(0.08,function()if type(_nvL.setActiveTab)
-=='function'then pcall(_nvL.setActiveTab,7,true)end end)end local SPEC={{key=
-'discord',icon='discord',btnIcon='copy',chip='Discord',bg=Color3.fromRGB(26,30,
-66),fg=Color3.fromRGB(122,138,255),title='Join our Discord',sub=
-'Giveaways, early updates and help',btn='Copy invite',doneBtn='Copied',doneSub=
-'Invite copied, paste it in Discord'},{key='plus',icon='sparkle',btnIcon=
-'sparkle',chip='Plus',bg=Color3.fromRGB(38,28,62),fg=Color3.fromRGB(168,120,255)
-,title='Yunk Plus',sub='Exclusive commands, perks and early features',btn=
-'Get Plus',doneBtn='Link copied',doneSub='Open yunk.pro/purchase'},{key='tags',
-icon='verified',btnIcon='link',chip='Nametags',bg=Color3.fromRGB(56,46,12),fg=
-Color3.fromRGB(245,197,66),title='Custom nametags',sub=
+'discord=1')end)end local function openPlus()if _G._nv_setWrapVisible then
+pcall(_G._nv_setWrapVisible,true)end task.delay(0.08,function()if type(_nvL.
+setActiveTab)=='function'then pcall(_nvL.setActiveTab,7,true)end end)end local
+SPEC={{key='plus',icon='sparkle',btnIcon='sparkle',chip='Plus',bg=Color3.
+fromRGB(38,28,62),fg=Color3.fromRGB(168,120,255),title='Yunk Plus',sub=
+'Exclusive commands, perks and early features',btn='Get Plus',doneBtn=
+'Link copied',doneSub='Open yunk.pro/purchase'},{key='tags',icon='verified',
+btnIcon='link',chip='Nametags',bg=Color3.fromRGB(56,46,12),fg=Color3.fromRGB(245
+,197,66),title='Custom nametags',sub=
 'Stand out in every server with your own tag',btn='Get a tag',doneBtn=
 'Link copied',doneSub='Open yunk.pro/purchase'}}function M.bottom()local f=_G.
 _nv_islandBottom if type(f)~='function'then return nil end local ok,v=pcall(f)
@@ -35964,13 +35955,12 @@ vw=1280 end local w=math.clamp(66+cw+18+pw+14,300,math.min(480,vw-24))w=2*math.
 floor(w/2+0.5)s.w=w local room=math.max(40,w-66-18-pw-14)s.titleL.Size=UDim2.
 fromOffset(room,18)s.subL.Size=UDim2.fromOffset(room,16)s.pillText.Text=text s.
 pillText.Size=UDim2.fromOffset(pw-32,32)return pw end function P.act(s)P.hold=os
-.clock()+3 if s.key=='discord'then copy(DISCORD)openInApp()rememberCopied()else
-copy(PURCHASE)end if s.done then return end s.done,s.subNow=true,s.doneSub s.
-subL.Text=s.doneSub if _G._nv_lazyFluent then _G._nv_lazyFluent(s.pillIcon,
-'check')end tw(s.pill,0.35,{Size=UDim2.fromOffset(P.layout(s),32)})end function
-P.body(s)if s.key=='plus'then P.hold=os.clock()+3 openPlus()else P.act(s)end end
-function P.show(k)local old,s=slides[P.i],slides[k]if not s or old==s then
-return end P.i,P.t=k,0 if old then local L=old.layer tw(L,0.18,{
+.clock()+3 copy(PURCHASE)if s.done then return end s.done,s.subNow=true,s.
+doneSub s.subL.Text=s.doneSub if _G._nv_lazyFluent then _G._nv_lazyFluent(s.
+pillIcon,'check')end tw(s.pill,0.35,{Size=UDim2.fromOffset(P.layout(s),32)})end
+function P.body(s)if s.key=='plus'then P.hold=os.clock()+3 openPlus()else P.act(
+s)end end function P.show(k)local old,s=slides[P.i],slides[k]if not s or old==s
+then return end P.i,P.t=k,0 if old then local L=old.layer tw(L,0.18,{
 GroupTransparency=1,Position=UDim2.fromOffset(0,-6)},Enum.EasingStyle.Quad)task.
 delay(0.2,function()if slides[P.i]~=old then L.Visible=false end end)end s.pill.
 Size=UDim2.fromOffset(P.layout(s),32)local L=s.layer L.Visible=true L.
@@ -38219,110 +38209,101 @@ _nv_collapsePill()then return end if(homeOverlay and homeOverlay.Visible)then if
 (homeOverlay and homeOverlay.Visible)then _nvL.closeHomeOverlay()end else _nvL.
 isOpen=false if _G._nv_setWrapVisible then _G._nv_setWrapVisible(false)end if
 _isMobile then _fabIcon.ImageColor3=Color3.fromRGB(255,255,255)end _G.
-_nv_openHint()end end end)task.spawn(function()local INVITE_CODE=
-'prismsoftworks'local FLAG_FILE='Yunk/discord_invited.txt'if not(isfile and
-isfile(FLAG_FILE))then pcall(function()if not isfolder('Yunk')then makefolder(
-'Yunk')end writefile(FLAG_FILE,'1')local hs=game:GetService('HttpService')local
-request=(syn and syn.request)or(http and http.request)or http_request or request
-if request then request({Url='http://127.0.0.1:6463/rpc?v=1',Method='POST',
-Headers={['Content-Type']='application/json',['Origin']='https://discord.com'},
-Body=hs:JSONEncode({cmd='INVITE_BROWSER',args={code=INVITE_CODE},nonce=hs:
-GenerateGUID(false)})})end end)end end)local function saveBinds()pcall(function(
-)local hs=game:GetService('HttpService')if not isfolder('Yunk')then makefolder(
-'Yunk')end writefile('Yunk/binds.json',hs:JSONEncode(_nvL._nv_binds))end)end
-_nvL.chordSame={LeftShift={'LeftShift','RightShift'},RightShift={'LeftShift',
-'RightShift'},LeftControl={'LeftControl','RightControl'},RightControl={
-'LeftControl','RightControl'},LeftAlt={'LeftAlt','RightAlt'},RightAlt={'LeftAlt'
-,'RightAlt'},LeftMeta={'LeftMeta','RightMeta','LeftSuper','RightSuper'},
-RightMeta={'LeftMeta','RightMeta','LeftSuper','RightSuper'},LeftSuper={
-'LeftMeta','RightMeta','LeftSuper','RightSuper'},RightSuper={'LeftMeta',
-'RightMeta','LeftSuper','RightSuper'}}function _nvL.chordFor(keyName)local binds
-=_nvL._nv_binds for _,held in userInputService:GetKeysPressed()do local name=
-held.KeyCode.Name if name~=keyName then for _,other in _nvL.chordSame[name]or{
-name}do local cmd=binds[other..'+'..keyName]or binds[keyName..'+'..other]if cmd
-then return cmd end end end end return nil end function _nvL.sameKey(a,b)if a==b
-then return true end for _,name in _nvL.chordSame[a]or{}do if name==b then
-return true end end return false end function _nvL.keyInChord(bound,keyName)
-local a,b=tostring(bound):match('^(.-)%+(.+)$')return a~=nil and(_nvL.sameKey(a,
-keyName)or _nvL.sameKey(b,keyName))end function _nvL.chordMatches(bound,keyName)
-local a,b=tostring(bound):match('^(.-)%+(.+)$')if not a then return false end
-local other if _nvL.sameKey(a,keyName)then other=b elseif _nvL.sameKey(b,keyName
-)then other=a else return false end for _,held in userInputService:
-GetKeysPressed()do if _nvL.sameKey(other,held.KeyCode.Name)then return true end
-end return false end _nvL.keyWords={LeftMeta='Cmd',RightMeta='Cmd',LeftSuper=
-'Cmd',RightSuper='Cmd',LeftShift='Shift',RightShift='Shift',LeftControl='Ctrl',
-RightControl='Ctrl',LeftAlt='Alt',RightAlt='Alt',Return='Enter'}_G._nv_keyLabel=
-function(key)local parts={}for part in tostring(key):gmatch('[^+]+')do parts[#
-parts+1]=_nvL.keyWords[part]or part end return table.concat(parts,' ')end
-local function saveAutoExec()pcall(function()local hs=game:GetService(
-'HttpService')if not isfolder('Yunk')then makefolder('Yunk')end writefile(
-'Yunk/autoexecute.json',hs:JSONEncode(_nvL._nv_autoexec))end)end
-userInputService.InputBegan:Connect(function(inp,gp)if gp then return end if
-_nvL.keybindListening then return end if inp.UserInputType~=Enum.UserInputType.
-Keyboard then return end if userInputService:GetFocusedTextBox()then return end
-if _G._nv_bindsEnabled==false then return end local keyName=inp.KeyCode.Name
-local cmd=_nvL.chordFor(keyName)or _nvL._nv_binds[keyName]if not cmd then return
-end task.spawn(function()if type(_G._nvFireBoundCmd)=='function'then pcall(_G.
-_nvFireBoundCmd,cmd)elseif _G._nv_execCmd then pcall(_G._nv_execCmd,cmd,false)
-end end)end)_nvL.activeIndex=0 contentArea.Visible=false do
-__DARKLUA_BUNDLE_MODULES.w()({_genv=_genv,createInstance=createInstance,sg=sg})
-end if _G._nv_ls_setstage then _G._nv_ls_setstage('Loading resources..')elseif
-_G._nv_ls_status then _G._nv_ls_status.Text='Loading resources..'end _G.
-_nvDiscordHoldUi=false _G._nv_bootHold=true _nvL.isOpen=false _nvL._sidebarReady
-=true _G._nv_bootPulse=os.clock()if _isMobile then _fab.Visible=false end task.
-wait()do __DARKLUA_BUNDLE_MODULES.x()({C=C,_nvL=_nvL,createInstance=
-createInstance,tweenService=tweenService})end local function _nvMakeSliderSwitch
-(parent,default,zindex,layout)layout=type(layout)=='table'and layout or{}local
-set,track=_G._nv_switch(parent,default,{z=zindex or 14,anchor=layout.anchor,
-position=layout.position,name='SwitchTrack'})local visualOn=default and true or
-false return function(active,animated)active=active and true or false if
-visualOn==active then return end visualOn=active set(active,animated)end,track
-end local function makeToggle(parent,yOffset,label,default,callback,showDiv)
-local row=createInstance('Frame',{Parent=parent,BackgroundTransparency=1,
-Position=UDim2.new(0,0,0,yOffset),Size=UDim2.new(1,0,0,36),ZIndex=13})local lbl=
-createInstance('TextLabel',{Parent=row,BackgroundTransparency=1,AnchorPoint=
-Vector2.new(0,0.5),Position=UDim2.new(0,14,0.5,0),Size=UDim2.new(0.6,-18,1,0),
-Font=font,TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=
-Enum.TextYAlignment.Center,TextColor3=C.TEXT,Text=label,ZIndex=14})local
-setSwitch=_nvMakeSliderSwitch(row,default,14)local btn=createInstance(
-'TextButton',{Parent=row,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=
-'',ZIndex=16})local div=createInstance('Frame',{Parent=row,BackgroundColor3=C.
-DIV,BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,14,1,-1)
-,Size=UDim2.new(1,-28,0,1),Visible=false,BackgroundTransparency=0,ZIndex=14})
-local active=default btn.MouseButton1Click:Connect(function()active=not active
-setSwitch(active,true)if callback then callback(active)end end)if callback then
-task.spawn(callback,default)end return div end do end function _G._nv_pageHeader
-(panel,title,subtitle)local artwork=type(_genv.YunkArtwork)=='table'and _genv.
-YunkArtwork[title]local header=artwork and _G._nv_mountArtwork(panel,title,UDim2
-.fromOffset(0,0),UDim2.new(1,0,0,128),12)or createInstance('Frame',{Parent=panel
-})header.Name='Header'header.BackgroundTransparency=1 header.BorderSizePixel=0
-header.Size=UDim2.new(1,0,0,66)header.ZIndex=12 local name=createInstance(
-'TextLabel',{Parent=header,Name='Title',BackgroundTransparency=1,Position=UDim2.
-fromOffset(14,9),Size=UDim2.new(1,-28,0,28),Font=Enum.Font.GothamBold,TextSize=
-23,TextColor3=C.TEXT,TextXAlignment=Enum.TextXAlignment.Left,Text=title,ZIndex=
-14})local sub=createInstance('TextLabel',{Parent=header,Name='Subtitle',
-BackgroundTransparency=1,Position=UDim2.fromOffset(14,39),Size=UDim2.new(1,-28,0
-,18),Font=Enum.Font.GothamMedium,TextSize=12,TextColor3=C.SUB,TextXAlignment=
-Enum.TextXAlignment.Left,Text=subtitle or'',ZIndex=14})return header,sub end
-function _G._nv_pressable(item,amount)if not item:IsA('GuiButton')or item:
-GetAttribute('NoPress')or item:GetAttribute('NvPress')or item:
-FindFirstChildOfClass('UIScale')then return end item:SetAttribute('NvPress',true
-)local scale,tint local down=false local function hasText()if item:IsA(
-'TextButton')and item.Text~=''then return true end for _,d in item:
-GetDescendants()do if(d:IsA('TextLabel')or d:IsA('TextButton')or d:IsA('TextBox'
-))and d.Name~='NvGlyph'and d.Visible and d.Text~=''then return true end end
-return false end item.MouseButton1Down:Connect(function()down=true if hasText()
-then if not tint then local holder=item:FindFirstChild('Press')or
-createInstance('Folder',{Parent=item,Name='Press'})tint=createInstance('Frame',{
-Parent=holder,Name='PressTint',BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=
-false,ZIndex=item.ZIndex})tint:SetAttribute('NvNoTone',true)local corner=item:
-FindFirstChildOfClass('UICorner')if not corner then for _,ch in item:
-GetChildren()do if ch:IsA('GuiObject')and ch.Size.X.Scale==1 and ch.Size.Y.Scale
-==1 then corner=ch:FindFirstChildOfClass('UICorner')if corner then break end end
-end end createInstance('UICorner',{Parent=tint,CornerRadius=corner and corner.
-CornerRadius or UDim.new(0,8)})end tween(tint,TweenInfo.new(0.08,Enum.
-EasingStyle.Quad,Enum.EasingDirection.Out),{BackgroundTransparency=0.93})return
+_nv_openHint()end end end)local function saveBinds()pcall(function()local hs=
+game:GetService('HttpService')if not isfolder('Yunk')then makefolder('Yunk')end
+writefile('Yunk/binds.json',hs:JSONEncode(_nvL._nv_binds))end)end _nvL.chordSame
+={LeftShift={'LeftShift','RightShift'},RightShift={'LeftShift','RightShift'},
+LeftControl={'LeftControl','RightControl'},RightControl={'LeftControl',
+'RightControl'},LeftAlt={'LeftAlt','RightAlt'},RightAlt={'LeftAlt','RightAlt'},
+LeftMeta={'LeftMeta','RightMeta','LeftSuper','RightSuper'},RightMeta={'LeftMeta'
+,'RightMeta','LeftSuper','RightSuper'},LeftSuper={'LeftMeta','RightMeta',
+'LeftSuper','RightSuper'},RightSuper={'LeftMeta','RightMeta','LeftSuper',
+'RightSuper'}}function _nvL.chordFor(keyName)local binds=_nvL._nv_binds for _,
+held in userInputService:GetKeysPressed()do local name=held.KeyCode.Name if name
+~=keyName then for _,other in _nvL.chordSame[name]or{name}do local cmd=binds[
+other..'+'..keyName]or binds[keyName..'+'..other]if cmd then return cmd end end
+end end return nil end function _nvL.sameKey(a,b)if a==b then return true end
+for _,name in _nvL.chordSame[a]or{}do if name==b then return true end end return
+false end function _nvL.keyInChord(bound,keyName)local a,b=tostring(bound):
+match('^(.-)%+(.+)$')return a~=nil and(_nvL.sameKey(a,keyName)or _nvL.sameKey(b,
+keyName))end function _nvL.chordMatches(bound,keyName)local a,b=tostring(bound):
+match('^(.-)%+(.+)$')if not a then return false end local other if _nvL.sameKey(
+a,keyName)then other=b elseif _nvL.sameKey(b,keyName)then other=a else return
+false end for _,held in userInputService:GetKeysPressed()do if _nvL.sameKey(
+other,held.KeyCode.Name)then return true end end return false end _nvL.keyWords=
+{LeftMeta='Cmd',RightMeta='Cmd',LeftSuper='Cmd',RightSuper='Cmd',LeftShift=
+'Shift',RightShift='Shift',LeftControl='Ctrl',RightControl='Ctrl',LeftAlt='Alt',
+RightAlt='Alt',Return='Enter'}_G._nv_keyLabel=function(key)local parts={}for
+part in tostring(key):gmatch('[^+]+')do parts[#parts+1]=_nvL.keyWords[part]or
+part end return table.concat(parts,' ')end local function saveAutoExec()pcall(
+function()local hs=game:GetService('HttpService')if not isfolder('Yunk')then
+makefolder('Yunk')end writefile('Yunk/autoexecute.json',hs:JSONEncode(_nvL.
+_nv_autoexec))end)end userInputService.InputBegan:Connect(function(inp,gp)if gp
+then return end if _nvL.keybindListening then return end if inp.UserInputType~=
+Enum.UserInputType.Keyboard then return end if userInputService:
+GetFocusedTextBox()then return end if _G._nv_bindsEnabled==false then return end
+local keyName=inp.KeyCode.Name local cmd=_nvL.chordFor(keyName)or _nvL._nv_binds
+[keyName]if not cmd then return end task.spawn(function()if type(_G.
+_nvFireBoundCmd)=='function'then pcall(_G._nvFireBoundCmd,cmd)elseif _G.
+_nv_execCmd then pcall(_G._nv_execCmd,cmd,false)end end)end)_nvL.activeIndex=0
+contentArea.Visible=false do __DARKLUA_BUNDLE_MODULES.w()({_genv=_genv,
+createInstance=createInstance,sg=sg})end if _G._nv_ls_setstage then _G.
+_nv_ls_setstage('Loading resources..')elseif _G._nv_ls_status then _G.
+_nv_ls_status.Text='Loading resources..'end _G._nvDiscordHoldUi=false _G.
+_nv_bootHold=true _nvL.isOpen=false _nvL._sidebarReady=true _G._nv_bootPulse=os.
+clock()if _isMobile then _fab.Visible=false end task.wait()do
+__DARKLUA_BUNDLE_MODULES.x()({C=C,_nvL=_nvL,createInstance=createInstance,
+tweenService=tweenService})end local function _nvMakeSliderSwitch(parent,default
+,zindex,layout)layout=type(layout)=='table'and layout or{}local set,track=_G.
+_nv_switch(parent,default,{z=zindex or 14,anchor=layout.anchor,position=layout.
+position,name='SwitchTrack'})local visualOn=default and true or false return
+function(active,animated)active=active and true or false if visualOn==active
+then return end visualOn=active set(active,animated)end,track end local function
+makeToggle(parent,yOffset,label,default,callback,showDiv)local row=
+createInstance('Frame',{Parent=parent,BackgroundTransparency=1,Position=UDim2.
+new(0,0,0,yOffset),Size=UDim2.new(1,0,0,36),ZIndex=13})local lbl=createInstance(
+'TextLabel',{Parent=row,BackgroundTransparency=1,AnchorPoint=Vector2.new(0,0.5),
+Position=UDim2.new(0,14,0.5,0),Size=UDim2.new(0.6,-18,1,0),Font=font,TextSize=13
+,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.
+Center,TextColor3=C.TEXT,Text=label,ZIndex=14})local setSwitch=
+_nvMakeSliderSwitch(row,default,14)local btn=createInstance('TextButton',{Parent
+=row,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text='',ZIndex=16})local
+div=createInstance('Frame',{Parent=row,BackgroundColor3=C.DIV,BorderSizePixel=0,
+AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,14,1,-1),Size=UDim2.new(1,-28,
+0,1),Visible=false,BackgroundTransparency=0,ZIndex=14})local active=default btn.
+MouseButton1Click:Connect(function()active=not active setSwitch(active,true)if
+callback then callback(active)end end)if callback then task.spawn(callback,
+default)end return div end do end function _G._nv_pageHeader(panel,title,
+subtitle)local artwork=type(_genv.YunkArtwork)=='table'and _genv.YunkArtwork[
+title]local header=artwork and _G._nv_mountArtwork(panel,title,UDim2.fromOffset(
+0,0),UDim2.new(1,0,0,128),12)or createInstance('Frame',{Parent=panel})header.
+Name='Header'header.BackgroundTransparency=1 header.BorderSizePixel=0 header.
+Size=UDim2.new(1,0,0,66)header.ZIndex=12 local name=createInstance('TextLabel',{
+Parent=header,Name='Title',BackgroundTransparency=1,Position=UDim2.fromOffset(14
+,9),Size=UDim2.new(1,-28,0,28),Font=Enum.Font.GothamBold,TextSize=23,TextColor3=
+C.TEXT,TextXAlignment=Enum.TextXAlignment.Left,Text=title,ZIndex=14})local sub=
+createInstance('TextLabel',{Parent=header,Name='Subtitle',BackgroundTransparency
+=1,Position=UDim2.fromOffset(14,39),Size=UDim2.new(1,-28,0,18),Font=Enum.Font.
+GothamMedium,TextSize=12,TextColor3=C.SUB,TextXAlignment=Enum.TextXAlignment.
+Left,Text=subtitle or'',ZIndex=14})return header,sub end function _G.
+_nv_pressable(item,amount)if not item:IsA('GuiButton')or item:GetAttribute(
+'NoPress')or item:GetAttribute('NvPress')or item:FindFirstChildOfClass('UIScale'
+)then return end item:SetAttribute('NvPress',true)local scale,tint local down=
+false local function hasText()if item:IsA('TextButton')and item.Text~=''then
+return true end for _,d in item:GetDescendants()do if(d:IsA('TextLabel')or d:
+IsA('TextButton')or d:IsA('TextBox'))and d.Name~='NvGlyph'and d.Visible and d.
+Text~=''then return true end end return false end item.MouseButton1Down:Connect(
+function()down=true if hasText()then if not tint then local holder=item:
+FindFirstChild('Press')or createInstance('Folder',{Parent=item,Name='Press'})
+tint=createInstance('Frame',{Parent=holder,Name='PressTint',BackgroundColor3=
+Color3.new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
+fromScale(1,1),Active=false,ZIndex=item.ZIndex})tint:SetAttribute('NvNoTone',
+true)local corner=item:FindFirstChildOfClass('UICorner')if not corner then for _
+,ch in item:GetChildren()do if ch:IsA('GuiObject')and ch.Size.X.Scale==1 and ch.
+Size.Y.Scale==1 then corner=ch:FindFirstChildOfClass('UICorner')if corner then
+break end end end end createInstance('UICorner',{Parent=tint,CornerRadius=corner
+and corner.CornerRadius or UDim.new(0,8)})end tween(tint,TweenInfo.new(0.08,Enum
+.EasingStyle.Quad,Enum.EasingDirection.Out),{BackgroundTransparency=0.93})return
 end scale=scale or createInstance('UIScale',{Parent=item,Name='PressScale'})
 tween(scale,TweenInfo.new(0.08,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
 Scale=amount or(item.AbsoluteSize.X>200 and 0.985 or 0.94)})end)local function
@@ -39232,45 +39213,39 @@ makefolder('Yunk')end if type(writefile)=='function'then writefile(
 'Yunk/theme.txt','Modern')writefile('Yunk/theme_default_modern.txt','1')end end)
 elseif saved~='Fluent'and saved~='Modern'then saved='Modern'end _nvL.
 currentThemeName=saved _G._nvThemeName=saved end)pcall(_nvL.applyTheme,_nvL.
-currentThemeName)_G._nvAfterBoot(function()local DISCORD=
-'discord.gg/prismsoftworks'if type(_nvL.xnotify)~='function'then return end task
-.wait(_G._nvBoot.firstRun and 5.5 or 9.5)_nvL.xnotify('Join the Discord',
-'Click to copy '..DISCORD,{persistKey='discord_invite',onClick=function()local
-cb=setclipboard or toclipboard if cb then pcall(cb,DISCORD)end end,clickedText=
-'Copied to clipboard!'})end)local function runIntro(replay)return
-__DARKLUA_BUNDLE_MODULES.bb()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nv_version=
-_nv_version,createInstance=createInstance,players=players,saveSettings=
-saveSettings,sg=sg,tween=tween,userInputService=userInputService},replay)end _G.
-_nv_replayIntro=function()if _G._nv_introOpen then return end task.spawn(
-runIntro,true)end _nvL.BOOT_SOUND='rbxassetid://6958727243'function _nvL.bootFx(
-)local snd=Instance.new('Sound')snd.Name='YunkBoot'snd.SoundId=_nvL.BOOT_SOUND
-snd.Volume=1 snd.Parent=game:GetService('SoundService')snd:Play()game:
-GetService('Debris'):AddItem(snd,8)local cam=workspace.CurrentCamera if not cam
-then return end local fov=cam.FieldOfView local zoomIn=TweenInfo.new(0.7,Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out)local zoomOut=TweenInfo.new(1.2,Enum.
-EasingStyle.Quint,Enum.EasingDirection.InOut)local active local function stop()
-_nvL.bootZoomStop=nil if active then pcall(active.Cancel,active)end end _nvL.
-bootZoomStop=stop active=tween(cam,zoomIn,{FieldOfView=math.max(20,fov-22)})task
-.delay(0.9,function()if _nvL.bootZoomStop~=stop then return end if cam.Parent
-then active=tween(cam,zoomOut,{FieldOfView=fov})end task.delay(1.2,function()if
-_nvL.bootZoomStop==stop then _nvL.bootZoomStop=nil end end)end)end task.spawn(
-function()local t0=os.clock()while not _G._nv_bootDone and os.clock()-t0<20 do
-task.wait(0.05)end pcall(_nvL.bootFx)pcall(function()if _G._nv_ls_fade then _G.
-_nv_ls_fade()end end)runIntro()end);(function()return __DARKLUA_BUNDLE_MODULES.
-bc()({C=C,_nvL=_nvL,builders=builders,contentFrames=contentFrames,createInstance
-=createInstance,font=font,makeCard=makeCard,players=players,runService=
-runService,tween=tween})end)()_G._nv_autoexecRun=function(cmd)local wins=_G.
-_nv_windows if wins and wins.runQuiet then return wins.runQuiet(function()return
-_G._nv_execCmd(cmd,false)end)end return _G._nv_execCmd(cmd,false)end _G.
-_nvAfterBoot(1.2,function()if#_nvL._nv_autoexec==0 then return end local spins=0
-while not _G._nv_execCmd and spins<400 do spins=spins+1 task.wait(0.05)end if
-not _G._nv_execCmd then return end local queue=table.clone(_nvL._nv_autoexec)
-local card=_G._nv_islandAutoexec and _G._nv_islandAutoexec(queue)or nil for i,
-cmd in queue do if card then card.run(i,cmd)else pcall(_G._nv_autoexecRun,cmd)
-end task.wait(0.08)end if card then card.finish()end end)do(function()return
-__DARKLUA_BUNDLE_MODULES.bd()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
-createInstance,tween=tween})end)()end end do(function()return
-__DARKLUA_BUNDLE_MODULES.be()({C=C,_genv=_genv,_nvL=_nvL,createInstance=
+currentThemeName)local function runIntro(replay)return __DARKLUA_BUNDLE_MODULES.
+bb()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nv_version=_nv_version,createInstance=
+createInstance,players=players,saveSettings=saveSettings,sg=sg,tween=tween,
+userInputService=userInputService},replay)end _G._nv_replayIntro=function()if _G
+._nv_introOpen then return end task.spawn(runIntro,true)end _nvL.BOOT_SOUND=
+'rbxassetid://6958727243'function _nvL.bootFx()local snd=Instance.new('Sound')
+snd.Name='YunkBoot'snd.SoundId=_nvL.BOOT_SOUND snd.Volume=1 snd.Parent=game:
+GetService('SoundService')snd:Play()game:GetService('Debris'):AddItem(snd,8)
+local cam=workspace.CurrentCamera if not cam then return end local fov=cam.
+FieldOfView local zoomIn=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out)local zoomOut=TweenInfo.new(1.2,Enum.EasingStyle.Quint,Enum.
+EasingDirection.InOut)local active local function stop()_nvL.bootZoomStop=nil if
+active then pcall(active.Cancel,active)end end _nvL.bootZoomStop=stop active=
+tween(cam,zoomIn,{FieldOfView=math.max(20,fov-22)})task.delay(0.9,function()if
+_nvL.bootZoomStop~=stop then return end if cam.Parent then active=tween(cam,
+zoomOut,{FieldOfView=fov})end task.delay(1.2,function()if _nvL.bootZoomStop==
+stop then _nvL.bootZoomStop=nil end end)end)end task.spawn(function()local t0=os
+.clock()while not _G._nv_bootDone and os.clock()-t0<20 do task.wait(0.05)end
+pcall(_nvL.bootFx)pcall(function()if _G._nv_ls_fade then _G._nv_ls_fade()end end
+)runIntro()end);(function()return __DARKLUA_BUNDLE_MODULES.bc()({C=C,_nvL=_nvL,
+builders=builders,contentFrames=contentFrames,createInstance=createInstance,font
+=font,makeCard=makeCard,players=players,runService=runService,tween=tween})end)(
+)_G._nv_autoexecRun=function(cmd)local wins=_G._nv_windows if wins and wins.
+runQuiet then return wins.runQuiet(function()return _G._nv_execCmd(cmd,false)end
+)end return _G._nv_execCmd(cmd,false)end _G._nvAfterBoot(1.2,function()if#_nvL.
+_nv_autoexec==0 then return end local spins=0 while not _G._nv_execCmd and spins
+<400 do spins=spins+1 task.wait(0.05)end if not _G._nv_execCmd then return end
+local queue=table.clone(_nvL._nv_autoexec)local card=_G._nv_islandAutoexec and
+_G._nv_islandAutoexec(queue)or nil for i,cmd in queue do if card then card.run(i
+,cmd)else pcall(_G._nv_autoexecRun,cmd)end task.wait(0.08)end if card then card.
+finish()end end)do(function()return __DARKLUA_BUNDLE_MODULES.bd()({C=C,_cs=_cs,
+_nvL=_nvL,createInstance=createInstance,tween=tween})end)()end end do(function()
+return __DARKLUA_BUNDLE_MODULES.be()({C=C,_genv=_genv,_nvL=_nvL,createInstance=
 createInstance,tween=tween})end)()end do(function()return
 __DARKLUA_BUNDLE_MODULES.bf()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nv_env=_nv_env
 ,_nv_safety=_nv_safety,createInstance=createInstance,hookWebhooks=hookWebhooks,
@@ -39289,4 +39264,24 @@ __DARKLUA_BUNDLE_MODULES.bz()({_nvAny=_nvAny,_nvL=_nvL,createInstance=
 createInstance,saveSettings=saveSettings})end)()end do __DARKLUA_BUNDLE_MODULES.
 bA()({C=C,_fab=_fab,_fabIcon=_fabIcon,_genv=_genv,_isMobile=_isMobile,_nvL=_nvL,
 _nv_createTabFrame=_nv_createTabFrame,_nv_ensureTabBuilt=_nv_ensureTabBuilt,
-contentFrames=contentFrames,createInstance=createInstance})end end)(...)
+contentFrames=contentFrames,createInstance=createInstance})end do local function
+fixBrand(text)if type(text)~='string'then return text end if not text:lower():
+find('novoline',1,true)then return text end return(text:gsub(
+'[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]',function(m)if m==m:upper()then return'YUNK'
+end if m==m:lower()then return'yunk'end if m:sub(1,1)==m:sub(1,1):upper()then
+return'Yunk'end return'yunk'end))end local hooked=setmetatable({},{__mode='k'})
+local function fixLabel(obj)if typeof(obj)~='Instance'then return end if not(obj
+:IsA('TextLabel')or obj:IsA('TextButton')or obj:IsA('TextBox'))then return end
+local ok,txt=pcall(function()return obj.Text end)if not ok or type(txt)~=
+'string'then return end local fixed=fixBrand(txt)if fixed~=txt then pcall(
+function()obj.Text=fixed end)end end local function watch(obj)if typeof(obj)~=
+'Instance'then return end if not(obj:IsA('TextLabel')or obj:IsA('TextButton')or
+obj:IsA('TextBox'))then return end if hooked[obj]then return end hooked[obj]=
+true fixLabel(obj)pcall(function()obj:GetPropertyChangedSignal('Text'):Connect(
+function()fixLabel(obj)end)end)end pcall(function()game.DescendantAdded:Connect(
+watch)end)pcall(function()local cg=game:GetService('CoreGui')cg.DescendantAdded:
+Connect(watch)for _,d in ipairs(cg:GetDescendants())do watch(d)end end)task.
+spawn(function()pcall(function()for _,d in ipairs(workspace:GetDescendants())do
+watch(d)end end)pcall(function()local pg=_nvL.lp and _nvL.lp:
+FindFirstChildOfClass('PlayerGui')if pg then for _,d in ipairs(pg:
+GetDescendants())do watch(d)end end end)end)end end)(...)

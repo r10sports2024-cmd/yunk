@@ -80,29 +80,12 @@ local createInstance = env.createInstance
    writefile(STATE_FILE, "discord=1")
   end)
  end
- local function openInApp()
-  task.spawn(function()
-   pcall(function()
-    local req = (syn and syn.request) or (http and http.request) or http_request or request
-    if type(req) ~= "function" then return end
-    req({
-     Url = "http://127.0.0.1:6463/rpc?v=1", Method = "POST",
-     Headers = {["Content-Type"] = "application/json", ["Origin"] = "https://discord.com"},
-     Body = hs:JSONEncode({cmd = "INVITE_BROWSER", args = {code = INVITE}, nonce = hs:GenerateGUID(false)}),
-    })
-   end)
-  end)
- end
  local function openPlus()
   if _G._nv_setWrapVisible then pcall(_G._nv_setWrapVisible, true) end
   task.delay(0.08, function() if type(_nvL.setActiveTab) == "function" then pcall(_nvL.setActiveTab, 7, true) end end)
  end
 
  local SPEC = {
-  {key = "discord", icon = "discord", btnIcon = "copy", chip = "Discord",
-   bg = Color3.fromRGB(26, 30, 66), fg = Color3.fromRGB(122, 138, 255),
-   title = "Join our Discord", sub = "Giveaways, early updates and help", btn = "Copy invite", doneBtn = "Copied",
-   doneSub = "Invite copied, paste it in Discord"},
   {key = "plus", icon = "sparkle", btnIcon = "sparkle", chip = "Plus",
    bg = Color3.fromRGB(38, 28, 62), fg = Color3.fromRGB(168, 120, 255),
    title = "Yunk Plus", sub = "Exclusive commands, perks and early features", btn = "Get Plus", doneBtn = "Link copied",
@@ -347,11 +330,7 @@ local createInstance = env.createInstance
  end
  function P.act(s)
   P.hold = os.clock() + 3
-  if s.key == "discord" then
-   copy(DISCORD); openInApp(); rememberCopied()
-  else
-   copy(PURCHASE)
-  end
+  copy(PURCHASE)
   if s.done then return end
   s.done, s.subNow = true, s.doneSub
   s.subL.Text = s.doneSub

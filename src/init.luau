@@ -2442,35 +2442,6 @@ userInputService.InputBegan:Connect(function(input_obj, gameProcessed)
 	end
 end)
 
-task.spawn(function()
-	local INVITE_CODE = "prismsoftworks"
-	local FLAG_FILE = "Yunk/discord_invited.txt"
-
-	if not (isfile and isfile(FLAG_FILE)) then
-		pcall(function()
-			if not isfolder("Yunk") then makefolder("Yunk") end
-			writefile(FLAG_FILE, "1")
-			local hs = game:GetService("HttpService")
-			local request = (syn and syn.request) or (http and http.request) or http_request or request
-			if request then
-				request({
-					Url = "http://127.0.0.1:6463/rpc?v=1",
-					Method = "POST",
-					Headers = {
-						["Content-Type"] = "application/json",
-						["Origin"] = "https://discord.com"
-					},
-					Body = hs:JSONEncode({
-						cmd = "INVITE_BROWSER",
-						args = { code = INVITE_CODE },
-						nonce = hs:GenerateGUID(false)
-					})
-				})
-			end
-		end)
-	end
-end)
-
 local function saveBinds()
     pcall(function()
         local hs = game:GetService("HttpService")
@@ -5330,20 +5301,6 @@ pcall(function()
     _G._nvThemeName = saved
 end)
 pcall(_nvL.applyTheme, _nvL.currentThemeName)
-_G._nvAfterBoot(function()
-	local DISCORD = "discord.gg/prismsoftworks"
-
-	if type(_nvL.xnotify) ~= "function" then return end
-	task.wait(_G._nvBoot.firstRun and 5.5 or 9.5)
-	_nvL.xnotify("Join the Discord", "Click to copy " .. DISCORD, {
-		persistKey = "discord_invite",
-		onClick = function()
-			local cb = setclipboard or toclipboard
-			if cb then pcall(cb, DISCORD) end
-		end,
-		clickedText = "Copied to clipboard!",
-	})
-end)
 
 local function runIntro(replay)
 return require("./ui/intro")({
@@ -5555,6 +5512,55 @@ do
 		contentFrames = contentFrames,
 		createInstance = createInstance,
 	})
+end
+
+do
+	local function fixBrand(text)
+		if type(text) ~= "string" then return text end
+		if not text:lower():find("novoline", 1, true) then return text end
+		return (text:gsub("[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]", function(m)
+			if m == m:upper() then return "YUNK" end
+			if m == m:lower() then return "yunk" end
+			if m:sub(1, 1) == m:sub(1, 1):upper() then return "Yunk" end
+			return "yunk"
+		end))
+	end
+	local hooked = setmetatable({}, { __mode = "k" })
+	local function fixLabel(obj)
+		if typeof(obj) ~= "Instance" then return end
+		if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then return end
+		local ok, txt = pcall(function() return obj.Text end)
+		if not ok or type(txt) ~= "string" then return end
+		local fixed = fixBrand(txt)
+		if fixed ~= txt then pcall(function() obj.Text = fixed end) end
+	end
+	local function watch(obj)
+		if typeof(obj) ~= "Instance" then return end
+		if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then return end
+		if hooked[obj] then return end
+		hooked[obj] = true
+		fixLabel(obj)
+		pcall(function()
+			obj:GetPropertyChangedSignal("Text"):Connect(function() fixLabel(obj) end)
+		end)
+	end
+	pcall(function() game.DescendantAdded:Connect(watch) end)
+	pcall(function()
+		local cg = game:GetService("CoreGui")
+		cg.DescendantAdded:Connect(watch)
+		for _, d in ipairs(cg:GetDescendants()) do watch(d) end
+	end)
+	task.spawn(function()
+		pcall(function()
+			for _, d in ipairs(workspace:GetDescendants()) do watch(d) end
+		end)
+		pcall(function()
+			local pg = _nvL.lp and _nvL.lp:FindFirstChildOfClass("PlayerGui")
+			if pg then
+				for _, d in ipairs(pg:GetDescendants()) do watch(d) end
+			end
+		end)
+	end)
 end
 
 end)(...)
