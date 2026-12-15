@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "theme": {
+    "name": "Sunset Strip",
+    "color": "#FF7A3D",
+    "look": {
+      "top": "#5B2A86",
+      "sat": 0.7,
+      "lift": 0.08,
+      "glow": 0.8,
+      "edge": 3,
+      "sweep": ["#5B2A86", "#FF7A3D"],
+      "rim": ["#B78CFF", "#FFB36B"],
+      "ink": ["#FFE29A", "#FF8A5B"]
+    },
+    "scene": {
+      "sky": ["#2B1B5E", "#5B2A86", "#B8407A", "#FF7A3D"],
+      "glow": ["#FFB36B", "#FF7A3D"],
+      "island": ["#140E2E", "#3A1A2E"],
+      "fronds": {"leaf": "#1A1140", "shade": "#3D1650", "rim": "#FFB36B"},
+      "stars": true
+    }
+  },
+  "images": {}
+}
