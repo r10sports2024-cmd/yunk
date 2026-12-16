@@ -47,10 +47,19 @@ local function feelPresses(object, className)
 		if feel then feel("tap", object) end
 	end)
 end
+require("./core/i18n")({
+	_nvL = _nvL,
+})
+
+local function isTextClass(className)
+	return className == "TextLabel" or className == "TextButton" or className == "TextBox"
+end
+
 local createInstance = function(className, properties)
 	local object = Instance.new(className)
 	feelPresses(object, className)
 	if properties == nil then
+		if isTextClass(className) and _G._nv_i18n then _G._nv_i18n.attach(object) end
 		return object
 	end
 	local parent = properties.Parent
@@ -66,6 +75,7 @@ local createInstance = function(className, properties)
 			object[key] = value
 		end
 	end
+	if isTextClass(className) and _G._nv_i18n then _G._nv_i18n.attach(object) end
 	if parent ~= nil then
 		object.Parent = parent
 	end
@@ -554,6 +564,7 @@ _G._nvSeedPalette = function(name)
 end
 _nvL.notifEnabled = true
 _nvL.welcomeEnabled = true
+_nvL.language = _nvL.language == "pt" and "pt" or "en"
 _nvL.menuWallpaper = ""
 _nvL.menuWallpaperOpacity = 0.5
 _nvL.singleTabEnabled = false
@@ -632,6 +643,7 @@ local _nv_profileStore = _G._nv_profileStore or {
 	defaults = {
 		notifEnabled = true,
 		welcomeEnabled = true,
+		language = "en",
 		singleTabEnabled = false,
 		autoHideNavbar = false,
 		placeWindows = false,
@@ -695,6 +707,7 @@ function _nv_profileStore:captureSettings()
 	return {
 		notifEnabled = _nvL.notifEnabled,
 		welcomeEnabled = _nvL.welcomeEnabled,
+		language = _nvL.language == "pt" and "pt" or "en",
 		singleTabEnabled = _nvL.singleTabEnabled,
 		autoHideNavbar = _nvL.autoHideNavbar,
 		placeWindows = _nvL.placeWindows,
@@ -768,6 +781,7 @@ function _nv_profileStore:applySettings(data)
 	local src = (type(data) == "table" and data) or self.defaults
 	if type(src.notifEnabled)     == "boolean" then _nvL.notifEnabled = src.notifEnabled end
 	if type(src.welcomeEnabled)   == "boolean" then _nvL.welcomeEnabled = src.welcomeEnabled end
+	if src.language == "pt" then _nvL.language = "pt" else _nvL.language = "en" end
 	if type(src.singleTabEnabled) == "boolean" then _nvL.singleTabEnabled = src.singleTabEnabled end
 	if type(src.autoHideNavbar)   == "boolean" then _nvL.autoHideNavbar = src.autoHideNavbar end
 	if type(src.placeWindows)     == "boolean" then _nvL.placeWindows = src.placeWindows end
@@ -936,6 +950,7 @@ local sfx = {
 
 pcall(_nvL.loadSettings)
 _nvL.settingsLoaded = true
+if _G._nv_i18n then pcall(_G._nv_i18n.setLang, _nvL.language, true) end
 pcall(function()
 	local saved
 	if type(isfile) == "function" and isfile("Yunk/theme.txt") and type(readfile) == "function" then

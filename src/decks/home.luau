@@ -7,9 +7,15 @@ local players = env.players
 local wrapSg = env.wrapSg
  local kit, lp = pill.kit, players.LocalPlayer
  local SUBTLE = kit.SUBTLE
+ local I = _G._nv_i18n
  local deck = {}
  pill.decks[1] = deck
+ local function mark(c)
+  c:SetAttribute("LayoutRev", 2)
+  return c
+ end
  local hello, daySub = kit.title(deck, "Welcome back, " .. lp.DisplayName, "")
+ mark(hello.Parent)
  _G._nv_micro.gradientText(hello)
  local function dayLine()
   local h = tonumber(os.date("%H")) or 12
@@ -31,63 +37,40 @@ local wrapSg = env.wrapSg
   end
  end)
 
- local clock = kit.card(deck, "Clock", "tr", 0, 0, 158, 44)
- kit.icon(clock, "clock", 16, 16, 14)
- local clockText = kit.text(clock, "", Enum.Font.GothamBold, 15, C.TEXT, 42, 0, 50, 44)
- local dateText = kit.text(clock, "", Enum.Font.GothamMedium, 13, SUBTLE, 94, 0, 56, 44)
+ -- top right bar: clock + language toggle
+ local topBar = mark(kit.card(deck, "TopBar", "tr", 0, 0, 280, 44))
+ kit.icon(topBar, "clock", 16, 16, 14)
+ local clockText = kit.text(topBar, "", Enum.Font.GothamBold, 15, C.TEXT, 40, 0, 46, 44)
+ local dateText = kit.text(topBar, "", Enum.Font.GothamMedium, 12, SUBTLE, 90, 0, 56, 44)
+ local langBtn = kit.softButton(topBar, 174, 7, 102, 30, function()
+  if I then I.toggle() end
+ end, Color3.fromRGB(22, 34, 58), 15)
+ kit.icon(langBtn, "globe", 14, 11, 8, Color3.fromRGB(122, 170, 255)).ZIndex = 22
+ local langText = kit.text(langBtn, "EN-US", Enum.Font.GothamBold, 11, C.TEXT, 29, 0, 64, 30)
+ langText.ZIndex = 22
+ langText.TextXAlignment = Enum.TextXAlignment.Left
+ local function paintLang()
+  local pt = I and I.getLang() == "pt"
+  langText.Text = pt and "PT-BR" or "EN-US"
+ end
+ paintLang()
+ if I then
+  local prev = I.onChange
+  I.onChange = function(code)
+   if type(prev) == "function" then pcall(prev, code) end
+   paintLang()
+  end
+ end
  task.spawn(function()
-  while clock.Parent do
+  while topBar.Parent do
    clockText.Text = os.date("%H:%M")
-   dateText.Text = os.date("%a %d"):gsub(" 0", " ")
+   dateText.Text = (os.date("%a %d"):gsub(" 0", " "))
    task.wait(1)
   end
  end)
- local execName = "Executor"
- pcall(function()
-  local name = (identifyexecutor or getexecutorname)()
-  if type(name) == "string" and name ~= "" then execName = name end
- end)
- local textService = game:GetService("TextService")
- local execW = math.min(textService:GetTextSize(execName, 13, Enum.Font.GothamBold, Vector2.new(400, 44)).X, 160) + 58
- local exec = kit.card(deck, "Executor", "tr", 158 + 10, 0, execW, 44)
- kit.icon(exec, "shield", 16, 16, 14)
- kit.text(exec, execName, Enum.Font.GothamBold, 13, C.TEXT, 40, 0, execW - 54, 44)
 
- local cmdW, cmdH = 260, 118
- local cmdCard = kit.card(deck, "QuickCommands", "bl", 244, 360 + 14, cmdW, cmdH)
- cmdCard:SetAttribute("LayoutRev", 1)
- kit.text(cmdCard, "Quick Commands", Enum.Font.GothamBold, 13, C.TEXT, 16, 12, 190, 16)
- kit.icon(cmdCard, "flash", 14, cmdW - 30, 13, SUBTLE)
- local cmdPad, cmdGap, cmdTileH = 14, 10, 70
- local cmdTileW = math.floor((cmdW - cmdPad * 2 - cmdGap) / 2)
- local cmdTiles = {
-  {label = "Bypasser", bg = Color3.fromRGB(52, 30, 12), tint = Color3.fromRGB(255, 156, 64), mic = true, run = function() kit.run("vcbypasser") end},
-  {label = "Chatedit", bg = Color3.fromRGB(52, 18, 22), tint = Color3.fromRGB(255, 96, 102), icon = "code", run = function() kit.run("chatedit") end},
- }
- for n, t in cmdTiles do
-  local b = kit.softButton(cmdCard, cmdPad + (n - 1) * (cmdTileW + cmdGap), 36, cmdTileW, cmdTileH, t.run, t.bg, 16)
-  local iconSize = t.mic and 34 or 22
-  local icon
-  if t.mic then
-   icon = createInstance("ImageLabel", {
-    Parent = b,
-    BackgroundTransparency = 1,
-    Image = "rbxasset://textures/ui/VoiceChat/MicLight/Unmuted0.png",
-    ImageColor3 = Color3.new(1, 1, 1),
-    ScaleType = Enum.ScaleType.Fit,
-   })
-  else
-   icon = kit.icon(b, t.icon, iconSize, 0, 0, t.tint)
-  end
-  icon.AnchorPoint = Vector2.new(0.5, 0.5)
-  icon.Position = UDim2.new(0.5, 0, 0, 24)
-  icon.Size = UDim2.fromOffset(iconSize, iconSize)
-  icon.ZIndex = 22
-  icon:SetAttribute("NoFlex", true)
-  kit.text(b, t.label, Enum.Font.GothamBold, 12, C.TEXT, 0, cmdTileH - 8 - 14, cmdTileW, 14, Enum.TextXAlignment.Center).ZIndex = 22
- end
-
- local profile = kit.card(deck, "Profile", "bl", 0, 0, 230, 360)
+ -- left column: profile + stats
+ local profile = mark(kit.card(deck, "Profile", "bl", 0, 0, 230, 360))
  local banner = createInstance("Frame", {
    Parent = profile,
    Name = "Banner",
@@ -177,24 +160,24 @@ local wrapSg = env.wrapSg
  kit.text(profile, os.date("Joined Roblox in %B %Y", os.time() - ageDays * 86400), Enum.Font.GothamMedium, 11, SUBTLE, 18, 304, 194, 14)
  kit.text(profile, "Account " .. (ageDays >= 365 and (math.floor(ageDays / 365) .. " years") or (ageDays .. " days")) .. " old", Enum.Font.GothamMedium, 11, SUBTLE, 18, 324, 194, 14)
 
- local quick = kit.card(deck, "Quick", "bl", 244, 0, 260, 173)
+ -- middle column: quick actions + now playing (clean two-card stack)
+ local quick = mark(kit.card(deck, "Quick", "bl", 244, 0, 260, 173))
  kit.text(quick, "Quick actions", Enum.Font.GothamBold, 14, C.TEXT, 18, 16, 200, 18)
  kit.icon(quick, "flash", 16, 260 - 18 - 16, 17, SUBTLE)
  local tiles = {
   {"Cmds", "apps", Color3.fromRGB(13, 40, 51), Color3.fromRGB(64, 186, 255), function() _nvL.setActiveTab(2, true) end},
   {"Scripts", "code", Color3.fromRGB(38, 28, 62), Color3.fromRGB(168, 120, 255), function() _nvL.setActiveTab(5, true) end},
-  {"Discord", "discord", Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186), function()
-   pcall(function() (setclipboard or toclipboard)("https://discord.gg/prismsoftworks") end)
-   if _nvL.notify then _nvL.notify("Discord", "Invite link copied", 4) end
-  end},
+  {"Music", "note", Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186), function() _nvL.setActiveTab(4, true) end},
  }
+ local tileW = math.floor((260 - 36 - 16) / 3)
  for n, t in tiles do
-  local b = kit.softButton(quick, 18 + (n - 1) * 78, 46, 68, 109, t[5], t[3], 18)
-  kit.icon(b, t[2], 20, 12, 14, t[4]).ZIndex = 22
-  kit.text(b, t[1], Enum.Font.GothamBold, 13, C.TEXT, 12, 109 - 14 - 16, 52, 16).ZIndex = 22
+  local b = kit.softButton(quick, 18 + (n - 1) * (tileW + 8), 46, tileW, 109, t[5], t[3], 18)
+  kit.icon(b, t[2], 20, math.floor((tileW - 20) / 2), 16, t[4]).ZIndex = 22
+  local lbl = kit.text(b, t[1], Enum.Font.GothamBold, 11, C.TEXT, 0, 109 - 14 - 18, tileW, 16, Enum.TextXAlignment.Center)
+  lbl.ZIndex = 22
  end
 
- local music = kit.card(deck, "NowPlaying", "bl", 244, 187, 260, 173)
+ local music = mark(kit.card(deck, "NowPlaying", "bl", 244, 187, 260, 173))
  kit.text(music, "Now playing", Enum.Font.GothamBold, 14, C.TEXT, 18, 16, 200, 18)
  kit.icon(music, "note", 16, 260 - 18 - 16, 17, SUBTLE)
  local cover = createInstance("ImageLabel", {
@@ -256,7 +239,8 @@ local wrapSg = env.wrapSg
   controls[1].Visible = name ~= nil; controls[3].Visible = name ~= nil
  end
 
- local gameCard = kit.card(deck, "Game", "br", 314, 0, 230, 360)
+ -- right column: game + server + friends
+ local gameCard = mark(kit.card(deck, "Game", "br", 314, 0, 230, 360))
  local shot = createInstance("ImageLabel", {
    Parent = gameCard,
    Name = "Thumbnail",
@@ -269,7 +253,7 @@ local wrapSg = env.wrapSg
    Image = "rbxthumb://type=Asset&id=" .. game.PlaceId .. "&w=768&h=432",
  })
  shot:SetAttribute("NoFlex", true)
- local shotFade = createInstance("UIGradient", {
+ createInstance("UIGradient", {
    Parent = shot,
    Rotation = 90,
    Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.6, 0.15), NumberSequenceKeypoint.new(1, 1)}),
@@ -284,7 +268,7 @@ local wrapSg = env.wrapSg
    Image = "rbxthumb://type=GameIcon&id=" .. game.GameId .. "&w=150&h=150",
  })
  createInstance("UICorner", { Parent = gameIcon, CornerRadius = UDim.new(0, 14) })
- local iconRing = createInstance("UIStroke", { Parent = gameIcon, Color = Color3.fromRGB(12, 12, 14), Thickness = 3 })
+ createInstance("UIStroke", { Parent = gameIcon, Color = Color3.fromRGB(12, 12, 14), Thickness = 3 })
  local gameName = kit.text(gameCard, "This game", Enum.Font.GothamBold, 16, C.TEXT, 18, 158, 194, 20)
  local gameBy = kit.text(gameCard, "", Enum.Font.GothamMedium, 12, SUBTLE, 18, 180, 194, 16)
  gameName.Position = UDim2.fromScale(18 / 230, 158 / 360)
@@ -303,15 +287,15 @@ local wrapSg = env.wrapSg
    if _nvL.notify then _nvL.notify(label, "Copied", 3) end
   end)
   b.Position = UDim2.fromScale(x / 230, 252 / 360)
-  kit.icon(b, iconName, 14, 12, 9, C.TEXT).ZIndex = 22
-  kit.text(b, label, Enum.Font.GothamBold, 12, C.TEXT, 32, 0, w - 38, 32).ZIndex = 22
+  kit.icon(b, iconName, 14, 10, 9, C.TEXT).ZIndex = 22
+  kit.text(b, label, Enum.Font.GothamBold, 11, C.TEXT, 29, 0, w - 33, 32).ZIndex = 22
  end
  local placeLine = kit.text(gameCard, "Place " .. game.PlaceId, Enum.Font.GothamMedium, 12, C.SUB, 18, 214, 194, 16)
  placeLine.Position = UDim2.fromScale(18 / 230, 214 / 360)
  copyButton("Copy link", "link", 18, 94, function() return "https://www.roblox.com/games/" .. game.PlaceId end)
  copyButton("Job ID", "copy", 118, 94, function() return game.JobId end)
 
- local server = kit.card(deck, "Server", "br", 0, 187, 300, 173)
+ local server = mark(kit.card(deck, "Server", "br", 0, 187, 300, 173))
  kit.header(server, "This server", "server")
  local sv = {}
  for n, key in {"Players", "Ping", "Uptime"} do
@@ -327,7 +311,7 @@ local wrapSg = env.wrapSg
  chip(server, "Rejoin", "rejoin", 18, 124, function() kit.run("rejoin") end)
  chip(server, "Server hop", "hop", 150, 132, function() kit.run("serverhop") end)
 
- local friends = kit.card(deck, "Friends", "br", 0, 0, 300, 173)
+ local friends = mark(kit.card(deck, "Friends", "br", 0, 0, 300, 173))
  kit.text(friends, "Friends online", Enum.Font.GothamBold, 14, C.TEXT, 18, 16, 200, 18)
  local friendCount = kit.text(friends, "", Enum.Font.GothamBold, 14, SUBTLE, 200, 16, 82, 18, Enum.TextXAlignment.Right)
  local faces = {}
@@ -342,7 +326,7 @@ local wrapSg = env.wrapSg
     Visible = false,
   })
   createInstance("UICorner", { Parent = f, CornerRadius = UDim.new(1, 0) })
-  local ring = createInstance("UIStroke", { Parent = f, Color = Color3.fromRGB(14, 14, 16), Thickness = 3 })
+  createInstance("UIStroke", { Parent = f, Color = Color3.fromRGB(14, 14, 16), Thickness = 3 })
   faces[n] = f
  end
  local more = kit.text(friends, "", Enum.Font.GothamBold, 12, SUBTLE, 0, 48, 70, 36)

@@ -987,6 +987,13 @@ do
  for i, d in ICONS do
   local label = LABELS[d.name] or d.name
   local textW = textService:GetTextSize(label, 12, Enum.Font.GothamBold, Vector2.new(300, 20)).X
+  if _G._nv_i18n then
+   local translated = _G._nv_i18n.t(label)
+   if translated ~= label then
+    local tw = textService:GetTextSize(translated, 12, Enum.Font.GothamBold, Vector2.new(300, 20)).X
+    if tw > textW then textW = tw end
+   end
+  end
   local item = createInstance("TextButton", {
   	Parent = navbar,
   	Name = d.name,
