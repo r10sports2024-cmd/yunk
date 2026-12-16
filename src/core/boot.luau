@@ -69,7 +69,7 @@ local createInstance = env.createInstance
 		stage("Loading resources..")
 		task.wait()
 		local iconAt = os.clock()
-		while not _G._nv_moltoReady and os.clock() - iconAt < 4 do
+		while not _G._nv_moltoReady and os.clock() - iconAt < 9 do
 			_G._nv_bootPulse = os.clock()
 			task.wait(0.05)
 		end

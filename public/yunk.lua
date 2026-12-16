@@ -2168,10 +2168,7 @@ refresh='arrow-clockwise-24-filled',addcircle='add-circle-24-filled',
 subtractcircle='subtract-circle-24-filled',plugconnected=
 'plug-connected-24-filled'}local REMOTE={discord=
 [[https://img.icons8.com/ios-filled/100/FFFFFF/discord-logo.png]]}local sprites,
-pending,ready={},{},false local failed,wanted,want={},{},{}local iconLib=nil
-local function requestIcon(name)if type(name)~='string'or name==''then return
-end if sprites[name]or failed[name]or wanted[name]then return end wanted[name]=
-true want[#want+1]=name end local function hideGlyph(img)local g=img:
+pending,ready={},{},false local function hideGlyph(img)local g=img:
 FindFirstChild('NvGlyph')if g then g.Visible=false end end local function plain(
 img,image)hideGlyph(img)img.Image=image img.ImageRectOffset=Vector2.zero img.
 ImageRectSize=Vector2.zero end local function glyph(img)local g=img:
@@ -2185,47 +2182,54 @@ TextTransparency=img.ImageTransparency end img:GetPropertyChangedSignal(
 Connect(sync)img:GetPropertyChangedSignal('ZIndex'):Connect(function()g.ZIndex=
 img.ZIndex end)img:GetPropertyChangedSignal('Image'):Connect(function()if img.
 Image~=''then g.Visible=false end end)sync()g.Parent=img return g end function
-_G._nv_fluentIcon(name)if type(name)=='string'and(MAP[name]or REMOTE[name])then
-return name end return''end function _G._nv_setIcon(img,name)if typeof(img)~=
-'Instance'then return end if type(name)~='string'or name==''then pending[img]=
-nil img:SetAttribute('NvIcon',nil)plain(img,'')return end local head=string.sub(
-name,1,8)if head=='rbxasset'or head=='rbxthumb'then pending[img]=nil img:
-SetAttribute('NvIcon',nil)plain(img,name)return end img:SetAttribute('NvIcon',
-name)local s=sprites[name]if s then pending[img]=nil if s[4]then plain(img,'')
-local g=glyph(img)if g.FontFace~=s[4]then g.FontFace=s[4]end if g.Text~=s[5]then
-g.Text=s[5]end g.Visible=true return end hideGlyph(img)img.Image=s[1]img.
-ImageRectOffset=s[2]img.ImageRectSize=s[3]return end if MAP[name]or REMOTE[name]
-then if failed[name]then pending[img]=nil else pending[img]=true requestIcon(
-name)end end plain(img,'')end function _G._nv_lazyFluent(img,name)if img then _G
-._nv_setIcon(img,name)end end if _nvL.iconQueue then for img,name in _nvL.
-iconQueue do _G._nv_setIcon(img,name)end _nvL.iconQueue=nil end _G.
-_nv_moltoReady=true local function loadIcon(key)if type(key)~='string'or key==''
-or sprites[key]or failed[key]then return end if REMOTE[key]then local ok,res=
-pcall(function()local file='Yunk/icon_'..key..'.png'if not isfile(file)then
-local body=_nvL._nvHttpGet(REMOTE[key],{minLen=64,retries=1,retryDelay=0.6})if
-type(body)~='string'or body:sub(1,8)~='\137PNG\r\n\26\n'then return nil end if
-not isfolder('Yunk')then makefolder('Yunk')end writefile(file,body)end return
-getcustomasset(file)end)if ok and type(res)=='string'and res~=''then sprites[key
-]={res,Vector2.zero,Vector2.zero}else failed[key]=true end return end local id=
-MAP[key]if not iconLib or not id then failed[key]=true return end local ok,a=
-pcall(function()local provider,nm=string.match(id,'^(%w+):(.+)$')return iconLib.
-GetAsset(nm or id,provider or'fluent')end)if ok and type(a)=='table'and type(a.
-Url)=='string'and a.Url~=''then local face=typeof(a.FontFace)=='Font'and type(a.
+_G._nv_fluentIcon(name)if type(name)=='string'and(MAP[name]or REMOTE[name])and(
+not ready or sprites[name])then return name end return''end function _G.
+_nv_setIcon(img,name)if typeof(img)~='Instance'then return end if type(name)~=
+'string'or name==''then pending[img]=nil img:SetAttribute('NvIcon',nil)plain(img
+,'')return end local head=string.sub(name,1,8)if head=='rbxasset'or head==
+'rbxthumb'then pending[img]=nil img:SetAttribute('NvIcon',nil)plain(img,name)
+return end img:SetAttribute('NvIcon',name)local s=sprites[name]if s then pending
+[img]=nil if s[4]then plain(img,'')local g=glyph(img)if g.FontFace~=s[4]then g.
+FontFace=s[4]end if g.Text~=s[5]then g.Text=s[5]end g.Visible=true return end
+hideGlyph(img)img.Image=s[1]img.ImageRectOffset=s[2]img.ImageRectSize=s[3]return
+end if(MAP[name]or REMOTE[name])and not ready then pending[img]=true end plain(
+img,'')end function _G._nv_lazyFluent(img,name)if img then _G._nv_setIcon(img,
+name)end end if _nvL.iconQueue then for img,name in _nvL.iconQueue do _G.
+_nv_setIcon(img,name)end _nvL.iconQueue=nil end _G._nv_moltoReady=false local
+CACHE='Yunk/molto_source.lua'local function readCache()local ok,data=pcall(
+function()if type(isfile)=='function'and type(readfile)=='function'and isfile(
+CACHE)then return readfile(CACHE)end end)return ok and type(data)=='string'and#
+data>32 and data or nil end local function writeCache(body)pcall(function()if
+type(isfolder)=='function'and not isfolder('Yunk')then makefolder('Yunk')end if
+type(writefile)=='function'then writefile(CACHE,body)end end)end task.spawn(
+function()local molto local body=readCache()if not body then for attempt=1,4 do
+pcall(function()local got=_nvL._nvHttpGet(MOLTO_URL,{minLen=32,expect='lua',
+retries=2,retryDelay=0.8})if type(got)=='string'and#got>32 then body=got end end
+)if body or attempt==4 then break end task.wait(attempt*1.2)end if body then
+writeCache(body)end end if body then pcall(function()body=body:gsub(
+'useCustomSprites = pcall%(function%(%)',
+'useCustomSprites = false and pcall(function()',1)local chunk=_safeLoadstring(
+body)if not chunk then return end local ok,lib=pcall(chunk)if ok and type(lib)==
+'table'and type(lib.GetAsset)=='function'then molto=lib end end)end if molto
+then local byProvider={}for _,id in MAP do local provider,name=string.match(id,
+'^(%w+):(.+)$')provider=provider or'fluent'byProvider[provider]=byProvider[
+provider]or{}table.insert(byProvider[provider],name or id)end for provider,names
+in byProvider do pcall(molto.PreloadAsync,names,provider)end for key,id in MAP
+do local provider,name=string.match(id,'^(%w+):(.+)$')local ok,a=pcall(molto.
+GetAsset,name or id,provider or'fluent')if ok and type(a)=='table'and type(a.Url
+)=='string'and a.Url~=''then local face=typeof(a.FontFace)=='Font'and type(a.
 Text)=='string'and a.FontFace or nil sprites[key]={a.Url,a.ImageRectOffset,a.
-ImageRectSize,face,face and a.Text or nil}else failed[key]=true end end
-local function flushIcon(key)for img in pending do if typeof(img)~='Instance'or
-img.Parent==nil then pending[img]=nil else local nm=img:GetAttribute('NvIcon')if
-nm==key then pending[img]=nil pcall(_G._nv_setIcon,img,nm)end end end end task.
-spawn(function()for attempt=1,3 do pcall(function()local body=_nvL._nvHttpGet(
-MOLTO_URL,{minLen=32,expect='lua',retries=1,retryDelay=0.6})local chunk=type(
-body)=='string'and _safeLoadstring(body)if not chunk then return end local ok,
-lib=pcall(chunk)if ok and type(lib)=='table'and type(lib.GetAsset)=='function'
-then iconLib=lib end end)if iconLib or attempt==3 then break end task.wait(
-attempt*1.5)end ready=true while true do while#want>0 do local key=table.remove(
-want)wanted[key]=nil local ok=pcall(loadIcon,key)if not ok then failed[key]=true
-end pcall(flushIcon,key)task.wait(0.02)end task.wait(0.25)end end)end end
-function __DARKLUA_BUNDLE_MODULES.m():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.m if not v then v={c=__modImpl()}
+ImageRectSize,face,face and a.Text or nil}end end end for key,url in REMOTE do
+pcall(function()local file='Yunk/icon_'..key..'.png'if not isfile(file)then
+local body2=_nvL._nvHttpGet(url,{minLen=64,retries=1,retryDelay=0.6})if type(
+body2)~='string'or body2:sub(1,8)~='\137PNG\r\n\26\n'then return end if not
+isfolder('Yunk')then makefolder('Yunk')end writefile(file,body2)end local asset=
+getcustomasset(file)if type(asset)=='string'and asset~=''then sprites[key]={
+asset,Vector2.zero,Vector2.zero}end end)end ready=true _G._nv_moltoReady=true
+local queued=pending pending={}for img in queued do local name=img:GetAttribute(
+'NvIcon')if type(name)=='string'and name~=''then pcall(_G._nv_setIcon,img,name)
+end end end)end end function __DARKLUA_BUNDLE_MODULES.m():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.m if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.m=v end return v.c end end do local function
 __modImpl()return function(env)local ICONS={fly='airplane',togglefly='airplane',
 flyspeed='takeoff',superfly='rocket',hatfly='hatgrad',helicopter='rotate',float=
@@ -38102,7 +38106,7 @@ function()pcall(function()game:GetService('ContentProvider'):PreloadAsync(probes
 end)local t0=os.clock()while not finished and os.clock()-t0<4 do _G.
 _nv_bootPulse=os.clock()task.wait(0.05)end end local bootOk,bootErr=pcall(
 function()stage('Loading resources..')task.wait()local iconAt=os.clock()while
-not _G._nv_moltoReady and os.clock()-iconAt<4 do _G._nv_bootPulse=os.clock()task
+not _G._nv_moltoReady and os.clock()-iconAt<9 do _G._nv_bootPulse=os.clock()task
 .wait(0.05)end if not flagOn('artwork')then stage('Loading resources..')local
 urls={}local cfg=type(_genv)=='table'and _genv.YunkArtwork or nil local function
 push(id)local digits=tostring(id or''):match('%d+')if digits then urls[#urls+1]=
