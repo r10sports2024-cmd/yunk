@@ -772,14 +772,48 @@ applying=false local DICT={['Home']='In\u{ed}cio',['Commands']='Comandos',[
 'Weld yourself to a player']='Solda voc\u{ea} a um jogador',[
 'Whisper to a player in chat']='Sussurra para um jogador no chat',[
 'repeat last command']='repete o \u{fa}ltimo comando',['No description']=
-'Sem descri\u{e7}\u{e3}o'}local MONTHS={january='janeiro',february='fevereiro',
-march='mar\u{e7}o',april='abril',may='maio',june='junho',july='julho',august=
-'agosto',september='setembro',october='outubro',november='novembro',december=
-'dezembro'}local WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu='Qui',Fri='Sex',Sat
-='S\u{e1}b',Sun='Dom'}local function translate(text)if type(text)~='string'or
-text==''then return text end if lang~='pt'then return text end local hit=DICT[
-text]if hit then return hit end local name=text:match('^Welcome back, (.+)$')if
-name then return'Bem-vindo de volta, '..name end local welcome=text:match(
+'Sem descri\u{e7}\u{e3}o',['Connect']='Conectar',['Connected']='Conectado',[
+'Active']='Ativo',['1. Create your Spotify app']='1. Crie seu app no Spotify',[
+[[On the Spotify dashboard, create an app, tick Web API and add the redirect URI below. The app owner needs Premium.]]
+]=
+[[No painel do Spotify, crie um app, marque Web API e adicione a URI de redirecionamento abaixo. O dono do app precisa de Premium.]]
+,['Dashboard']='Painel',['Redirect URI']='URI de redirecionamento',[
+'2. Paste the Client ID']='2. Cole o Client ID',['Client ID from your app']=
+'Client ID do seu app',['3. Sign in']='3. Entre na conta',[
+[[Copy the sign-in link, open it in your browser and press Agree. The next page will not load. Copy its address and paste it here.]]
+]=
+'Copie o link de login, abra no navegador e clique em Concordar. A pr\u{f3}xima p\u{e1}gina n\u{e3}o vai carregar. Copie o endere\u{e7}o dela e cole aqui.'
+,['Copy sign-in link']='Copiar link de login',['Paste the address']=
+'Cole o endere\u{e7}o',['Play from Spotify']='Tocar pelo Spotify',[
+'Mirror it in Yunk']='Espelhar no Yunk',['Disconnect']='Desconectar',[
+'Forget this Spotify login']='Esquecer este login do Spotify',[
+[[Music plays in your Spotify app on your PC or phone. Yunk shows it, controls it and finds the lyrics.]]
+]=
+'A m\u{fa}sica toca no seu app do Spotify no PC ou no celular. O Yunk mostra, controla e busca a letra.'
+,['You need Spotify Premium for this.']=
+'Voc\u{ea} precisa de Spotify Premium para isso.',[
+[[Spotify needs a few new permissions for your library. Copy a new sign-in link and connect again.]]
+]=
+'O Spotify precisa de algumas novas permiss\u{f5}es para sua biblioteca. Copie um novo link de login e conecte de novo.'
+,['Connecting to Spotify']='Conectando ao Spotify',[
+'Paste the address from your browser first.']=
+'Cole primeiro o endere\u{e7}o do navegador.',[
+'Dashboard link copied. Paste it in your browser.']=
+'Link do painel copiado. Cole no navegador.',[
+'Sign-in link copied. Paste it in your browser.']=
+'Link de login copiado. Cole no navegador.',[
+[[Your executor cannot copy text. Use one that supports setclipboard.]] ]=
+'Seu executor n\u{e3}o copia texto. Use um que suporte setclipboard.',[
+'Connected to Spotify']='Conectado ao Spotify',[
+'Open the Spotify connection panel']='Abrir o painel de conex\u{e3}o do Spotify'
+}local MONTHS={january='janeiro',february='fevereiro',march='mar\u{e7}o',april=
+'abril',may='maio',june='junho',july='julho',august='agosto',september=
+'setembro',october='outubro',november='novembro',december='dezembro'}local
+WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu='Qui',Fri='Sex',Sat='S\u{e1}b',Sun=
+'Dom'}local function translate(text)if type(text)~='string'or text==''then
+return text end if lang~='pt'then return text end local hit=DICT[text]if hit
+then return hit end local name=text:match('^Welcome back, (.+)$')if name then
+return'Bem-vindo de volta, '..name end local welcome=text:match(
 '^Welcome, (.+)$')if welcome then return'Bem-vindo, '..welcome end local place=
 text:match('^Place (%d+)$')if place then return'Lugar '..place end local by=text
 :match('^By (.+)$')if by then return'Por '..by end local month,year=text:match(
@@ -29795,7 +29829,8 @@ SUBTLE=kit.SUBTLE local WHITE,INK,PLAIN=Color3.fromRGB(242,242,244),Color3.
 fromRGB(18,18,20),Color3.new(1,1,1)local TEAL,TEAL_INK=Color3.fromRGB(14,46,40),
 Color3.fromRGB(56,224,186)local BLUE,BLUE_INK=Color3.fromRGB(13,40,51),Color3.
 fromRGB(64,186,255)local PURPLE,PURPLE_INK=Color3.fromRGB(38,28,62),Color3.
-fromRGB(168,120,255)local quick=TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.
+fromRGB(168,120,255)local SP_GREEN,SP_GREEN_INK=Color3.fromRGB(12,48,28),Color3.
+fromRGB(46,214,120)local quick=TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.
 EasingDirection.Out)local slideInfo=TweenInfo.new(0.7,Enum.EasingStyle.Quint,
 Enum.EasingDirection.Out)local textService=game:GetService('TextService')local
 uis=game:GetService('UserInputService')local deck={}_G._nv_decks[4]=deck local _
@@ -29933,9 +29968,9 @@ iconButton(card,'next',22,X+92,146,36,function()if type(_G._nv_mp3Next)==
 'function'then task.spawn(_G._nv_mp3Next)end end)iconButton(card,'popout',18,X+
 133,146,36,function()if _G._nv_openPlayer then _G._nv_openPlayer()end end)local
 lyricsBtn=iconButton(card,'lyrics',18,X+CW-36,146,36,function()if ui.setSeg then
-ui.setSeg('lyrics')end end)lyricsBtn.Visible=false local TW,TH,TY=152,100,H-18-
+ui.setSeg('lyrics')end end)lyricsBtn.Visible=false local TW,TH,TY=113,100,H-18-
 100 local function tile(n,iconName,label,onClick,tint,ink)local b=kit.
-softButton(card,18+(n-1)*(TW+14),TY,TW,TH,onClick,tint,18)local i=kit.icon(b,
+softButton(card,18+(n-1)*(TW+10),TY,TW,TH,onClick,tint,18)local i=kit.icon(b,
 iconName,22,16,16,ink or C.TEXT)i.ZIndex=22 kit.text(b,label,Enum.Font.
 GothamBold,14,C.TEXT,16,TH-52,TW-32,18).ZIndex=22 local s=kit.text(b,'',Enum.
 Font.GothamMedium,11,SUBTLE,16,TH-30,TW-32,14)s.ZIndex=22 return b,i,s end local
@@ -29944,8 +29979,10 @@ api()if a then a.shuffle(not a.shuffle())st.dirty=true ui.paintNow()end end)
 local shuffleGrad=shuffleTile:FindFirstChildOfClass('UIGradient')local _,_,
 librarySub=tile(2,'search','Library',function()ui.setSeg('library')ui.
 focusSearch()end,BLUE,BLUE_INK)local _,_,playlistSub=tile(3,'library',
-'Playlists',function()ui.setSeg('playlists')end,PURPLE,PURPLE_INK)local dragging
-,hovering,dragRel=false,false,0 local function relAt(x)return math.clamp((x-bar.
+'Playlists',function()ui.setSeg('playlists')end,PURPLE,PURPLE_INK)local _,_,
+spotifySub=tile(4,'headphones','Spotify',function()if _G._nv_openSpotify then
+pcall(_G._nv_openSpotify)end end,SP_GREEN,SP_GREEN_INK)local dragging,hovering,
+dragRel=false,false,0 local function relAt(x)return math.clamp((x-bar.
 AbsolutePosition.X)/math.max(1,bar.AbsoluteSize.X),0,1)end local function seekTo
 (rel)local a=api()local s=a and a.sound()if s and a.index()>0 and(s.TimeLength
 or 0)>0 then a.seek(rel*s.TimeLength)end end local function knobShown()tween(
@@ -29988,6 +30025,9 @@ and'On'or'Off'end local songs,pls=a and#a.library()or 0,a and#a.playlists()or 0
 local l=a and(songs==1 and'1 song'or(songs..' songs'))or'Loading'local p=a and(
 pls==1 and'1 playlist'or(pls..' playlists'))or'Loading'if librarySub.Text~=l
 then librarySub.Text=l end if playlistSub.Text~=p then playlistSub.Text=p end
+local sp=_G._nv_spotify local spOn=sp and sp.connected()and not sp.
+needsReconnect()local spSub=spOn and((_G._nv_musicSpotify==true)and'Active'or
+'Connected')or'Connect'if spotifySub.Text~=spSub then spotifySub.Text=spSub end
 local asset=cur and artFor(cur.name,idx)or nil if cur and not asset then
 fetchArt(cur.name)end if cover.Image~=(asset or'')then cover.Image=asset or''
 label.Image=asset or''end noteIcon.Visible=asset==nil local want=cur~=nil if

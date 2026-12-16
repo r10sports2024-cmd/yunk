@@ -12,6 +12,7 @@ local tween = env.tween
  local TEAL, TEAL_INK = Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186)
  local BLUE, BLUE_INK = Color3.fromRGB(13, 40, 51), Color3.fromRGB(64, 186, 255)
  local PURPLE, PURPLE_INK = Color3.fromRGB(38, 28, 62), Color3.fromRGB(168, 120, 255)
+local SP_GREEN, SP_GREEN_INK = Color3.fromRGB(12, 48, 28), Color3.fromRGB(46, 214, 120)
  local quick = TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
  local slideInfo = TweenInfo.new(0.7, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
  local textService = game:GetService("TextService")
@@ -334,9 +335,9 @@ local tween = env.tween
   end)
   lyricsBtn.Visible = false
 
-  local TW, TH, TY = 152, 100, H - 18 - 100
+  local TW, TH, TY = 113, 100, H - 18 - 100
   local function tile(n, iconName, label, onClick, tint, ink)
-   local b = kit.softButton(card, 18 + (n - 1) * (TW + 14), TY, TW, TH, onClick, tint, 18)
+   local b = kit.softButton(card, 18 + (n - 1) * (TW + 10), TY, TW, TH, onClick, tint, 18)
    local i = kit.icon(b, iconName, 22, 16, 16, ink or C.TEXT); i.ZIndex = 22
    kit.text(b, label, Enum.Font.GothamBold, 14, C.TEXT, 16, TH - 52, TW - 32, 18).ZIndex = 22
    local s = kit.text(b, "", Enum.Font.GothamMedium, 11, SUBTLE, 16, TH - 30, TW - 32, 14); s.ZIndex = 22
@@ -349,6 +350,9 @@ local tween = env.tween
   local shuffleGrad = shuffleTile:FindFirstChildOfClass("UIGradient")
   local _, _, librarySub = tile(2, "search", "Library", function() ui.setSeg("library"); ui.focusSearch() end, BLUE, BLUE_INK)
   local _, _, playlistSub = tile(3, "library", "Playlists", function() ui.setSeg("playlists") end, PURPLE, PURPLE_INK)
+  local _, _, spotifySub = tile(4, "headphones", "Spotify", function()
+   if _G._nv_openSpotify then pcall(_G._nv_openSpotify) end
+  end, SP_GREEN, SP_GREEN_INK)
 
   local dragging, hovering, dragRel = false, false, 0
   local function relAt(x) return math.clamp((x - bar.AbsolutePosition.X) / math.max(1, bar.AbsoluteSize.X), 0, 1) end
@@ -434,6 +438,10 @@ local tween = env.tween
    local p = a and (pls == 1 and "1 playlist" or (pls .. " playlists")) or "Loading"
    if librarySub.Text ~= l then librarySub.Text = l end
    if playlistSub.Text ~= p then playlistSub.Text = p end
+   local sp = _G._nv_spotify
+   local spOn = sp and sp.connected() and not sp.needsReconnect()
+   local spSub = spOn and ((_G._nv_musicSpotify == true) and "Active" or "Connected") or "Connect"
+   if spotifySub.Text ~= spSub then spotifySub.Text = spSub end
    local asset = cur and artFor(cur.name, idx) or nil
    if cur and not asset then fetchArt(cur.name) end
    if cover.Image ~= (asset or "") then cover.Image = asset or ""; label.Image = asset or "" end
