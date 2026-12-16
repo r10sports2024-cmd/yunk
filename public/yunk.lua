@@ -76,27 +76,215 @@ applying=false local DICT={['Home']='In\u{ed}cio',['Commands']='Comandos',[
 'Manter',['Discard']='Descartar',['Restore']='Restaurar',['Keyboard']='Teclado',
 ['Mouse']='Mouse',['Mobile']='Celular',['Language']='Idioma',['Portuguese']=
 'Portugu\u{ea}s',['English']='Ingl\u{ea}s',['Portugu\u{ea}s']='Portugu\u{ea}s',[
-'Ingl\u{ea}s']='Ingl\u{ea}s'}local MONTHS={january='janeiro',february=
-'fevereiro',march='mar\u{e7}o',april='abril',may='maio',june='junho',july=
-'julho',august='agosto',september='setembro',october='outubro',november=
-'novembro',december='dezembro'}local WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu
-='Qui',Fri='Sex',Sat='S\u{e1}b',Sun='Dom'}local function translate(text)if type(
-text)~='string'or text==''then return text end if lang~='pt'then return text end
-local hit=DICT[text]if hit then return hit end local name=text:match(
-'^Welcome back, (.+)$')if name then return'Bem-vindo de volta, '..name end local
-welcome=text:match('^Welcome, (.+)$')if welcome then return'Bem-vindo, '..
-welcome end local place=text:match('^Place (%d+)$')if place then return'Lugar '
-..place end local by=text:match('^By (.+)$')if by then return'Por '..by end
-local month,year=text:match('^Joined Roblox in (%a+) (%d+)$')if month and year
-then return'Entrou no Roblox em '..(MONTHS[month:lower()]or month)..' de '..year
-end local days=text:match('^Account (%d+) days? old$')if days then return
-'Conta com '..days..(days=='1'and' dia'or' dias')end local years=text:match(
+'Ingl\u{ea}s']='Ingl\u{ea}s',['Loading your commands']=
+'Carregando seus comandos',['Commands are loading']='Carregando comandos',[
+'Commands you run show up here']=
+'Os comandos que voc\u{ea} executa aparecem aqui',['Nothing yet']='Nada ainda',[
+'Nothing matches that']='Nada corresponde a isso',['Type a command']=
+'Digite um comando',['Run a command']='Executar um comando',['Quick toggles']=
+'Atalhos r\u{e1}pidos',['Toggles']='Interruptores',['Recent']='Recentes',[
+'Favorites']='Favoritos',['Custom']='Personalizado',['Fly around freely']=
+'Voe livremente',['Walk through walls']='Atravesse paredes',[
+'See everyone through walls']='Veja todos atrav\u{e9}s das paredes',['Float']=
+'Flutuar',['Hover where you stand']='Fique flutuando onde est\u{e1}',[
+'Infinite jump']='Pulo infinito',['Jump again in mid air']=
+'Pule novamente no ar',['Jump']='Pulo',['Try again']='Tentar novamente',[
+'Loading your music']='Carregando sua m\u{fa}sica',['Getting your music ready']=
+'Preparando sua m\u{fa}sica',['Getting the player ready']='Preparando o player',
+['Loading songs']='Carregando m\u{fa}sicas',['Loading your Liked Songs']=
+'Carregando suas m\u{fa}sicas curtidas',['Loading your playlists']=
+'Carregando suas playlists',['No songs yet']='Nenhuma m\u{fa}sica ainda',[
+'Search SoundCloud in Library to add some']='Busque no SoundCloud',[
+'Search songs or SoundCloud']='Pesquise m\u{fa}sicas ou SoundCloud',[
+'Search SoundCloud']='Pesquisar no SoundCloud',['Search Spotify']=
+'Pesquisar no Spotify',['Searching SoundCloud']='Pesquisando no SoundCloud',[
+'Searching Spotify']='Pesquisando no Spotify',['SoundCloud results']=
+'Resultados do SoundCloud',['Spotify results']='Resultados do Spotify',[
+'No results on SoundCloud']='Nenhum resultado no SoundCloud',[
+'Nothing found on Spotify.']='Nada encontrado no Spotify.',['Up next']=
+'A seguir',['Library']='Biblioteca',['Playlists']='Playlists',['Lyrics']=
+'Letras',['Playlist']='Playlist',['Playlist name']='Nome da playlist',[
+'New playlist name']='Nome da nova playlist',['Rename']='Renomear',[
+'No playlists yet.']='Nenhuma playlist ainda.',[
+[[No playlists yet. Name one above and press Enter to create it.]] ]=
+'Nenhuma playlist ainda. D\u{ea} um nome acima e pressione Enter para criar.',[
+'Nothing else is queued. Pick something from Library.']=
+'Nada mais na fila. Escolha algo na Biblioteca.',['Liked Songs']=
+'M\u{fa}sicas curtidas',['No liked songs yet.']=
+'Nenhuma m\u{fa}sica curtida ainda.',['Recently played']='Tocadas recentemente',
+['Your library is empty.']='Sua biblioteca est\u{e1} vazia.',[
+'This playlist is empty.']='Esta playlist est\u{e1} vazia.',['Hold to delete']=
+'Segure para excluir',['Hold a playlist to delete it']=
+'Segure uma playlist para exclu\u{ed}-la',['Finding lyrics']='Procurando letras'
+,['Lyrics are not available right now.']=
+'Letras n\u{e3}o dispon\u{ed}veis agora.',['No lyrics found for this song.']=
+'Nenhuma letra encontrada para esta m\u{fa}sica.',['This song is instrumental.']
+='Esta m\u{fa}sica \u{e9} instrumental.',['Play a song to see its lyrics here.']
+='Toque uma m\u{fa}sica para ver a letra aqui.',[
+'Press play to start your library']='Aperte play para iniciar sua biblioteca',[
+'Every song is already in this playlist.']=
+'Todas as m\u{fa}sicas j\u{e1} est\u{e3}o nesta playlist.',[
+'This playlist has no songs in your library yet']=
+'Esta playlist ainda n\u{e3}o tem m\u{fa}sicas da sua biblioteca',[
+'Saving to your library']='Salvando na sua biblioteca',['Deleted']=
+'Exclu\u{ed}da',['Albums']='\u{c1}lbuns',['Songs']='M\u{fa}sicas',[
+'Apple Music is linked']='Apple Music conectado',['Apple Music is paused']=
+'Apple Music pausado',['Apple Music is closed']='Apple Music fechado',[
+'Playing from Apple Music']='Tocando pelo Apple Music',['Playing from Spotify']=
+'Tocando pelo Spotify',['Your Spotify library']='Sua biblioteca do Spotify',[
+'Up next on Spotify']='A seguir no Spotify',[
+'Spotify has nothing queued right now.']=
+'O Spotify n\u{e3}o tem nada na fila agora.',[
+'Play something in Apple Music to see it here']=
+'Toque algo no Apple Music para ver aqui',[
+'Play something in Spotify to see it here']=
+'Toque algo no Spotify para ver aqui',['Search players']='Pesquisar jogadores',[
+'Filter']='Filtrar',['Team']='Time',['Everyone']='Todos',['Nearby']=
+'Pr\u{f3}ximos',['Friends here']='Amigos aqui',['No friends in this server']=
+'Nenhum amigo neste servidor',['New account']='Conta nova',['Selected']=
+'Selecionado',['Spectate']='Espectar',['Copy name']='Copiar nome',['Go to']=
+'Ir at\u{e9}',['Clipboard is not available']=
+'\u{c1}rea de transfer\u{ea}ncia indispon\u{ed}vel',['Distance unknown']=
+'Dist\u{e2}ncia desconhecida',['Discover something for your game']=
+'Descubra algo para o seu jogo',['Search scripts or games']=
+'Pesquisar scripts ou jogos',['Trending']='Em alta',['Keyless']='Sem key',[
+'Suggested']='Sugeridos',['No scripts found']='Nenhum script encontrado',[
+"Couldn't load scripts"]='N\u{e3}o foi poss\u{ed}vel carregar os scripts',[
+'Try again, or switch the source at the top right.']=
+[[Tente novamente ou troque a fonte no canto superior direito.]],[
+'Nothing selected']='Nada selecionado',['No description yet.']=
+'Sem descri\u{e7}\u{e3}o ainda.',['No stats yet']='Sem estat\u{ed}sticas ainda',
+['Unknown author']='Autor desconhecido',['Untitled']='Sem t\u{ed}tulo',[
+'Verified']='Verificado',['Patched']='Corrigido',['Views']=
+'Visualiza\u{e7}\u{f5}es',['Likes']='Curtidas',['Runs']='Execu\u{e7}\u{f5}es',[
+'Run']='Executar',['Key system']='Sistema de key',['Key link']='Link da key',[
+'Link']='Link',['Script']='Script',['Search unavailable']=
+'Pesquisa indispon\u{ed}vel',['No suggested scripts here yet']=
+'Nenhum script sugerido aqui ainda',['Recent uploads']='Envios recentes',[
+'This script has no source to run.']=
+'Este script n\u{e3}o tem c\u{f3}digo para executar.',[
+"Couldn't save this script."]='N\u{e3}o foi poss\u{ed}vel salvar este script.',[
+"Saving isn't available here."]=
+'Salvar n\u{e3}o est\u{e1} dispon\u{ed}vel aqui.',[
+"Your executor can't copy to the clipboard."]=
+'Seu executor n\u{e3}o pode copiar para a \u{e1}rea de transfer\u{ea}ncia.',[
+'Your executor does not provide an HTTP request function.']=
+'Seu executor n\u{e3}o fornece fun\u{e7}\u{e3}o de requisi\u{e7}\u{e3}o HTTP.',[
+'About']='Sobre',['Tags']='Tags',['Scope']='Escopo',['Body']='Corpo',['Page']=
+'P\u{e1}gina',['Loading']='Carregando',['Discord invite']='Convite do Discord',[
+'Saves']='Salvamentos',['Make Yunk feel like yours']=
+'Deixe o Yunk com a sua cara',['Categories']='Categorias',['Search settings']=
+'Pesquisar configura\u{e7}\u{f5}es',[
+'Commands, keybinds, alerts, performance and sound']=
+'Comandos, atalhos, alertas, desempenho e som',['Quick settings']=
+'Ajustes r\u{e1}pidos',['Shortcuts']='Atalhos',['Unlock FPS']='Liberar FPS',[
+'Nametags']='Nametags',['Anti-spam']='Anti-spam',['Anti-spam bot']=
+'Bot anti-spam',['Prefix']='Prefixo',['Starts a chat command']=
+'Inicia um comando no chat',['Toggle interface']='Alternar interface',[
+'Open or close Yunk']='Abrir ou fechar o Yunk',['Command bar']=
+'Barra de comandos',['Open the command bar']='Abrir a barra de comandos',[
+'Open panel on run']='Abrir painel ao executar',[
+[[Commands open their panel, or show a settings button when off]] ]=
+'Comandos abrem seu painel, ou mostram um bot\u{e3}o de ajustes quando desligados'
+,['Behavior']='Comportamento',['Behaviour']='Comportamento',['AI Agent']=
+'Agente de IA',['Identity']='Identidade',['Logging']='Registro',['Tools']=
+'Ferramentas',['Configs']='Perfis',['Performance']='Desempenho',['Roblox UI']=
+'Interface da Roblox',['Alerts']='Alertas',['Chat protection']=
+'Prote\u{e7}\u{e3}o do chat',['Keybinds']='Atalhos',['Provider']='Provedor',[
+'Spotify']='Spotify',['Wallpaper']='Papel de parede',['Layouts']='Layouts',[
+'Local identity']='Identidade local',['Privacy']='Privacidade',['Saved configs']
+='Perfis salvos',['Saved layouts']='Layouts salvos',['Sound']='Som',['Tabs']=
+'Abas',['Transparency']='Transpar\u{ea}ncia',['Username']='Nome de usu\u{e1}rio'
+,['Windows']='Janelas',['Chat log']='Registro do chat',['Display name']=
+'Nome de exibi\u{e7}\u{e3}o',['Frame rate']='Taxa de quadros',['From files']=
+'Dos arquivos',['Hide nametags']='Ocultar nametags',['Immersive music']=
+'M\u{fa}sica imersiva',['Imports']='Importa\u{e7}\u{f5}es',['Interface']=
+'Interface',['Join log']='Registro de entradas',['Paste a Discord webhook URL']=
+'Cole a URL do webhook do Discord',['Permissions']='Permiss\u{f5}es',[
+'Press a key']='Pressione uma tecla',['Session']='Sess\u{e3}o',['Source']=
+'Fonte',['Apply']='Aplicar',['Auto-collapse contents']=
+'Recolher conte\u{fa}do automaticamente',['Auto-align cards']=
+'Alinhar cart\u{f5}es automaticamente',['Auto-exec on teleport']=
+'Auto-executar ao teleportar',['Back to how Yunk sets it']=
+'Voltar ao padr\u{e3}o do Yunk',['Background']='Segundo plano',[
+'Blur the game behind the Player and the open Island']=
+'Desfoca o jogo atr\u{e1}s do Player e da Ilha aberta',['Cap FPS in background']
+='Limitar FPS em segundo plano',['Chat darkness']='Escurid\u{e3}o do chat',[
+'Chat webhook']='Webhook do chat',[
+'Closing a window tucks it into a tab at the screen edge']=
+'Fechar uma janela a guarda numa aba na borda da tela',['Color top buttons']=
+'Colorir bot\u{f5}es superiores',['Copy']='Copiar',['Cover blur']=
+'Desfoque da capa',["Darken Roblox's chat window and input bar"]=
+'Escurece o chat e a barra de digita\u{e7}\u{e3}o da Roblox',[
+'Drag a box to choose where a pop-out opens']=
+'Arraste uma caixa para escolher onde o pop-out abre',[
+"Fade the backing behind Roblox's top bar buttons"]=
+'Esmaece o fundo atr\u{e1}s dos bot\u{f5}es da barra superior da Roblox',[
+'Fold the dashboard when the pointer leaves']=
+'Recolhe o painel quando o cursor sai',[
+'Full-bleed album art that spreads behind the controls']=
+'Capa em tela cheia atr\u{e1}s dos controles',['Glass blur']='Desfoque do vidro'
+,['Glide']='Deslizar',['Go past the 60 FPS limit']=
+'Ultrapassar o limite de 60 FPS',['Greet me when Yunk loads']=
+'Cumprimentar quando o Yunk carregar',[
+'Adjust speed, jump and similar values from the Island']=
+'Ajuste velocidade, pulo e valores parecidos pela Ilha',[
+'A music player panel you can keep open']=
+'Um painel de m\u{fa}sica que voc\u{ea} pode deixar aberto',['Animate']='Animar'
+,['API key']='Chave de API',['AI/ holds the scripts you wrote.']=
+'AI/ guarda os scripts que voc\u{ea} escreveu.',['Avatar']='Avatar',['Blur']=
+'Desfoque',['Custom address']='Endere\u{e7}o personalizado',['Default']=
+'Padr\u{e3}o',['Enter']='Enter',['Failed']='Falhou',['Featured']='Destaques',[
+'Not now']='Agora n\u{e3}o',['Open and close']='Abrir e fechar',['Run']=
+'Executar',['Saved']='Salvo',['Skip']='Pular',['What it does']='O que faz',[
+'Choose a user']='Escolha um usu\u{e1}rio',['Pick someone from the list']=
+'Escolha algu\u{e9}m da lista',['Commands that work on other Yunk users']=
+'Comandos que funcionam em outros usu\u{e1}rios do Yunk',['Get Plus']=
+'Obter Plus',['No Plus']='Sem Plus',['Plus only']='S\u{f3} no Plus',[
+'Yunk users']='Usu\u{e1}rios do Yunk',['Search display name or @username']=
+'Pesquise nome de exibi\u{e7}\u{e3}o ou @usu\u{e1}rio',['Nobody here yet']=
+'Ningu\u{e9}m aqui ainda',[
+[[Other players running Yunk in this server show up here automatically.]] ]=
+[[Outros jogadores usando Yunk neste servidor aparecem aqui automaticamente.]],[
+'Pick a user']='Escolha um usu\u{e1}rio',['Connecting']='Conectando',['Ready']=
+'Pronto',['Plus active']='Plus ativo',['Connected through Yunk']=
+'Conectado pelo Yunk',[
+'Plus commands need Yunk Plus. Get it at yunk.pro/purchase']=
+[[Comandos Plus precisam do Yunk Plus. Obtenha em yunk.pro/purchase]],['Sent']=
+'Enviado',['Visit yunk.pro/purchase']='Visite yunk.pro/purchase',['Freeze']=
+'Congelar',['Bring']='Trazer',['Fake Ban']='Ban falso',['Drunk']='B\u{ea}bado',[
+'Flip']='Girar',['Spasm']='Espasmo',['Cooldown']='Recarga',[
+'Pick a song from your library']='Escolha uma m\u{fa}sica',['Run']='Executar',[
+'Loaded']='Carregado',['Link copied']='Link copiado',['Copied to clipboard']=
+'Copiado para a \u{e1}rea de transfer\u{ea}ncia',['Saved to your library']=
+'Salvo na sua biblioteca'}local MONTHS={january='janeiro',february='fevereiro',
+march='mar\u{e7}o',april='abril',may='maio',june='junho',july='julho',august=
+'agosto',september='setembro',october='outubro',november='novembro',december=
+'dezembro'}local WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu='Qui',Fri='Sex',Sat
+='S\u{e1}b',Sun='Dom'}local function translate(text)if type(text)~='string'or
+text==''then return text end if lang~='pt'then return text end local hit=DICT[
+text]if hit then return hit end local name=text:match('^Welcome back, (.+)$')if
+name then return'Bem-vindo de volta, '..name end local welcome=text:match(
+'^Welcome, (.+)$')if welcome then return'Bem-vindo, '..welcome end local place=
+text:match('^Place (%d+)$')if place then return'Lugar '..place end local by=text
+:match('^By (.+)$')if by then return'Por '..by end local month,year=text:match(
+'^Joined Roblox in (%a+) (%d+)$')if month and year then return
+'Entrou no Roblox em '..(MONTHS[month:lower()]or month)..' de '..year end local
+days=text:match('^Account (%d+) days? old$')if days then return'Conta com '..
+days..(days=='1'and' dia'or' dias')end local years=text:match(
 '^Account (%d+) years? old$')if years then return'Conta com '..years..(years==
 '1'and' ano'or' anos')end local n1=text:match(
 '^(%d+) of them is playing this game$')if n1 then return n1..
 ' deles est\u{e1} jogando este jogo'end local n2=text:match(
 '^(%d+) of them are playing this game$')if n2 then return n2..
-' deles est\u{e3}o jogando este jogo'end local num,suf=text:match(
+' deles est\u{e3}o jogando este jogo'end local cmdsReady=text:match(
+'^(%d+) commands ready$')if cmdsReady then return cmdsReady..' comandos prontos'
+end local songCount=text:match('^(%d+) songs? in your library$')if songCount
+then return songCount..(songCount=='1'and' m\u{fa}sica na sua biblioteca'or
+' m\u{fa}sicas na sua biblioteca')end local tryCmd=text:match('^Try (.+)$')if
+tryCmd then return'Tente '..tryCmd end local ran=text:match('^Running (.+)$')if
+ran then return'Executando '..ran end local plusCd=text:match('^Cooldown (.+)$')
+if plusCd then return'Recarga '..plusCd end local num,suf=text:match(
 '^(%d+)([dy])$')if num then return num..(suf=='y'and'a'or'd')end local wd,day=
 text:match('^(%a%a%a) (%d+)$')if wd and WEEKDAYS[wd]then return WEEKDAYS[wd]..
 ' '..day end local count,noun=text:match('^(%d+) (%a+)$')if count and DICT[noun]
