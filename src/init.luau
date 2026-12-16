@@ -201,11 +201,11 @@ if not game:IsLoaded() then game.Loaded:Wait() end
 		return _safeLoadstring(body)
 	end
 	task.spawn(function()
-		task.wait(math.max(0, 5 - (os.clock() - _nvL.bootAt)))
+		task.wait(math.max(0, 12 - (os.clock() - _nvL.bootAt)))
 		local settingsBy = os.clock() + 10
 		while not _nvL.settingsLoaded and os.clock() < settingsBy do task.wait(0.2) end
 		local chunk
-		for attempt = 1, CLIENT_LOAD_ATTEMPTS do
+		for attempt = 1, math.min(CLIENT_LOAD_ATTEMPTS, 2) do
 			if running() then return end
 			local ok, fn = pcall(fetchClient)
 			chunk = ok and type(fn) == "function" and fn or nil
@@ -5527,16 +5527,16 @@ do
 	end
 	local hooked = setmetatable({}, { __mode = "k" })
 	local function fixLabel(obj)
-		if typeof(obj) ~= "Instance" then return end
-		if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then return end
 		local ok, txt = pcall(function() return obj.Text end)
 		if not ok or type(txt) ~= "string" then return end
+		if not txt:lower():find("novoline", 1, true) then return end
 		local fixed = fixBrand(txt)
 		if fixed ~= txt then pcall(function() obj.Text = fixed end) end
 	end
 	local function watch(obj)
 		if typeof(obj) ~= "Instance" then return end
-		if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then return end
+		local cls = obj.ClassName
+		if cls ~= "TextLabel" and cls ~= "TextButton" and cls ~= "TextBox" then return end
 		if hooked[obj] then return end
 		hooked[obj] = true
 		fixLabel(obj)
@@ -5545,22 +5545,6 @@ do
 		end)
 	end
 	pcall(function() game.DescendantAdded:Connect(watch) end)
-	pcall(function()
-		local cg = game:GetService("CoreGui")
-		cg.DescendantAdded:Connect(watch)
-		for _, d in ipairs(cg:GetDescendants()) do watch(d) end
-	end)
-	task.spawn(function()
-		pcall(function()
-			for _, d in ipairs(workspace:GetDescendants()) do watch(d) end
-		end)
-		pcall(function()
-			local pg = _nvL.lp and _nvL.lp:FindFirstChildOfClass("PlayerGui")
-			if pg then
-				for _, d in ipairs(pg:GetDescendants()) do watch(d) end
-			end
-		end)
-	end)
 end
 
 end)(...)

@@ -1336,7 +1336,10 @@ refresh='arrow-clockwise-24-filled',addcircle='add-circle-24-filled',
 subtractcircle='subtract-circle-24-filled',plugconnected=
 'plug-connected-24-filled'}local REMOTE={discord=
 [[https://img.icons8.com/ios-filled/100/FFFFFF/discord-logo.png]]}local sprites,
-pending,ready={},{},false local function hideGlyph(img)local g=img:
+pending,ready={},{},false local failed,wanted,want={},{},{}local iconLib=nil
+local function requestIcon(name)if type(name)~='string'or name==''then return
+end if sprites[name]or failed[name]or wanted[name]then return end wanted[name]=
+true want[#want+1]=name end local function hideGlyph(img)local g=img:
 FindFirstChild('NvGlyph')if g then g.Visible=false end end local function plain(
 img,image)hideGlyph(img)img.Image=image img.ImageRectOffset=Vector2.zero img.
 ImageRectSize=Vector2.zero end local function glyph(img)local g=img:
@@ -1350,43 +1353,45 @@ TextTransparency=img.ImageTransparency end img:GetPropertyChangedSignal(
 Connect(sync)img:GetPropertyChangedSignal('ZIndex'):Connect(function()g.ZIndex=
 img.ZIndex end)img:GetPropertyChangedSignal('Image'):Connect(function()if img.
 Image~=''then g.Visible=false end end)sync()g.Parent=img return g end function
-_G._nv_fluentIcon(name)if type(name)=='string'and(MAP[name]or REMOTE[name])and(
-not ready or sprites[name])then return name end return''end function _G.
-_nv_setIcon(img,name)if typeof(img)~='Instance'then return end if type(name)~=
-'string'or name==''then pending[img]=nil img:SetAttribute('NvIcon',nil)plain(img
-,'')return end local head=string.sub(name,1,8)if head=='rbxasset'or head==
-'rbxthumb'then pending[img]=nil img:SetAttribute('NvIcon',nil)plain(img,name)
-return end img:SetAttribute('NvIcon',name)local s=sprites[name]if s then pending
-[img]=nil if s[4]then plain(img,'')local g=glyph(img)if g.FontFace~=s[4]then g.
-FontFace=s[4]end if g.Text~=s[5]then g.Text=s[5]end g.Visible=true return end
-hideGlyph(img)img.Image=s[1]img.ImageRectOffset=s[2]img.ImageRectSize=s[3]return
-end if(MAP[name]or REMOTE[name])and not ready then pending[img]=true end plain(
-img,'')end function _G._nv_lazyFluent(img,name)if img then _G._nv_setIcon(img,
-name)end end if _nvL.iconQueue then for img,name in _nvL.iconQueue do _G.
-_nv_setIcon(img,name)end _nvL.iconQueue=nil end _G._nv_moltoReady=false task.
-spawn(function()local molto for attempt=1,3 do pcall(function()local body=_nvL.
-_nvHttpGet(MOLTO_URL,{minLen=32,expect='lua',retries=2,retryDelay=0.8})local
-chunk=type(body)=='string'and _safeLoadstring(body)if not chunk then return end
-local ok,lib=pcall(chunk)if ok and type(lib)=='table'and type(lib.GetAsset)==
-'function'then molto=lib end end)if molto or attempt==3 then break end task.
-wait(attempt*2)end if molto then local byProvider={}for _,id in MAP do local
-provider,name=string.match(id,'^(%w+):(.+)$')provider=provider or'fluent'
-byProvider[provider]=byProvider[provider]or{}table.insert(byProvider[provider],
-name or id)end for provider,names in byProvider do pcall(molto.PreloadAsync,
-names,provider)end for key,id in MAP do local provider,name=string.match(id,
-'^(%w+):(.+)$')local ok,a=pcall(molto.GetAsset,name or id,provider or'fluent')if
-not ok then break end if type(a)=='table'and type(a.Url)=='string'and a.Url~=''
-then local face=typeof(a.FontFace)=='Font'and type(a.Text)=='string'and a.
-FontFace or nil sprites[key]={a.Url,a.ImageRectOffset,a.ImageRectSize,face,face
-and a.Text or nil}end end end for key,url in REMOTE do pcall(function()local
-file='Yunk/icon_'..key..'.png'if not isfile(file)then local body=_nvL.
-_nvHttpGet(url,{minLen=64,retries=2,retryDelay=0.6})if type(body)~='string'or
-body:sub(1,8)~='\137PNG\r\n\26\n'then return end if not isfolder('Yunk')then
-makefolder('Yunk')end writefile(file,body)end local asset=getcustomasset(file)if
-type(asset)=='string'and asset~=''then sprites[key]={asset,Vector2.zero,Vector2.
-zero}end end)end ready=true _G._nv_moltoReady=true local queued=pending pending=
-{}for img in queued do local name=img:GetAttribute('NvIcon')if type(name)==
-'string'and name~=''then pcall(_G._nv_setIcon,img,name)end end end)end end
+_G._nv_fluentIcon(name)if type(name)=='string'and(MAP[name]or REMOTE[name])then
+return name end return''end function _G._nv_setIcon(img,name)if typeof(img)~=
+'Instance'then return end if type(name)~='string'or name==''then pending[img]=
+nil img:SetAttribute('NvIcon',nil)plain(img,'')return end local head=string.sub(
+name,1,8)if head=='rbxasset'or head=='rbxthumb'then pending[img]=nil img:
+SetAttribute('NvIcon',nil)plain(img,name)return end img:SetAttribute('NvIcon',
+name)local s=sprites[name]if s then pending[img]=nil if s[4]then plain(img,'')
+local g=glyph(img)if g.FontFace~=s[4]then g.FontFace=s[4]end if g.Text~=s[5]then
+g.Text=s[5]end g.Visible=true return end hideGlyph(img)img.Image=s[1]img.
+ImageRectOffset=s[2]img.ImageRectSize=s[3]return end if MAP[name]or REMOTE[name]
+then if failed[name]then pending[img]=nil else pending[img]=true requestIcon(
+name)end end plain(img,'')end function _G._nv_lazyFluent(img,name)if img then _G
+._nv_setIcon(img,name)end end if _nvL.iconQueue then for img,name in _nvL.
+iconQueue do _G._nv_setIcon(img,name)end _nvL.iconQueue=nil end _G.
+_nv_moltoReady=true local function loadIcon(key)if type(key)~='string'or key==''
+or sprites[key]or failed[key]then return end if REMOTE[key]then local ok,res=
+pcall(function()local file='Yunk/icon_'..key..'.png'if not isfile(file)then
+local body=_nvL._nvHttpGet(REMOTE[key],{minLen=64,retries=1,retryDelay=0.6})if
+type(body)~='string'or body:sub(1,8)~='\137PNG\r\n\26\n'then return nil end if
+not isfolder('Yunk')then makefolder('Yunk')end writefile(file,body)end return
+getcustomasset(file)end)if ok and type(res)=='string'and res~=''then sprites[key
+]={res,Vector2.zero,Vector2.zero}else failed[key]=true end return end local id=
+MAP[key]if not iconLib or not id then failed[key]=true return end local ok,a=
+pcall(function()local provider,nm=string.match(id,'^(%w+):(.+)$')return iconLib.
+GetAsset(nm or id,provider or'fluent')end)if ok and type(a)=='table'and type(a.
+Url)=='string'and a.Url~=''then local face=typeof(a.FontFace)=='Font'and type(a.
+Text)=='string'and a.FontFace or nil sprites[key]={a.Url,a.ImageRectOffset,a.
+ImageRectSize,face,face and a.Text or nil}else failed[key]=true end end
+local function flushIcon(key)for img in pending do if typeof(img)~='Instance'or
+img.Parent==nil then pending[img]=nil else local nm=img:GetAttribute('NvIcon')if
+nm==key then pending[img]=nil pcall(_G._nv_setIcon,img,nm)end end end end task.
+spawn(function()for attempt=1,3 do pcall(function()local body=_nvL._nvHttpGet(
+MOLTO_URL,{minLen=32,expect='lua',retries=1,retryDelay=0.6})local chunk=type(
+body)=='string'and _safeLoadstring(body)if not chunk then return end local ok,
+lib=pcall(chunk)if ok and type(lib)=='table'and type(lib.GetAsset)=='function'
+then iconLib=lib end end)if iconLib or attempt==3 then break end task.wait(
+attempt*1.5)end ready=true while true do while#want>0 do local key=table.remove(
+want)wanted[key]=nil local ok=pcall(loadIcon,key)if not ok then failed[key]=true
+end pcall(flushIcon,key)task.wait(0.02)end task.wait(0.25)end end)end end
 function __DARKLUA_BUNDLE_MODULES.l():typeof(__modImpl())local v=
 __DARKLUA_BUNDLE_MODULES.cache.l if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.l=v end return v.c end end do local function
@@ -37345,44 +37350,44 @@ CLIENT_LOAD_RETRY_INTERVAL_SEC=1.2 local function fetchClient()if type(_G.
 _nv_installWsThrottle)=='function'then pcall(_G._nv_installWsThrottle)end local
 body=_nvL._nvHttpGet(CLIENT_URL,{minLen=32,expect='lua',retries=2,retryDelay=0.8
 })if type(body)~='string'then return nil end return _safeLoadstring(body)end
-task.spawn(function()task.wait(math.max(0,5-(os.clock()-_nvL.bootAt)))local
+task.spawn(function()task.wait(math.max(0,12-(os.clock()-_nvL.bootAt)))local
 settingsBy=os.clock()+10 while not _nvL.settingsLoaded and os.clock()<settingsBy
-do task.wait(0.2)end local chunk for attempt=1,CLIENT_LOAD_ATTEMPTS do if
-running()then return end local ok,fn=pcall(fetchClient)chunk=ok and type(fn)==
-'function'and fn or nil if chunk then break end if attempt<CLIENT_LOAD_ATTEMPTS
-then task.wait(CLIENT_LOAD_RETRY_INTERVAL_SEC)end end if chunk and not running()
-then pcall(chunk)else env._nv_tags=nil end end)end)()if _G._nv_ls_setstage then
-_G._nv_ls_setstage('Loading resources..',0.32)elseif _G._nv_ls_status then _G.
-_nv_ls_status.Text='Loading resources..'end local tweenService=game:GetService(
-'TweenService')local players=game:GetService('Players')local runService=game:
-GetService('RunService')local userInputService=game:GetService(
-'UserInputService')_nvL.marketplaceService=game:GetService('MarketplaceService')
-_nvL.lp=players.LocalPlayer if not _nvL.lp then pcall(function()_nvL.lp=players.
-LocalPlayerAdded:Wait()end)end do local refHolder local nilRef local function
-holder()if not refHolder then refHolder=createInstance('Part')end return
-refHolder end local function mintRef(inst)local ok,handle=pcall(function()local
-box=holder()box:SetAttribute('r',inst)return box:GetAttribute('r')end)if ok and
-typeof(handle)=='InstanceHandle'then return handle end return nil end _G.
-_nv_setRepRoot=function(root,target)if not root or typeof(sethiddenproperty)~=
-'function'then return false end if nilRef==nil then nilRef=false if typeof(
-gethiddenproperty)=='function'then local ok,value=pcall(gethiddenproperty,
-holder(),'PhysicsRepRootRef')if ok and typeof(value)=='InstanceHandle'then
-nilRef=value end end end if nilRef then local ref=nilRef if target then ref=
-mintRef(target)end if ref and pcall(sethiddenproperty,root,'PhysicsRepRootRef',
-ref)then return true end end return(pcall(sethiddenproperty,root,
-'PhysicsRepRootPart',target))end end function _nvL.getClientPingMs()local ok,ms=
-pcall(function()return math.floor(_nvL.lp:GetNetworkPing()*1000)end)if ok then
-return ms end ok,ms=pcall(function()return math.floor(game:GetService('Stats').
-Network.ServerStatsItem['Data Ping']:GetValue())end)return ok and ms or 0 end
-_nvL.gui=_nvL.lp:WaitForChild('PlayerGui')local mouse=_nvL.lp:GetMouse()local
-_isMobile=userInputService.TouchEnabled and not userInputService.KeyboardEnabled
-local C={PANEL=Color3.fromRGB(23,23,23),STROKE=Color3.fromRGB(55,55,55),ACCENT=
-Color3.fromRGB(226,226,226),TEXT=Color3.fromRGB(244,244,244),DIM=Color3.fromRGB(
-160,160,160),ACTION=Color3.fromRGB(238,238,238),DANGER=Color3.fromRGB(239,68,68)
-,BG=Color3.fromRGB(18,18,18),CARD=Color3.fromRGB(30,30,30),ELEVATED=Color3.
-fromRGB(40,40,40),OVERLAY=Color3.fromRGB(15,15,15),SHINE=Color3.fromRGB(255,255,
-255),DIV=Color3.fromRGB(44,44,44),SUB=Color3.fromRGB(205,205,205),TIME=Color3.
-fromRGB(190,190,190),GLOW=Color3.fromRGB(110,110,110)}function _G.
+do task.wait(0.2)end local chunk for attempt=1,math.min(CLIENT_LOAD_ATTEMPTS,2)
+do if running()then return end local ok,fn=pcall(fetchClient)chunk=ok and type(
+fn)=='function'and fn or nil if chunk then break end if attempt<
+CLIENT_LOAD_ATTEMPTS then task.wait(CLIENT_LOAD_RETRY_INTERVAL_SEC)end end if
+chunk and not running()then pcall(chunk)else env._nv_tags=nil end end)end)()if
+_G._nv_ls_setstage then _G._nv_ls_setstage('Loading resources..',0.32)elseif _G.
+_nv_ls_status then _G._nv_ls_status.Text='Loading resources..'end local
+tweenService=game:GetService('TweenService')local players=game:GetService(
+'Players')local runService=game:GetService('RunService')local userInputService=
+game:GetService('UserInputService')_nvL.marketplaceService=game:GetService(
+'MarketplaceService')_nvL.lp=players.LocalPlayer if not _nvL.lp then pcall(
+function()_nvL.lp=players.LocalPlayerAdded:Wait()end)end do local refHolder
+local nilRef local function holder()if not refHolder then refHolder=
+createInstance('Part')end return refHolder end local function mintRef(inst)local
+ok,handle=pcall(function()local box=holder()box:SetAttribute('r',inst)return box
+:GetAttribute('r')end)if ok and typeof(handle)=='InstanceHandle'then return
+handle end return nil end _G._nv_setRepRoot=function(root,target)if not root or
+typeof(sethiddenproperty)~='function'then return false end if nilRef==nil then
+nilRef=false if typeof(gethiddenproperty)=='function'then local ok,value=pcall(
+gethiddenproperty,holder(),'PhysicsRepRootRef')if ok and typeof(value)==
+'InstanceHandle'then nilRef=value end end end if nilRef then local ref=nilRef if
+target then ref=mintRef(target)end if ref and pcall(sethiddenproperty,root,
+'PhysicsRepRootRef',ref)then return true end end return(pcall(sethiddenproperty,
+root,'PhysicsRepRootPart',target))end end function _nvL.getClientPingMs()local
+ok,ms=pcall(function()return math.floor(_nvL.lp:GetNetworkPing()*1000)end)if ok
+then return ms end ok,ms=pcall(function()return math.floor(game:GetService(
+'Stats').Network.ServerStatsItem['Data Ping']:GetValue())end)return ok and ms or
+0 end _nvL.gui=_nvL.lp:WaitForChild('PlayerGui')local mouse=_nvL.lp:GetMouse()
+local _isMobile=userInputService.TouchEnabled and not userInputService.
+KeyboardEnabled local C={PANEL=Color3.fromRGB(23,23,23),STROKE=Color3.fromRGB(55
+,55,55),ACCENT=Color3.fromRGB(226,226,226),TEXT=Color3.fromRGB(244,244,244),DIM=
+Color3.fromRGB(160,160,160),ACTION=Color3.fromRGB(238,238,238),DANGER=Color3.
+fromRGB(239,68,68),BG=Color3.fromRGB(18,18,18),CARD=Color3.fromRGB(30,30,30),
+ELEVATED=Color3.fromRGB(40,40,40),OVERLAY=Color3.fromRGB(15,15,15),SHINE=Color3.
+fromRGB(255,255,255),DIV=Color3.fromRGB(44,44,44),SUB=Color3.fromRGB(205,205,205
+),TIME=Color3.fromRGB(190,190,190),GLOW=Color3.fromRGB(110,110,110)}function _G.
 _nv_addBlendedShine(parent,radius,zIndex)if not parent then return end local
 prior=parent:FindFirstChild('SurfaceShine')if prior then return prior end local
 rad=radius or 10 local wash=createInstance('Frame',{Name='SurfaceShine',Size=
@@ -39270,18 +39275,12 @@ find('novoline',1,true)then return text end return(text:gsub(
 '[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]',function(m)if m==m:upper()then return'YUNK'
 end if m==m:lower()then return'yunk'end if m:sub(1,1)==m:sub(1,1):upper()then
 return'Yunk'end return'yunk'end))end local hooked=setmetatable({},{__mode='k'})
-local function fixLabel(obj)if typeof(obj)~='Instance'then return end if not(obj
-:IsA('TextLabel')or obj:IsA('TextButton')or obj:IsA('TextBox'))then return end
-local ok,txt=pcall(function()return obj.Text end)if not ok or type(txt)~=
-'string'then return end local fixed=fixBrand(txt)if fixed~=txt then pcall(
+local function fixLabel(obj)local ok,txt=pcall(function()return obj.Text end)if
+not ok or type(txt)~='string'then return end if not txt:lower():find('novoline',
+1,true)then return end local fixed=fixBrand(txt)if fixed~=txt then pcall(
 function()obj.Text=fixed end)end end local function watch(obj)if typeof(obj)~=
-'Instance'then return end if not(obj:IsA('TextLabel')or obj:IsA('TextButton')or
-obj:IsA('TextBox'))then return end if hooked[obj]then return end hooked[obj]=
-true fixLabel(obj)pcall(function()obj:GetPropertyChangedSignal('Text'):Connect(
-function()fixLabel(obj)end)end)end pcall(function()game.DescendantAdded:Connect(
-watch)end)pcall(function()local cg=game:GetService('CoreGui')cg.DescendantAdded:
-Connect(watch)for _,d in ipairs(cg:GetDescendants())do watch(d)end end)task.
-spawn(function()pcall(function()for _,d in ipairs(workspace:GetDescendants())do
-watch(d)end end)pcall(function()local pg=_nvL.lp and _nvL.lp:
-FindFirstChildOfClass('PlayerGui')if pg then for _,d in ipairs(pg:
-GetDescendants())do watch(d)end end end)end)end end)(...)
+'Instance'then return end local cls=obj.ClassName if cls~='TextLabel'and cls~=
+'TextButton'and cls~='TextBox'then return end if hooked[obj]then return end
+hooked[obj]=true fixLabel(obj)pcall(function()obj:GetPropertyChangedSignal(
+'Text'):Connect(function()fixLabel(obj)end)end)end pcall(function()game.
+DescendantAdded:Connect(watch)end)end end)(...)
