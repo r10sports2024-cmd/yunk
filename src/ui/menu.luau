@@ -1115,6 +1115,16 @@ end)()
 
 ;
 (function()
+return require("./wavesFx")({
+	createInstance = createInstance,
+	pill = pill,
+	runService = runService,
+	wrapSg = wrapSg,
+})
+end)()
+
+;
+(function()
 return require("../decks/home")({
 	C = C,
 	_nvL = _nvL,

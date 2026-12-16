@@ -2938,9 +2938,9 @@ local function __modImpl()return{'commands/antilag.luau','commands/body.luau',
 'ui/placeWindowPrompt.luau','ui/popKit.luau','ui/promo.luau','ui/robloxUi.luau',
 'ui/selectDropdown.luau','ui/slider.luau','ui/styles.luau','ui/suggested.luau',
 'ui/tabDock.luau','ui/teamDropdown.luau','ui/themePresets.luau','ui/themes.luau'
-,'ui/themeScene.luau','ui/updateLog.luau','ui/widgets.luau','ui/windows.luau'}
-end function __DARKLUA_BUNDLE_MODULES.p():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.p if not v then v={c=__modImpl()}
+,'ui/themeScene.luau','ui/updateLog.luau','ui/wavesFx.luau','ui/widgets.luau',
+'ui/windows.luau'}end function __DARKLUA_BUNDLE_MODULES.p():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.p if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.p=v end return v.c end end do local function
 __modImpl()return function()local http=game:GetService('HttpService')local FILE=
 'Yunk/assistant.json'local PLUGINS='Yunk/plugins'local MADE='Yunk/AI'local CHATS
@@ -3795,6 +3795,92 @@ conn=runService.RenderStepped:Connect(V.step)end pill.paintScene=V.paint _G.
 _nv_themeScene=V.paint end end function __DARKLUA_BUNDLE_MODULES.r():typeof(
 __modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.r if not v then v={c=
 __modImpl()}__DARKLUA_BUNDLE_MODULES.cache.r=v end return v.c end end do
+local function __modImpl()return function(env)local createInstance=env.
+createInstance local pill=env.pill local runService=env.runService local wrapSg=
+env.wrapSg if not(wrapSg and pill and createInstance and runService)then return
+end local tweenService=game:GetService('TweenService')local VIOLET=Color3.
+fromRGB(154,112,255)local CYAN=Color3.fromRGB(84,198,255)local PINK=Color3.
+fromRGB(255,108,190)local PALETTE={VIOLET,CYAN,PINK}local canvas=createInstance(
+'CanvasGroup',{Parent=wrapSg,Name='YunkWavesFx',Size=UDim2.fromScale(1,1),
+Position=UDim2.fromScale(0,0),BackgroundTransparency=1,BorderSizePixel=0,
+GroupTransparency=1,Visible=false,ZIndex=4})pcall(function()canvas.Interactable=
+false end)local ribbons={}local function ribbon(colorA,colorB,colorC,yFrac,
+height,rotation,speed,phase,transparency)local f=createInstance('Frame',{Parent=
+canvas,Name='Aurora',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,
+yFrac,0),Size=UDim2.new(1.45,0,0,height),BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=transparency,BorderSizePixel=0,Rotation=rotation,ZIndex=1
+})createInstance('UICorner',{Parent=f,CornerRadius=UDim.new(1,0)})local g=
+createInstance('UIGradient',{Parent=f,Rotation=0,Color=ColorSequence.new({
+ColorSequenceKeypoint.new(0,colorA),ColorSequenceKeypoint.new(0.5,colorB),
+ColorSequenceKeypoint.new(1,colorC)}),Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.22,0.72),
+NumberSequenceKeypoint.new(0.5,0.35),NumberSequenceKeypoint.new(0.78,0.72),
+NumberSequenceKeypoint.new(1,1)})})ribbons[#ribbons+1]={f=f,g=g,yFrac=yFrac,
+rotation=rotation,speed=speed,phase=phase}end ribbon(VIOLET,CYAN,PINK,0.8,190,-
+10,0.34,0,0.34)ribbon(CYAN,VIOLET,PINK,0.7,150,8,0.26,2.1,0.42)ribbon(PINK,
+VIOLET,CYAN,0.92,170,-4,0.42,4,0.4)local WAVE_COLS=28 local waves={}
+local function makeWave(color,baseFrac,ampFrac,cycles,speed,phase,thickness,
+transparency)local cols={}for i=0,WAVE_COLS-1 do local x=i/(WAVE_COLS-1)local c=
+createInstance('Frame',{Parent=canvas,Name='Wave',AnchorPoint=Vector2.new(0,0.5)
+,Position=UDim2.new(x,0,1,0),Size=UDim2.new(1/WAVE_COLS,2,0,thickness),
+BackgroundColor3=color,BackgroundTransparency=transparency,BorderSizePixel=0,
+ZIndex=3})cols[#cols+1]={f=c,x=x}end waves[#waves+1]={cols=cols,baseFrac=
+baseFrac,ampFrac=ampFrac,cycles=cycles,speed=speed,phase=phase,transparency=
+transparency}end makeWave(VIOLET,0.085,0.045,1.15,1.15,0,2,0.42)makeWave(CYAN,
+0.065,0.032,1.65,0.85,1.7,1.6,0.52)makeWave(PINK,0.115,0.024,2.25,1.45,3.4,1.4,
+0.64)local dots={}for i=1,18 do local size=2+math.random()*3.5 local color=
+PALETTE[math.random(1,#PALETTE)]local f=createInstance('Frame',{Parent=canvas,
+Name='Dust',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(math.
+random(),math.random()),Size=UDim2.fromOffset(size,size),BackgroundColor3=color,
+BackgroundTransparency=0.3+math.random()*0.5,BorderSizePixel=0,ZIndex=2})
+createInstance('UICorner',{Parent=f,CornerRadius=UDim.new(1,0)})dots[#dots+1]={f
+=f,x=math.random(),y=math.random(),speed=0.014+math.random()*0.032,sway=0.008+
+math.random()*0.02,phase=math.random()*6.28,base=0.3+math.random()*0.45}end
+local function burst()for k=1,2 do local ring=createInstance('Frame',{Parent=
+canvas,Name='OpenRing',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.52),Size=UDim2.fromOffset(80,80),BackgroundTransparency=1,
+BorderSizePixel=0,ZIndex=6})createInstance('UICorner',{Parent=ring,CornerRadius=
+UDim.new(1,0)})local stroke=createInstance('UIStroke',{Parent=ring,Color=k==1
+and VIOLET or CYAN,Thickness=k==1 and 2 or 1.5,Transparency=0.25,ApplyStrokeMode
+=Enum.ApplyStrokeMode.Border})task.delay((k-1)*0.11,function()if not ring.Parent
+then return end pcall(function()tweenService:Create(ring,TweenInfo.new(0.95,Enum
+.EasingStyle.Quint,Enum.EasingDirection.Out),{Size=UDim2.fromOffset(620,620)}):
+Play()tweenService:Create(stroke,TweenInfo.new(0.95,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out),{Transparency=1,Thickness=0}):Play()end)task.delay(1,
+function()pcall(function()ring:Destroy()end)end)end)end for _=1,22 do local size
+=3+math.random()*4 local dot=createInstance('Frame',{Parent=canvas,Name=
+'OpenSpark',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.52),
+Size=UDim2.fromOffset(size,size),BackgroundColor3=PALETTE[math.random(1,#PALETTE
+)],BackgroundTransparency=0.08,BorderSizePixel=0,ZIndex=7})createInstance(
+'UICorner',{Parent=dot,CornerRadius=UDim.new(1,0)})local ang=math.random()*math.
+pi*2 local dist=110+math.random()*300 local dx=math.cos(ang)*dist local dy=math.
+sin(ang)*dist*0.62+30 local dur=0.65+math.random()*0.55 pcall(function()
+tweenService:Create(dot,TweenInfo.new(dur,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out),{Position=UDim2.new(0.5,dx,0.52,dy),BackgroundTransparency=
+1,Size=UDim2.fromOffset(1,1)}):Play()end)task.delay(dur+0.06,function()pcall(
+function()dot:Destroy()end)end)end end local alpha=0 local wasOpen=false local
+clock=0 local acc=0 local burstArmed=false local conn conn=runService.
+RenderStepped:Connect(function(dt)if canvas.Parent==nil then if conn then conn:
+Disconnect()conn=nil end return end local open=pill.expanded==true if open and
+not wasOpen then burstArmed=true end wasOpen=open local target=open and 1 or 0
+alpha+=(target-alpha)*(1-math.exp(-dt*(open and 7 or 9)))if math.abs(alpha-
+target)<0.005 then alpha=target end canvas.Visible=alpha>0.01 if not canvas.
+Visible then return end canvas.GroupTransparency=1-alpha if burstArmed and alpha
+>0.35 then burstArmed=false burst()end acc+=dt if acc<1/30 then return end local
+step=acc clock+=step acc=0 local t=clock for _,rb in ribbons do local s=math.
+sin(t*rb.speed+rb.phase)local c=math.cos(t*rb.speed*0.7+rb.phase)rb.f.Rotation=
+rb.rotation+s*7 rb.f.Position=UDim2.new(0.5+c*0.05,0,rb.yFrac+s*0.035,0)pcall(
+function()rb.g.Offset=Vector2.new(s*0.22,0)end)end local size=canvas.
+AbsoluteSize local vh=math.max(size.Y,1)for _,w in waves do for _,col in w.cols
+do local y=(w.baseFrac+math.sin(col.x*w.cycles*math.pi*2+t*w.speed+w.phase)*w.
+ampFrac+math.sin(col.x*w.cycles*3.1+t*w.speed*0.6+w.phase)*w.ampFrac*0.28)*vh
+col.f.Position=UDim2.new(col.x,0,1,-y)end end for _,d in dots do d.y-=d.speed*
+step if d.y<-0.04 then d.y=1.04 d.x=math.random()end local x=d.x+math.sin(t*0.5+
+d.phase)*d.sway d.f.Position=UDim2.fromScale(x,d.y)d.f.BackgroundTransparency=
+math.clamp(d.base+math.sin(t*1.8+d.phase)*0.25,0.05,0.95)end end)_G._nv_wavesFx=
+{burst=burst,canvas=canvas}end end function __DARKLUA_BUNDLE_MODULES.s():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.s if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.s=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _nvL=env._nvL
 local createInstance=env.createInstance local pill=env.pill local players=env.
 players local wrapSg=env.wrapSg local kit,lp=pill.kit,players.LocalPlayer local
@@ -3992,9 +4078,9 @@ MaxPlayers sv.Ping.Text=ping()..'ms'sv.Uptime.Text=uptime(workspace.
 DistributedGameTime)end pill.deckRefresh[1]=function()pcall(tick)pcall(
 refreshMusic)loadFriends()end task.spawn(function()while wrapSg.Parent do if
 pill.deckMode==1 then pcall(tick)pcall(refreshMusic)end task.wait(0.5)end end)
-end end function __DARKLUA_BUNDLE_MODULES.s():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.s if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.s=v end return v.c end end do local function
+end end function __DARKLUA_BUNDLE_MODULES.t():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.t if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.t=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvL=env._nvL local
 createInstance=env.createInstance local pill=env.pill local players=env.players
 local runService=env.runService local tween=env.tween local userInputService=env
@@ -4562,9 +4648,9 @@ basePaint()end paintPill()end store.load()local function mountOne(spec)local ok,
 err=pcall(mount,spec)if not ok then warn('Yunk widget: '..tostring(err))end end
 for _,spec in store.list do if spec.id=='nvfps'then mountOne(spec)end end for _,
 spec in store.list do if spec.id~='nvfps'then mountOne(spec)end end end end
-function __DARKLUA_BUNDLE_MODULES.t():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.t if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.t=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.u():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.u if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.u=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvClear=env._nvClear local
 _nvL=env._nvL local createInstance=env.createInstance local pill=env.pill local
 players=env.players local tween=env.tween local tweenService=env.tweenService
@@ -5142,8 +5228,8 @@ do G.hook()if pill.deckMode==2 then pcall(pill.deckRefresh[2])else L.away=true
 end task.wait(0.5)end end)task.spawn(function()local run=game:GetService(
 'RunService')while wrapSg.Parent do run.RenderStepped:Wait()if pill.deckMode==2
 then pcall(L.track)end end end)end _G._nv_queueTab(2,build)end end function
-__DARKLUA_BUNDLE_MODULES.u():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.u if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.u=v end
+__DARKLUA_BUNDLE_MODULES.v():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.v if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.v=v end
 return v.c end end do local function __modImpl()return function(env)local C=env.
 C local ICONS=env.ICONS local _globalBg=env._globalBg local _globalOv=env.
 _globalOv local _isMobile=env._isMobile local _nvAny=env._nvAny local _nvClear=
@@ -5627,70 +5713,72 @@ _isMobile=_isMobile,_nvL=_nvL,createInstance=createInstance,pill=pill,runService
 userInputService,wrapSg=wrapSg})end)();(function()return
 __DARKLUA_BUNDLE_MODULES.q()()end)();(function()return __DARKLUA_BUNDLE_MODULES.
 r()({createInstance=createInstance,pill=pill,runService=runService,tween=tween,
-wrapSg=wrapSg})end)();(function()return __DARKLUA_BUNDLE_MODULES.s()({C=C,_nvL=
-_nvL,createInstance=createInstance,pill=pill,players=players,wrapSg=wrapSg})end
-)()xpcall(function()return __DARKLUA_BUNDLE_MODULES.t()({C=C,_nvL=_nvL,
-createInstance=createInstance,pill=pill,players=players,runService=runService,
-tween=tween,userInputService=userInputService,wrapSg=wrapSg})end,function(err)
-warn('Yunk widgets: '..tostring(err))end)do local queued,opened,busy={},{},{}
-local function warmPanel(idx)if _tabBuilt[idx]or not builders[idx]then return
-end if not contentFrames[idx]or not contentFrames[idx].Parent then
-_nv_createTabFrame(idx,false)end _nv_ensureTabBuilt(idx)local cf=contentFrames[
-idx]if cf and _nvL.activeIndex~=idx then cf.Visible=false end end _G.
-_nv_buildTab=function(idx)if type(idx)~='number'or idx<=1 then return true end
-if busy[idx]then return false end opened[idx]=true busy[idx]=true local job=
-queued[idx]queued[idx]=nil if job then local ok,err=pcall(job)if not ok then
-warn('Yunk: tab '..tostring(idx)..' failed to load: '..tostring(err))end end
-pcall(warmPanel,idx)busy[idx]=false if(job or pill.deckMode~=idx)and pill.
-expanded and _nvL.activeIndex==idx and pill.showDeck then pcall(pill.showDeck,
-true)end return true end _G._nv_queueTab=function(idx,job)if type(job)~=
-'function'then return end if type(idx)~='number'or idx<=1 or opened[idx]then
-local ok,err=pcall(job)if not ok then warn('Yunk: tab '..tostring(idx)..
-' failed to load: '..tostring(err))end if type(idx)=='number'and idx>1 and _nvL.
-activeIndex==idx and pill.showDeck then pcall(pill.showDeck,true)end return end
-queued[idx]=job end task.spawn(function()while not _G._nv_homeReady and _nvL.
-wrap and _nvL.wrap.Parent do task.wait(0.05)end for idx=2,#ICONS do if not(_nvL.
-wrap and _nvL.wrap.Parent)then break end if not opened[idx]then local spins=0
-while not builders[idx]and not opened[idx]and _nvL.wrap.Parent and spins<400 do
-spins+=1 task.wait(0.05)end if _nvL.wrap and _nvL.wrap.Parent and not opened[idx
-]then _G._nv_buildTab(idx)end end task.wait()end end)end(function()return
-__DARKLUA_BUNDLE_MODULES.u()({C=C,_nvClear=_nvClear,_nvL=_nvL,createInstance=
-createInstance,pill=pill,players=players,tween=tween,tweenService=tweenService,
-userInputService=userInputService,wrapSg=wrapSg})end)()_G._nvNavTabSoundId=
-'rbxassetid://1180994874'_G._nvOpenSoundId='rbxassetid://255881176'_G.
-_nv_playOpenSound=function(closing)local snd=createInstance('Sound',{Name=
-closing and'NV_Close'or'NV_Open',SoundId=_G._nvOpenSoundId,Volume=0.8,
-PlaybackSpeed=closing and 0.7 or 0.9,Parent=game:GetService('SoundService')})
-pcall(function()snd:Play()end)game:GetService('Debris'):AddItem(snd,3)end _G.
-_nvEnsureNavTabSound=function(play)if not play then return end local snd=_G.
-_nvNavTabSound if not(snd and snd.Parent)then snd=createInstance('Sound',{Name=
-'NV_NavTab',Volume=0.8,SoundId=_G._nvNavTabSoundId,Parent=game:GetService(
-'SoundService')})_G._nvNavTabSound=snd end snd.TimePosition=0 pcall(function()
-snd:Play()end)end _G._nvCmdClickSoundUrl='https://pomf2.lain.la/f/fw30ngxi.mp3'
-task.spawn(function()pcall(function()local file='Yunk/sfx_forward.mp3'if not
-isfile(file)then if not isfolder('Yunk')then makefolder('Yunk')end local body=
-_nvL._nvHttpGet and _nvL._nvHttpGet(_G._nvCmdClickSoundUrl,{minLen=1024,retries=
-2,retryDelay=0.6})if type(body)~='string'or#body<1024 then return end writefile(
-file,body)end _G._nvCmdClickSound=createInstance('Sound',{Name='NV_CmdClick',
-Volume=0.015,SoundId=getcustomasset(file),Parent=game:GetService('SoundService')
-})end)end)_G._nvPlayCmdClick=function()local snd=_G._nvCmdClickSound if not(snd
-and snd.Parent)then return end snd.TimePosition=0 pcall(function()snd:Play()end)
-end pill.tabsChanged=function()saveSettings()if _G._nv_settingsRefresh then task
-.defer(_G._nv_settingsRefresh)end end _G._nv_tabs={state=function()return _nvL.
-tabOrder,_nvL.tabHidden,_nvL.startTab end,name=function(idx)return ICONS[idx]and
-(ICONS[idx].name=='Playerlist'and'Players'or ICONS[idx].name)or''end,move=
-function(idx,by)local at=table.find(_nvL.tabOrder,idx)local to=at and at+by if
-not to or to<1 or to>#_nvL.tabOrder then return end _nvL.tabOrder[at],_nvL.
-tabOrder[to]=_nvL.tabOrder[to],_nvL.tabOrder[at]pill.paintNavigation(false)pill.
-tabsChanged()end,hide=function(idx,on)if idx==6 or not ICONS[idx]then return end
-_nvL.tabHidden[idx]=on and true or nil if on and _nvL.startTab==idx then _nvL.
-startTab=0 end if on and _nvL.activeIndex==idx then _nvL.setActiveTab(6,true)
-else pill.paintNavigation(false)end pill.tabsChanged()end,open=function(idx)if
-not ICONS[idx]then return end if not _nvL.wrap.Visible and _G._nv_setWrapVisible
-then _G._nv_setWrapVisible(true)end _nvL.setActiveTab(idx,true)end,start=
-function(idx)_nvL.startTab=(_nvL.startTab==idx or _nvL.tabHidden[idx])and 0 or
-idx pill.tabsChanged()end}_nvL.cardHiddenList=function()local list={}for key in
-_nvL.cardHidden do list[#list+1]=key end table.sort(list)return list end _G.
+wrapSg=wrapSg})end)();(function()return __DARKLUA_BUNDLE_MODULES.s()({
+createInstance=createInstance,pill=pill,runService=runService,wrapSg=wrapSg})end
+)();(function()return __DARKLUA_BUNDLE_MODULES.t()({C=C,_nvL=_nvL,createInstance
+=createInstance,pill=pill,players=players,wrapSg=wrapSg})end)()xpcall(function()
+return __DARKLUA_BUNDLE_MODULES.u()({C=C,_nvL=_nvL,createInstance=createInstance
+,pill=pill,players=players,runService=runService,tween=tween,userInputService=
+userInputService,wrapSg=wrapSg})end,function(err)warn('Yunk widgets: '..
+tostring(err))end)do local queued,opened,busy={},{},{}local function warmPanel(
+idx)if _tabBuilt[idx]or not builders[idx]then return end if not contentFrames[
+idx]or not contentFrames[idx].Parent then _nv_createTabFrame(idx,false)end
+_nv_ensureTabBuilt(idx)local cf=contentFrames[idx]if cf and _nvL.activeIndex~=
+idx then cf.Visible=false end end _G._nv_buildTab=function(idx)if type(idx)~=
+'number'or idx<=1 then return true end if busy[idx]then return false end opened[
+idx]=true busy[idx]=true local job=queued[idx]queued[idx]=nil if job then local
+ok,err=pcall(job)if not ok then warn('Yunk: tab '..tostring(idx)..
+' failed to load: '..tostring(err))end end pcall(warmPanel,idx)busy[idx]=false
+if(job or pill.deckMode~=idx)and pill.expanded and _nvL.activeIndex==idx and
+pill.showDeck then pcall(pill.showDeck,true)end return true end _G._nv_queueTab=
+function(idx,job)if type(job)~='function'then return end if type(idx)~='number'
+or idx<=1 or opened[idx]then local ok,err=pcall(job)if not ok then warn(
+'Yunk: tab '..tostring(idx)..' failed to load: '..tostring(err))end if type(idx)
+=='number'and idx>1 and _nvL.activeIndex==idx and pill.showDeck then pcall(pill.
+showDeck,true)end return end queued[idx]=job end task.spawn(function()while not
+_G._nv_homeReady and _nvL.wrap and _nvL.wrap.Parent do task.wait(0.05)end for
+idx=2,#ICONS do if not(_nvL.wrap and _nvL.wrap.Parent)then break end if not
+opened[idx]then local spins=0 while not builders[idx]and not opened[idx]and _nvL
+.wrap.Parent and spins<400 do spins+=1 task.wait(0.05)end if _nvL.wrap and _nvL.
+wrap.Parent and not opened[idx]then _G._nv_buildTab(idx)end end task.wait()end
+end)end(function()return __DARKLUA_BUNDLE_MODULES.v()({C=C,_nvClear=_nvClear,
+_nvL=_nvL,createInstance=createInstance,pill=pill,players=players,tween=tween,
+tweenService=tweenService,userInputService=userInputService,wrapSg=wrapSg})end)(
+)_G._nvNavTabSoundId='rbxassetid://1180994874'_G._nvOpenSoundId=
+'rbxassetid://255881176'_G._nv_playOpenSound=function(closing)local snd=
+createInstance('Sound',{Name=closing and'NV_Close'or'NV_Open',SoundId=_G.
+_nvOpenSoundId,Volume=0.8,PlaybackSpeed=closing and 0.7 or 0.9,Parent=game:
+GetService('SoundService')})pcall(function()snd:Play()end)game:GetService(
+'Debris'):AddItem(snd,3)end _G._nvEnsureNavTabSound=function(play)if not play
+then return end local snd=_G._nvNavTabSound if not(snd and snd.Parent)then snd=
+createInstance('Sound',{Name='NV_NavTab',Volume=0.8,SoundId=_G._nvNavTabSoundId,
+Parent=game:GetService('SoundService')})_G._nvNavTabSound=snd end snd.
+TimePosition=0 pcall(function()snd:Play()end)end _G._nvCmdClickSoundUrl=
+'https://pomf2.lain.la/f/fw30ngxi.mp3'task.spawn(function()pcall(function()local
+file='Yunk/sfx_forward.mp3'if not isfile(file)then if not isfolder('Yunk')then
+makefolder('Yunk')end local body=_nvL._nvHttpGet and _nvL._nvHttpGet(_G.
+_nvCmdClickSoundUrl,{minLen=1024,retries=2,retryDelay=0.6})if type(body)~=
+'string'or#body<1024 then return end writefile(file,body)end _G._nvCmdClickSound
+=createInstance('Sound',{Name='NV_CmdClick',Volume=0.015,SoundId=getcustomasset(
+file),Parent=game:GetService('SoundService')})end)end)_G._nvPlayCmdClick=
+function()local snd=_G._nvCmdClickSound if not(snd and snd.Parent)then return
+end snd.TimePosition=0 pcall(function()snd:Play()end)end pill.tabsChanged=
+function()saveSettings()if _G._nv_settingsRefresh then task.defer(_G.
+_nv_settingsRefresh)end end _G._nv_tabs={state=function()return _nvL.tabOrder,
+_nvL.tabHidden,_nvL.startTab end,name=function(idx)return ICONS[idx]and(ICONS[
+idx].name=='Playerlist'and'Players'or ICONS[idx].name)or''end,move=function(idx,
+by)local at=table.find(_nvL.tabOrder,idx)local to=at and at+by if not to or to<1
+or to>#_nvL.tabOrder then return end _nvL.tabOrder[at],_nvL.tabOrder[to]=_nvL.
+tabOrder[to],_nvL.tabOrder[at]pill.paintNavigation(false)pill.tabsChanged()end,
+hide=function(idx,on)if idx==6 or not ICONS[idx]then return end _nvL.tabHidden[
+idx]=on and true or nil if on and _nvL.startTab==idx then _nvL.startTab=0 end if
+on and _nvL.activeIndex==idx then _nvL.setActiveTab(6,true)else pill.
+paintNavigation(false)end pill.tabsChanged()end,open=function(idx)if not ICONS[
+idx]then return end if not _nvL.wrap.Visible and _G._nv_setWrapVisible then _G.
+_nv_setWrapVisible(true)end _nvL.setActiveTab(idx,true)end,start=function(idx)
+_nvL.startTab=(_nvL.startTab==idx or _nvL.tabHidden[idx])and 0 or idx pill.
+tabsChanged()end}_nvL.cardHiddenList=function()local list={}for key in _nvL.
+cardHidden do list[#list+1]=key end table.sort(list)return list end _G.
 _nv_panels={list=function(idx)local out={}if idx==6 or not ICONS[idx]then return
 out end if idx~=1 and _G._nv_buildTab then pcall(_G._nv_buildTab,idx)end for _,c
 in(pill.decks and pill.decks[idx])or{}do if typeof(c)=='Instance'and c.Name~=
@@ -5749,8 +5837,8 @@ WindowFocusReleased:Connect(stop))table.insert(connections,_nvL.wrap:
 GetPropertyChangedSignal('Visible'):Connect(function()if not _nvL.wrap.Visible
 then stop()end end))_nvL.wrap.Destroying:Connect(function()stop()for _,c in
 connections do c:Disconnect()end end)end end end function
-__DARKLUA_BUNDLE_MODULES.v():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.v if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.v=v end
+__DARKLUA_BUNDLE_MODULES.w():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.w if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.w=v end
 return v.c end end do local function __modImpl()return function(env)local
 _isMobile=env._isMobile local _nvL=env._nvL local userInputService=env.
 userInputService local UNFOCUS_FPS=24 local UNCAPPED=999 local UNFOCUS_DEBOUNCE=
@@ -5784,9 +5872,9 @@ bgFpsCapEnabled or capped or not canSetFps()then return end savedCap=readFpsCap(
 nil end applyCap(UNFOCUS_FPS)capped=true end)end)userInputService.WindowFocused:
 Connect(function()unfocusToken=unfocusToken+1 if not(capped or lastApplied==
 UNFOCUS_FPS)or not canSetFps()then return end restoreForeground()capped=false
-savedCap=nil end)end end end function __DARKLUA_BUNDLE_MODULES.w():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.w if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.w=v end return v.c end end do
+savedCap=nil end)end end end function __DARKLUA_BUNDLE_MODULES.x():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.x if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.x=v end return v.c end end do
 local function __modImpl()return function(env)local _genv=env._genv local
 createInstance=env.createInstance local sg=env.sg local config=type(_genv.
 YunkArtwork)=='table'and _genv.YunkArtwork or{}if config.Home==nil or tostring(
@@ -5900,9 +5988,9 @@ then entry.listeners[subscription]=sync sync(entry)end banner.Destroying:
 Connect(function()if entry then entry.listeners[subscription]=nil end
 loadedConnection:Disconnect()if visibilityConnection then visibilityConnection:
 Disconnect()end if artworkSurface then artworkSurface:Destroy()end end)return
-banner end end end function __DARKLUA_BUNDLE_MODULES.x():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.x if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.x=v end return v.c end end do local function
+banner end end end function __DARKLUA_BUNDLE_MODULES.y():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.y if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.y=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvL=env._nvL local
 createInstance=env.createInstance local tweenService=env.tweenService local
 ACC_FILE='Yunk/last_account.txt'local _prevAcc=nil pcall(function()if isfile and
@@ -5948,9 +6036,9 @@ EasingStyle.Quint,Enum.EasingDirection.In)tweenService:Create(_toast,BLINK,{Size
 =UDim2.new(0,198,0,0),BackgroundTransparency=1}):Play()tweenService:Create(
 _tStroke,BLINK,{Transparency=1}):Play()tweenService:Create(_av,TweenInfo.new(
 0.14),{ImageTransparency=1}):Play()task.wait(0.26)pcall(function()_toast:
-Destroy()end)end)end end end function __DARKLUA_BUNDLE_MODULES.y():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.y if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.y=v end return v.c end end do
+Destroy()end)end)end end end function __DARKLUA_BUNDLE_MODULES.z():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.z if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.z=v end return v.c end end do
 local function __modImpl()return function(env,parent,yOffset,label,defaultKey,
 onChange,clearOnEscape,allowMouse)local C=env.C local _nvL=env._nvL local
 createInstance=env.createInstance local font=env.font local saveSettings=env.
@@ -6003,9 +6091,9 @@ else badgeLbl.Text=shortName(currentKey)end resetBadge()conn:Disconnect()return
 end currentKey=kName _nvL.keybindListening=false badgeLbl.Text=shortName(kName)
 resetBadge()saveSettings()if _G._nv_haptic then _G._nv_haptic('success')end if
 onChange then onChange(kName)end conn:Disconnect()end)end)return badgeLbl end
-end function __DARKLUA_BUNDLE_MODULES.z():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.z if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.z=v end return v.c end end do local function
+end function __DARKLUA_BUNDLE_MODULES.A():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.A if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.A=v end return v.c end end do local function
 __modImpl()return function(env,pnl)local _fixedPanels=env._fixedPanels local
 _nvL=env._nvL local screen=env.screen if not pnl or not pnl.Parent then return
 end local cam=workspace.CurrentCamera local vp=cam and cam.ViewportSize local
@@ -6067,8 +6155,8 @@ bestPage,bestSoft=cands[1]or{x=gapX,y=prefY},math.huge,math.huge for i=1,#cands
 do local c=cands[i]local hit=pageOverlap(c.x,c.y)local stack=softOverlap(c.x,c.y
 )if hit<bestPage-24 or(math.abs(hit-bestPage)<=24 and stack<bestSoft)then best,
 bestPage,bestSoft=c,hit,stack end end apply(best.x,best.y)end end function
-__DARKLUA_BUNDLE_MODULES.A():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.A if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.A=v end
+__DARKLUA_BUNDLE_MODULES.B():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.B if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.B=v end
 return v.c end end do local function __modImpl()return function(env)local
 _globalBg=env._globalBg local _globalOv=env._globalOv local _nvL=env._nvL local
 createInstance=env.createInstance local saveSettings=env.saveSettings local MIN=
@@ -6168,9 +6256,9 @@ uiOp.later=false queue()end)end _G._nv_applyUiOpacity=queue _G.
 _nv_applyUiOpacitySoon=uiOp.soon local baseGlass,baseSurface=_G._nv_glass,_G.
 _nv_utilitySurface _G._nv_glass=function(...)local r=baseGlass(...)queue()return
 r end _G._nv_utilitySurface=function(...)local r=baseSurface(...)queue()return r
-end queue()end end function __DARKLUA_BUNDLE_MODULES.B():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.B if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.B=v end return v.c end end do local function
+end queue()end end function __DARKLUA_BUNDLE_MODULES.C():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.C if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.C=v end return v.c end end do local function
 __modImpl()return function(env,parent,label,initial,minimum,maximum,onChange,
 formatValue)local createInstance=env.createInstance local cfg=_G._nv_cfg local
 cfgKey=cfg and cfg.key(parent,label)local userChange=onChange local original=
@@ -6200,8 +6288,8 @@ false)end,isDragging=function()return engine.dragging()end}if cfgKey then cfg.
 bind(cfgKey,function(v)set(v,false)if userChange then userChange(value)end cfg.
 write(cfgKey,value)end)if value~=original and userChange then cfg.quiet(
 userChange,value)end end return handle end end function __DARKLUA_BUNDLE_MODULES
-.C():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.C if not v then v
-={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.C=v end return v.c end end do
+.D():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.D if not v then v
+={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.D=v end return v.c end end do
 local function __modImpl()return function(env)local _nvL=env._nvL local
 SPOTIFY_REDIRECT='http://127.0.0.1:8888/callback'local SCOPES=
 [[user-read-playback-state user-modify-playback-state user-read-currently-playing user-library-read user-library-modify playlist-read-private playlist-read-collaborative user-read-recently-played]]
@@ -6478,8 +6566,8 @@ local n=0 while _G._nv_spotifyGen==gen do if SP.on()then n+=1 pcall(SP.poll)if n
 %5==1 then pcall(SP.pollQueue)end local s=SP.st local left=s.playing and s.
 duration and(s.duration-SP.position())or 99 task.wait(left<1.2 and math.max(left
 ,0.3)+0.2 or 1.2)else n=0 task.wait(1)end end end)end end function
-__DARKLUA_BUNDLE_MODULES.D():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.D if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.D=v end
+__DARKLUA_BUNDLE_MODULES.E():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.E if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.E=v end
 return v.c end end do local function __modImpl()return function(env)local LRCLIB
 ='https://lrclib.net/api'local LY={cache={},waiting={}}_G._nv_lyrics=LY local hs
 =game:GetService('HttpService')local AGENT=
@@ -6528,9 +6616,9 @@ res=nil end if res or not offline then LY.cache[key]=res or false end local list
 =LY.waiting[key]LY.waiting[key]=nil for _,f in list do task.spawn(f,res)end end)
 return key end function LY.index(lines,t)local lo,hi,at=1,#lines,0 while lo<=hi
 do local mid=(lo+hi)//2 if lines[mid].t<=t then at,lo=mid,mid+1 else hi=mid-1
-end end return at end end end function __DARKLUA_BUNDLE_MODULES.E():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.E if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.E=v end return v.c end end do
+end end return at end end end function __DARKLUA_BUNDLE_MODULES.F():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.F if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.F=v end return v.c end end do
 local function __modImpl()return function(env)local createInstance=env.
 createInstance local F={}local OMEGA,STAGGER,LEAD=11.5,0.042,0.2 local RING,
 RADIUS,GHOST=8,3,0.14 local WHEEL=46 local function approach(cur,goal,rate,dt)
@@ -6659,9 +6747,9 @@ lab in g do local ang=(k-1)/RING*math.pi*2 lab.Position=UDim2.fromOffset(math.
 cos(ang)*r,math.sin(ang)*r)lab.TextTransparency=gt if not lab.Visible then lab.
 Visible=true end end end elseif l.gOn then l.gOn=false for _,lab in l.ghosts do
 lab.Visible=false end end end end end function fl.destroy()fl.set(nil)end return
-fl end _G._nv_lyricFlow=F end end function __DARKLUA_BUNDLE_MODULES.F():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.F if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.F=v end return v.c end end do
+fl end _G._nv_lyricFlow=F end end function __DARKLUA_BUNDLE_MODULES.G():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.G if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.G=v end return v.c end end do
 local function __modImpl()return function(env)local _nvL=env._nvL local AM={dir=
 'Yunk/AppleMusic',st={},art={},queue={},seq=0,ack=0,seenT=nil,seenAt=0,VERSION=2
 ,GUIDE='https://novoline.pro/applemusic'}_G._nv_appleMusic=AM local hs=game:
@@ -6978,9 +7066,9 @@ return base[k]end})end pcall(function()local path=AM.dir..'/bridge.txt'if
 isfile(path)and readfile(path)~=AM.BRIDGE then writefile(path,AM.BRIDGE)end end)
 local gen=(_G._nv_appleGen or 0)+1 _G._nv_appleGen=gen task.spawn(function()
 while _G._nv_appleGen==gen do pcall(AM.read)task.wait(AM.on()and 0.25 or 1.5)end
-end)end end function __DARKLUA_BUNDLE_MODULES.G():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.G if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.G=v end return v.c end end do local function
+end)end end function __DARKLUA_BUNDLE_MODULES.H():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.H if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.H=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local PATH=
 'Yunk/configs.json'local MAX=12 local SKIP={['RadarPanel/Radar']=true,[
 'FakelagPanel/Fakelag']=true,['AimbotPanel/EspMode']=true,['EspPanel/Hitboxes']=
@@ -7026,9 +7114,9 @@ end return true end,reset=function()applyAll({})store.last=nil save()if _nvL.
 notify then pcall(_nvL.notify,'Configs','Back to defaults',3)end end,remove=
 function(name)local i=find(name)if not i then return end local gone=table.
 remove(store.list,i)if store.last==gone.name then store.last=nil end save()end}
-end end function __DARKLUA_BUNDLE_MODULES.H():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.H if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.H=v end return v.c end end do local function
+end end function __DARKLUA_BUNDLE_MODULES.I():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.I if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.I=v end return v.c end end do local function
 __modImpl()return function(env,panel,library,nowPlaying,header,subtitle,onOpen)
 local C=env.C local createInstance=env.createInstance local tween=env.tween
 library.Parent=panel library.Name='MusicLibrary'library.AnchorPoint=Vector2.zero
@@ -7159,9 +7247,9 @@ fluent(key)~=''if subtitle then subtitle.Text=open and'Your library'or
 =open if was~=open and _G._nv_cascade then pcall(_G._nv_cascade,open and sec or
 nowPlaying,{step=0.03})end end switch.Activated:Connect(function()if not open
 and onOpen then onOpen()else setOpen(not open)end end)setOpen(false)return{
-setOpen=setOpen,button=switch}end end function __DARKLUA_BUNDLE_MODULES.I():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.I if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.I=v end return v.c end end do
+setOpen=setOpen,button=switch}end end function __DARKLUA_BUNDLE_MODULES.J():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.J if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.J=v end return v.c end end do
 local function __modImpl()return function()local K={DIR='Yunk/copied',SAMPLE=1/
 30,MAX=60,TEAR=1024,LOOSE=64,HELD=1,ROOTED=0.35,WINDOW=1,STILL=6,SPOOF=4,JUMP=10
 }K.INDEX=K.DIR..'/index.json'function K.match(text,players)text=tostring(text or
@@ -7351,9 +7439,9 @@ Time,player=meta.player,rig=meta.rig,created=os.time()}local list=K.list()table.
 insert(list,1,rec)writeIndex(list)return rec end function K.remove(rec)if type(
 delfile)=='function'then pcall(delfile,rec.path)end local list={}for _,r in K.
 list()do if r.path~=rec.path then list[#list+1]=r end end writeIndex(list)end
-return K end end function __DARKLUA_BUNDLE_MODULES.J():typeof(__modImpl())local
-v=__DARKLUA_BUNDLE_MODULES.cache.J if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.J=v end return v.c end end do local function
+return K end end function __DARKLUA_BUNDLE_MODULES.K():typeof(__modImpl())local
+v=__DARKLUA_BUNDLE_MODULES.cache.K if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.K=v end return v.c end end do local function
 __modImpl()return function(env,state,panel)local C=env.C local _nvL=env._nvL
 local createInstance=env.createInstance local tween=env.tween local
 userInputService=env.userInputService local R={S=state,P=panel,onShow={},eqs=
@@ -8261,7 +8349,7 @@ local s=rec and('Recording '..R.fmt(R.recElapsed()))or(state.reanimActive and
 'Saves up to one minute'or'Reanimate first')if sub.Text~=s then sub.Text=s end R
 .paintKey(key,'record')if R.recentSig()~=P.sig then R.refreshRecent()end end R.
 onShow.record=function()R.refreshRecent()R.paintRecord()end end)()end do(
-function()local K=__DARKLUA_BUNDLE_MODULES.J()()_G._nv_keyframeRecorder=K local
+function()local K=__DARKLUA_BUNDLE_MODULES.K()()_G._nv_keyframeRecorder=K local
 page=R.newPage('copy')local sc=R.scrollPage(page)local P={ver=0}R.KP=P local top
 =R.group(sc,R.Z+2)top.Size=UDim2.new(1,0,0,120)local copyTile,title,sub=R.head(
 top,'spectate',R.TINT.purple,'Keyframe recorder','',94)P.tile=copyTile local go=
@@ -9072,9 +9160,9 @@ Size=UDim2.fromOffset(4,moving and rng:NextInteger(4,14)or(2+i*2))})end end end
 end task.wait(0.22)end end)panel:GetPropertyChangedSignal('Visible'):Connect(
 function()if panel.Visible then R.intro()else R.introTok=(R.introTok or 0)+1 R.
 layer.Visible=false R.closeMenu(true)R.stopListen()end end)R.show('library',true
-)R.repaint()R.intro()end)()end end end function __DARKLUA_BUNDLE_MODULES.K():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.K if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.K=v end return v.c end end do
+)R.repaint()R.intro()end)()end end end function __DARKLUA_BUNDLE_MODULES.L():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.L if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.L=v end return v.c end end do
 local function __modImpl()return function(env,pnl,showAt)local _nvL=env._nvL
 local runService=env.runService local screen=env.screen local tween=env.tween
 local tweenService=env.tweenService local userInputService=env.userInputService
@@ -9175,8 +9263,8 @@ Connect(function()if not alive or not origin or released then return end if not
 goal or(goal-origin).Magnitude<12 then finish(nil)else released=true end end)
 conns[#conns+1]=item.pnl.AncestryChanged:Connect(function(_,parent)if parent
 then return end finish(nil)end)end kick()end end function
-__DARKLUA_BUNDLE_MODULES.L():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.L if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.L=v end
+__DARKLUA_BUNDLE_MODULES.M():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.M if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.M=v end
 return v.c end end do local function __modImpl()return function(env)local tween=
 env.tween local W={file='Yunk/windows.json',panels=setmetatable({},{__mode='k'})
 ,pending={}}_G._nv_windows=W local hs=game:GetService('HttpService')
@@ -9254,9 +9342,9 @@ pnl and pnl.Visible then W.place(pnl,entry,true)end end)end task.spawn(function(
 end end end)function W.restoreAll(onDone)if W.restoring then return end W.
 restoring=true local list=table.clone(W.pending)task.spawn(function()for i,e in
 list do if i>1 then task.wait(0.35)end W.open(e.cmd)end W.restoring=false if
-onDone then onDone()end end)end end end function __DARKLUA_BUNDLE_MODULES.M():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.M if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.M=v end return v.c end end do
+onDone then onDone()end end)end end end function __DARKLUA_BUNDLE_MODULES.N():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.N if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.N=v end return v.c end end do
 local function __modImpl()return function(env)local _nvL=env._nvL local
 createInstance=env.createInstance local tween=env.tween local uis=env.
 userInputService local D={list={},by=setmetatable({},{__mode='k'}),back=
@@ -9606,9 +9694,9 @@ at).Magnitude<=32 then D.closeNow(pnl)end end)task.delay(0.45,function()if conn.
 Connected then conn:Disconnect()end end)end function D.clear()for i=#D.list,1,-1
 do local t=D.list[i]if t then D.dismiss(t.pnl)end end end function D.docked(pnl)
 return D.by[pnl]~=nil end D.settle=settle function D.retint()for _,t in D.list
-do tint(t)end end end end function __DARKLUA_BUNDLE_MODULES.N():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.N if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.N=v end return v.c end end do
+do tint(t)end end end end function __DARKLUA_BUNDLE_MODULES.O():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.O if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.O=v end return v.c end end do
 local function __modImpl()return function(env,w,h,anchorX,anchorY)local C=env.C
 local _fixedPanels=env._fixedPanels local _nvFloatCloseRest=env.
 _nvFloatCloseRest local _nvL=env._nvL local createInstance=env.createInstance
@@ -9723,9 +9811,9 @@ userInputService.InputEnded:Connect(function(ended)if ended.UserInputType==Enum.
 UserInputType.MouseButton1 or ended.UserInputType==Enum.UserInputType.Touch then
 stopResize()end end)_rzFocusConn=userInputService.WindowFocusReleased:Connect(
 stopResize)end)pnl.AncestryChanged:Connect(function(_,parent)if not parent then
-stopResize()end end)end return pnl end end function __DARKLUA_BUNDLE_MODULES.O()
-:typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.O if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.O=v end return v.c end end do
+stopResize()end end)end return pnl end end function __DARKLUA_BUNDLE_MODULES.P()
+:typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.P if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.P=v end return v.c end end do
 local function __modImpl()return function(env,pnl,title,onClose)local C=env.C
 local _nvFloatCloseRest=env._nvFloatCloseRest local _nvL=env._nvL local
 createInstance=env.createInstance local tween=env.tween local BAR_H=tonumber(pnl
@@ -9963,8 +10051,8 @@ closing then return end tween(closeIcon,TweenInfo.new(0.15,Enum.EasingStyle.
 Quint),{ImageTransparency=0})end)closeBtn.MouseLeave:Connect(function()if
 closing then return end tween(closeIcon,TweenInfo.new(0.2,Enum.EasingStyle.Quint
 ),{ImageTransparency=0.45})end)return bar end end function
-__DARKLUA_BUNDLE_MODULES.P():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.P if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.P=v end
+__DARKLUA_BUNDLE_MODULES.Q():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.Q if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.Q=v end
 return v.c end end do local function __modImpl()return function(env,panel)local
 C=env.C local _genv=env._genv local _nvL=env._nvL local createInstance=env.
 createInstance local players=env.players local sg=env.sg local tween=env.tween
@@ -10046,9 +10134,9 @@ Connect(function()added:Disconnect()removed:Disconnect()countChanged:Disconnect(
 )if visibilityChanged then visibilityChanged:Disconnect()end end)
 visibilityChanged=panel:GetPropertyChangedSignal('Visible'):Connect(function()if
 panel.Visible then refresh()end end)_G._nv_resetHomeLanding=function()landing.
-Visible=true refresh()end refresh()end end function __DARKLUA_BUNDLE_MODULES.Q()
-:typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.Q if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.Q=v end return v.c end end do
+Visible=true refresh()end refresh()end end function __DARKLUA_BUNDLE_MODULES.R()
+:typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.R if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.R=v end return v.c end end do
 local function __modImpl()return function(env)local _isMobile=env._isMobile
 local _mv=env._mv local _nvL=env._nvL local createInstance=env.createInstance
 local getRootPart=env.getRootPart local runService=env.runService local
@@ -10203,9 +10291,9 @@ CFrame.RightVector*(dir.X*spd))-(camera.CFrame.LookVector*(dir.Z*spd))moving=dir
 )target=Vector3.new(0,0,0)end VH.Velocity=mSmooth if not moving then local av=
 root.AssemblyLinearVelocity if av.Y~=0 then root.AssemblyLinearVelocity=Vector3.
 new(av.X,0,av.Z)end end GH.CFrame=GH.CFrame:Lerp(camera.CoordinateFrame,1-math.
-exp(-dt*14))end)end end end end function __DARKLUA_BUNDLE_MODULES.R():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.R if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.R=v end return v.c end end do
+exp(-dt*14))end)end end end end function __DARKLUA_BUNDLE_MODULES.S():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.S if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.S=v end return v.c end end do
 local function __modImpl()return function(env)local _nvL=env._nvL local
 createInstance=env.createInstance local getRootPart=env.getRootPart local
 runService=env.runService local sf=_G._nvSuperfly or{enabled=false,conn=nil,
@@ -10266,9 +10354,9 @@ currentTrack~=desired then if isTrack(sf.currentTrack)and sf.currentTrack.
 IsPlaying then pcall(function()sf.currentTrack:Stop(fade)end)end pcall(function(
 )desired:Play(fade,1,1)end)sf.currentTrack=desired sf.state=state elseif not
 desired.IsPlaying then pcall(function()desired:Play(fade,1,1)end)end end end)end
-end end function __DARKLUA_BUNDLE_MODULES.S():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.S if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.S=v end return v.c end end do local function
+end end function __DARKLUA_BUNDLE_MODULES.T():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.T if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.T=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local createInstance=env.
 createInstance local getRootPart=env.getRootPart local runService=env.runService
 local userInputService=env.userInputService local hf=_G._nvHatFly or{active=
@@ -10356,8 +10444,8 @@ CFrame=primaryCF*fp.offset end end if hf.root and hf.root.Parent and hf.
 baseplate and hf.baseplate.Parent then hf.root.CFrame=hf.baseplate.CFrame+
 Vector3.new(0,6,0)hf.root.AssemblyLinearVelocity=Vector3.zero hf.root.
 AssemblyAngularVelocity=Vector3.zero end end)return true end end end function
-__DARKLUA_BUNDLE_MODULES.T():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.T if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.T=v end
+__DARKLUA_BUNDLE_MODULES.U():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.U if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.U=v end
 return v.c end end do local function __modImpl()return function(env)local _nvL=
 env._nvL local runService=env.runService local userInputService=env.
 userInputService _G._nvFC=_G._nvFC or{}local fc=_G._nvFC fc.FC_INPUT_PRIORITY=
@@ -10434,8 +10522,8 @@ FindFirstChildOfClass('Humanoid'))userInputService.MouseBehavior=saved.
 mouseBehavior or Enum.MouseBehavior.Default userInputService.MouseIconEnabled=
 saved.mouseIconEnabled~=nil and saved.mouseIconEnabled or true end)fc.fcRunning=
 false end _G._nvFreecamInput=fcInputModule end end function
-__DARKLUA_BUNDLE_MODULES.U():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.U if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.U=v end
+__DARKLUA_BUNDLE_MODULES.V():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.V if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.V=v end
 return v.c end end do local function __modImpl()return function(env)local C=env.
 C local _isMobile=env._isMobile local _nvL=env._nvL local _nvN=env._nvN local
 createInstance=env.createInstance local players=env.players local screen=env.
@@ -10797,8 +10885,8 @@ pcall(function()return _nvL.lp:IsFriendsWith(p.UserId)end)if ok and isFriend
 then if _G._nv_islandFriend and _G._nv_islandFriend(p)then return end _nvL.
 notify('Friend Joined','Your friend '..p.DisplayName..' has joined your server.'
 ,{duration=5,icon='personheart'})end end)end)end end function
-__DARKLUA_BUNDLE_MODULES.V():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.V if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.V=v end
+__DARKLUA_BUNDLE_MODULES.W():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.W if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.W=v end
 return v.c end end do local function __modImpl()return function(env)local C=env.
 C local _nvL=env._nvL local createInstance=env.createInstance local screen=env.
 screen local sfx=env.sfx local tween=env.tween _G._nvGameScriptPromptTable=_G.
@@ -10913,9 +11001,9 @@ notifEnabled then return end if not _G._nvGameScriptPromptTable then return end
 local entry=_G._nvGameScriptPromptTable[game.PlaceId]if not entry then return
 end _nv_showGameDetection(entry,function()local src=game:HttpGet(entry.url)local
 fn=loadstring(src)if type(fn)~='function'then error('Invalid script')end task.
-defer(fn)end)end)end end function __DARKLUA_BUNDLE_MODULES.W():typeof(__modImpl(
-))local v=__DARKLUA_BUNDLE_MODULES.cache.W if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.W=v end return v.c end end do local function
+defer(fn)end)end)end end function __DARKLUA_BUNDLE_MODULES.X():typeof(__modImpl(
+))local v=__DARKLUA_BUNDLE_MODULES.cache.X if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.X=v end return v.c end end do local function
 __modImpl()return function(env,pnl,bar,onMove,onDragStart,onDragEnd)local _cs=
 env._cs local runService=env.runService local userInputService=env.
 userInputService if not pnl or not bar then return end local dragging=false
@@ -10979,9 +11067,9 @@ Enum.UserInputType.MouseButton1 then touchInput=nil beginDrag(userInputService:
 GetMouseLocation(),pnl.Position)elseif i.UserInputType==Enum.UserInputType.Touch
 then touchInput=i beginDrag(Vector2.new(i.Position.X,i.Position.Y),pnl.Position)
 end end)pnl.AncestryChanged:Connect(function(_,parent)if not parent then
-stopDrag()end end)end end function __DARKLUA_BUNDLE_MODULES.X():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.X if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.X=v end return v.c end end do
+stopDrag()end end)end end function __DARKLUA_BUNDLE_MODULES.Y():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.Y if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.Y=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local createInstance
 =env.createInstance local tween=env.tween local P={}local WHITE,INK=Color3.
 fromRGB(242,242,244),Color3.fromRGB(18,18,20)local SUBTLE=Color3.fromRGB(150,150
@@ -11067,9 +11155,9 @@ round(f,math.floor((h or 36)/2))return f end function P.styleBox(box)box.Font=
 Enum.Font.GothamMedium box.TextSize=13 box.TextColor3=C.TEXT box.
 PlaceholderColor3=Color3.fromRGB(118,118,124)end function P.stopTint(text)if
 tostring(text):lower()=='stop'then return P.TINT.red end return end return P end
-end function __DARKLUA_BUNDLE_MODULES.Y():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.Y if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.Y=v end return v.c end end do local function
+end function __DARKLUA_BUNDLE_MODULES.Z():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.Z if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.Z=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local players=
@@ -11193,8 +11281,8 @@ GetPropertyChangedSignal('AbsoluteSize'):Connect(layoutThumb)end if thumb then
 thumb:GetPropertyChangedSignal('Size'):Connect(layoutThumb)end if track then
 track:GetPropertyChangedSignal('AbsoluteSize'):Connect(layoutThumb)end end)end
 end _cs.fitSliderInCard=fitSliderInCard end end function
-__DARKLUA_BUNDLE_MODULES.Z():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.Z if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.Z=v end
+__DARKLUA_BUNDLE_MODULES._():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache._ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache._=v end
 return v.c end end do local function __modImpl()return function(env)local _cs=
 env._cs local _nvL=env._nvL local getRootPart=env.getRootPart local runService=
 env.runService local function rootOf(p)return p.Character and getRootPart(p.
@@ -11228,9 +11316,9 @@ enableAnims,_nvL.lp.Character)end end})st.panel=api.panel st.paint=api.paint
 return st.panel end end _cs.fb2Build=weldMode(_G._nvFB2,'facebang2','FACEBANG2',
 'Facebang2',0.55,function(p)return p.Character and p.Character:FindFirstChild(
 'Head')end)_cs.bg2Build=weldMode(_G._nvBG2,'bang2','BANG2','Bang2',0.38,rootOf)
-end end function __DARKLUA_BUNDLE_MODULES._():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache._ if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache._=v end return v.c end end do local function
+end end function __DARKLUA_BUNDLE_MODULES.aa():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aa if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aa=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _isMobile=
 env._isMobile local _nvFloatCloseRest=env._nvFloatCloseRest local _nvL=env._nvL
 local createInstance=env.createInstance local makeFloatingPanel=env.
@@ -11422,9 +11510,9 @@ notify('VCBypasser','Bypass executed')pcall(vcbEnsureMicHud)pcall(vcbSyncHud)end
 notify('VCBypasser','Execute bypass first')return end vcbMuted=not vcbMuted
 vcbSetMicIcon(vcbMuted)if _G._nvVcbMode=='v2'then if _G._nvVcb2SetMuted then
 pcall(_G._nvVcb2SetMuted,vcbMuted)end return end pcall(vcbSyncHud)pcall(
-vcbPublishMute)end)end end function __DARKLUA_BUNDLE_MODULES.aa():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aa if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aa=v end return v.c end end do
+vcbPublishMute)end)end end function __DARKLUA_BUNDLE_MODULES.ab():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.ab if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ab=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local
@@ -11469,9 +11557,9 @@ invToggleBtn _G._invPanel=_cs.invisPanel userInputService.InputBegan:Connect(
 function(ip,gp)if gp then return end if invListeningKey then return end if ip.
 UserInputType~=Enum.UserInputType.Keyboard then return end if invCurrentKey and
 ip.KeyCode==invCurrentKey then if _G._invToggle then _G._invToggle()end end end)
-end end function __DARKLUA_BUNDLE_MODULES.ab():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.ab if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ab=v end return v.c end end do local function
+end end function __DARKLUA_BUNDLE_MODULES.ac():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ac if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ac=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local tween=env.
@@ -11643,9 +11731,9 @@ bought)if suppressCtr==0 then addLog('Gamepass',id,'Gamepass')end end)MKT.
 PromptBulkPurchaseFinished:Connect(function(userId,id,bought)if suppressCtr==0
 then addLog('Bulk',id,'Bulk')end end)MKT.PromptPurchaseFinished:Connect(function
 (userId,id,bought)if suppressCtr==0 then addLog('Purchase',id,'Purchase')end end
-)setEmpty(true)end end function __DARKLUA_BUNDLE_MODULES.ac():typeof(__modImpl()
-)local v=__DARKLUA_BUNDLE_MODULES.cache.ac if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ac=v end return v.c end end do local function
+)setEmpty(true)end end function __DARKLUA_BUNDLE_MODULES.ad():typeof(__modImpl()
+)local v=__DARKLUA_BUNDLE_MODULES.cache.ad if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ad=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local _nvN=env._nvN local createInstance=env.createInstance local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -11770,9 +11858,9 @@ shRunning=false shRetries=0 shExcluded={}shTarget=nil task.spawn(shHop)end _G.
 _shHop=function(mode)shPanel.Visible=true if shRunning then return end
 shApplyMode(mode or'most')shRetries=0 shExcluded={}shTarget=nil shStopped=false
 hopSlide.reset()shSetStatus('Ready',0,C.DIM)statsLbl.Text=
-'Slide to find a server'end end end function __DARKLUA_BUNDLE_MODULES.ad():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.ad if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ad=v end return v.c end end do
+'Slide to find a server'end end end function __DARKLUA_BUNDLE_MODULES.ae():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.ae if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ae=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local _nvL=env._nvL local createInstance=env.createInstance local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -11851,9 +11939,9 @@ false)end end end local specs=_G._nvPanelEnable if type(specs)=='table'then for
 name,spec in specs do if spec and spec.setOn then local on=prof and prof.
 activeArgs and prof.activeArgs[name]~=nil pcall(spec.setOn,on and true or false,
 false)end end end if _G._nv_syncCmdRowToggles then task.defer(_G.
-_nv_syncCmdRowToggles)end end end end function __DARKLUA_BUNDLE_MODULES.ae():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.ae if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ae=v end return v.c end end do
+_nv_syncCmdRowToggles)end end end end function __DARKLUA_BUNDLE_MODULES.af():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.af if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.af=v end return v.c end end do
 local function __modImpl()return function(env)local API=env.API local S=env.
 stalkie local findMotor=env.findMotorByPart1 local players=game:GetService(
 'Players')local run=game:GetService('RunService')local uis=game:GetService(
@@ -12371,11 +12459,11 @@ T.attachClear(limb)end local keys={}for key in T.free do keys[#keys+1]=key end
 for _,key in keys do T.release(key)end T.want={}pcall(T.apply,{})T.body,T.joints
 ,T.acMap,T.clock=nil,{},nil,nil T.head.yaw,T.head.pitch,T.head.fk=0,0,0 T.torso.
 yaw,T.torso.pitch,T.torso.roll,T.torso.fk=0,0,0,0 end end end function
-__DARKLUA_BUNDLE_MODULES.af():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.af if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.af=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.ag():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ag if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ag=v end return v.c end end do local function
 __modImpl()return function(env)local API=env.API local S=env.stalkie local K=
-__DARKLUA_BUNDLE_MODULES.J()()local P={MARK=0.4375,WRAP=32,SCALE=0.125,LEAD=0.35
+__DARKLUA_BUNDLE_MODULES.K()()local P={MARK=0.4375,WRAP=32,SCALE=0.125,LEAD=0.35
 ,EASE=0.6,FRESH=3}local hosting,lead,cur,last,dirty,followAt=false,P.LEAD,0,nil,
 false,nil local hist,rig,rigFor={},nil,nil local quiet=setmetatable({},{__mode=
 'k'})local function clock()return workspace:GetServerTimeNow()end local function
@@ -12438,11 +12526,11 @@ function(list,now)local b,a=list[#list],list[#list-1]if not b then return 0 end
 local slope=a and b.t>a.t and math.clamp((b.lead-a.lead)/(b.t-a.t),-P.EASE,P.
 EASE)or 0 return math.clamp(b.lead+slope*(now-b.t),0,math.max(P.LEAD,b.lead))end
 API.pair_sample=function(list,at)return sample(list,at,'pose')end API.pair_clock
-=clock end end function __DARKLUA_BUNDLE_MODULES.ag():typeof(__modImpl())local v
-=__DARKLUA_BUNDLE_MODULES.cache.ag if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ag=v end return v.c end end do local function
+=clock end end function __DARKLUA_BUNDLE_MODULES.ah():typeof(__modImpl())local v
+=__DARKLUA_BUNDLE_MODULES.cache.ah if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ah=v end return v.c end end do local function
 __modImpl()return function(env)local API=env.API local K=
-__DARKLUA_BUNDLE_MODULES.J()()local players=game:GetService('Players')local run=
+__DARKLUA_BUNDLE_MODULES.K()()local players=game:GetService('Players')local run=
 game:GetService('RunService')local M={on=false}local function flat(cf)local _,_,
 _,r00,_,r02,_,_,_,r20,_,r22=cf:GetComponents()local s,c=r02-r20,r00+r22 local
 yaw=s*s+c*c>0.04 and math.atan2(s,c)or select(2,cf:ToOrientation())return CFrame
@@ -12507,9 +12595,9 @@ ctx,M.plr,M.on=c,plr,true return true end API.mimic_start=function(plr)return M.
 start(plr)end API.mimic_stop=function(reason)M.stop(reason)end API.mimic_active=
 function()return M.on end API.mimic_target=function()return M.on and M.plr or
 nil end API.mimic_on_stop=function(fn)M.onStop=fn end end end function
-__DARKLUA_BUNDLE_MODULES.ah():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.ah if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ah=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.ai():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ai if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ai=v end return v.c end end do local function
 __modImpl()return function(env)local API=env.API local S=env.stalkie local B={
 mode=nil,source=nil,pre=nil}local STYLES={smooth={time=0.4,move=true},snappy={
 time=0.2,out=true},floaty={time=0.8,lag=0.14}}B.STYLES=STYLES local cur function
@@ -12557,9 +12645,9 @@ held={read(),cur~=nil and not cur.done}B.pre=held task.defer(function()if B.pre
 ==held then B.pre=nil end end)end API.blend_capture=function()if not B.mode then
 return nil,false,nil end local held=B.pre if held then B.pre=nil return held[1],
 held[2],nil end return read(),cur~=nil and not cur.done,B.source end end end
-function __DARKLUA_BUNDLE_MODULES.ai():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.ai if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ai=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.aj():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aj if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aj=v end return v.c end end do local function
 __modImpl()return function(env)local _nvAny=env._nvAny local _nvL=env._nvL local
 _safeLoadstring=env._safeLoadstring local createInstance=env.createInstance
 local prev=_G._nv_reanimRunning if type(prev)=='table'and type(prev.reanimate)==
@@ -13182,17 +13270,17 @@ surface,arm.grip=nil,nil end arm.goal=1 return true,stalkie.puppet.active and
 reachRelease(side)end end API.reach_active=function(side)local arm=stalkie.reach
 .arms[side]return arm~=nil and arm.goal==1 end API._buildACJointMap=
 buildACJointMap API._setACConstraints=setACConstraints API._AC_HIERARCHY=
-AC_HIERARCHY __DARKLUA_BUNDLE_MODULES.af()({API=API,stalkie=stalkie,
-findMotorByPart1=findMotorByPart1})__DARKLUA_BUNDLE_MODULES.ag()({API=API,
-stalkie=stalkie})__DARKLUA_BUNDLE_MODULES.ah()({API=API})
-__DARKLUA_BUNDLE_MODULES.ai()({API=API,stalkie=stalkie})_G.loadReanimAPI=
+AC_HIERARCHY __DARKLUA_BUNDLE_MODULES.ag()({API=API,stalkie=stalkie,
+findMotorByPart1=findMotorByPart1})__DARKLUA_BUNDLE_MODULES.ah()({API=API,
+stalkie=stalkie})__DARKLUA_BUNDLE_MODULES.ai()({API=API})
+__DARKLUA_BUNDLE_MODULES.aj()({API=API,stalkie=stalkie})_G.loadReanimAPI=
 function(cb)if _G._reanimLoaded then if cb then cb()end return end local ok,
 result=pcall(function()return API end)if ok and result and result.reanimate then
 _G._reanimAPI=result _G._reanimLoaded=true if cb then cb()end else _nvL.notify(
 'Reanim','Failed to init integral Reanimation API')end end end end function
-__DARKLUA_BUNDLE_MODULES.aj():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aj if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aj=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.ak():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ak if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ak=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvAny=env.
 _nvAny local _nvL=env._nvL local _nvMakeSliderSwitch=env._nvMakeSliderSwitch
 local _nv_accentColorSequence=env._nv_accentColorSequence local _safeLoadstring=
@@ -15039,7 +15127,7 @@ _rewindHoldAt=nil end if _RS._pauseHoldAt then if(tick()-_RS._pauseHoldAt)>=0.8
 then _RS.setPause(false)end _RS._pauseHoldAt=nil end end)local
 _origStopCurrentForOverride=reanimStopCurrent reanimStopCurrent=function()_RS.
 manualOverride=false _origStopCurrentForOverride()end _RS.stopCurrent=function()
-reanimStopCurrent()end local SyncK=__DARKLUA_BUNDLE_MODULES.J()()_RS.syncOn,_RS.
+reanimStopCurrent()end local SyncK=__DARKLUA_BUNDLE_MODULES.K()()_RS.syncOn,_RS.
 syncTarget,_RS.syncGen=false,nil,-1 _RS.SYNC_DELAY_MAX=5 _RS.syncDelay=_RS.
 syncDelay or 0 _RS.setSyncDelay=function(sec)_RS.syncDelay=math.clamp(tonumber(
 sec)or 0,0,_RS.SYNC_DELAY_MAX)end _RS.PAIR_LEAD=0.35 _RS.pairHost=false _RS.
@@ -15422,9 +15510,9 @@ _G._reanimPanel:Destroy()end)end _G._reanimPanel=nil _G._reanimSpeedPanel=nil
 return end local okLogic,errLogic=pcall(_logic)if not okLogic then warn(
 'Yunk: reanim _logic failed:',errLogic)end pcall(function()_nvL.applyThemeTo(_G.
 _reanimPanel)end)pcall(function()if _G._reanimSpeedPanel then _nvL.applyThemeTo(
-_G._reanimSpeedPanel)end end)end end function __DARKLUA_BUNDLE_MODULES.ak():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.ak if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ak=v end return v.c end end do
+_G._reanimSpeedPanel)end end)end end function __DARKLUA_BUNDLE_MODULES.al():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.al if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.al=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local createInstance
 =env.createInstance local tween=env.tween local P={}local WHITE=Color3.new(1,1,1
 )local SUBTLE=Color3.fromRGB(150,150,156)local INK=Color3.fromRGB(18,18,20)local
@@ -15540,9 +15628,9 @@ if cfgKey then cfg.bind(cfgKey,function(v)setValue(v)if onChange then onChange(
 value)end cfg.write(cfgKey,value)end)if value~=original and onChange then cfg.
 quiet(onChange,value)end end return{card=row,track=engine.track,progress=engine.
 fill,thumb=engine.thumb,info=info,setValue=setValue,isDragging=engine.dragging}
-end return P end end function __DARKLUA_BUNDLE_MODULES.al():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.al if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.al=v end return v.c end end do local function
+end return P end end function __DARKLUA_BUNDLE_MODULES.am():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.am if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.am=v end return v.c end end do local function
 __modImpl()local R={}local function hash(s)local h=2166136261 for i=1,#s do h=
 bit32.bxor(h,string.byte(s,i))h=(h*16777619)%4294967296 end h=bit32.bxor(h,bit32
 .rshift(h,15))h=(h*2246822507)%4294967296 return bit32.bxor(h,bit32.rshift(h,13)
@@ -15562,12 +15650,12 @@ keys[s]=hash(tostring(seed)..':'..s.id)end table.sort(list,function(a,b)if keys[
 a]~=keys[b]then return keys[a]<keys[b]end return a.id<b.id end)end shuffle(
 verified)shuffle(listed)local out={}if featured then out[1]=featured end for _,s
 in verified do out[#out+1]=s end for _,s in listed do out[#out+1]=s end return
-out end return R end function __DARKLUA_BUNDLE_MODULES.am():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.am if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.am=v end return v.c end end do local function
+out end return R end function __DARKLUA_BUNDLE_MODULES.an():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.an if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.an=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local _safeHttpGet=env.
 _safeHttpGet local _safeLoadstring=env._safeLoadstring local rank=
-__DARKLUA_BUNDLE_MODULES.am()local http=game:GetService('HttpService')local FEED
+__DARKLUA_BUNDLE_MODULES.an()local http=game:GetService('HttpService')local FEED
 ='https://novoline.pro/api/suggested'local PREFS='Yunk/suggested.json'local
 MONTHS={'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'}
 local G={}_G._nv_suggest=G local function readPrefs()local ok,data=pcall(
@@ -15648,9 +15736,9 @@ and _G._nv_islandSuggest(name,list,#list)then return end _nvL.notify(
 'Open Scripts, then Suggested, to see them',6)end task.spawn(function()local
 began=os.clock()repeat task.wait(1)until(_G._nvBoot and _G._nvBoot.welcomeDone)
 or os.clock()-began>60 task.wait(6)pcall(G.announce)end)end end function
-__DARKLUA_BUNDLE_MODULES.an():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.an if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.an=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.ao():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ao if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ao=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local _safeHttpGet=env._safeHttpGet local createInstance=env.createInstance
 local makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -15774,9 +15862,9 @@ hold=8,priority=75,view={icon='megaphone',title='Updated to '..top.version,sub=
 open()end})if h.alive then cards.ping()end end task.spawn(function()local began=
 os.clock()repeat task.wait(1)until(_G._nvBoot and _G._nvBoot.welcomeDone)or os.
 clock()-began>60 task.wait(3)pcall(U.load)pcall(U.announce)end)end end function
-__DARKLUA_BUNDLE_MODULES.ao():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.ao if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ao=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.ap():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ap if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ap=v end return v.c end end do local function
 __modImpl()return function(env)local _cs=env._cs local _nvL=env._nvL local
 bgWallpaper=env.bgWallpaper local makeFloatingPanel=env.makeFloatingPanel local
 makePanelTitleBar=env.makePanelTitleBar local players=env.players local
@@ -15813,8 +15901,8 @@ _nvMarkCmdToggle('touchfling',v)end end})local tfGroup=K.group(tfBody,18,102,224
 function(v)tfSetCollision(v)end)_G._nvTouchFlingSetEnable=function(on,fire)if
 setFling then setFling(on,fire~=false)end end end _setup()pcall(function()_nvL.
 applyThemeTo(_G._touchFlingPanel)end)end end function __DARKLUA_BUNDLE_MODULES.
-ap():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.ap if not v then
-v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ap=v end return v.c end end do
+aq():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aq if not v then
+v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aq=v end return v.c end end do
 local function __modImpl()return function(env)local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local getRootPart=env.getRootPart
 local makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -15935,9 +16023,9 @@ _nvPanelEnable=_G._nvPanelEnable or{}_G._nvPanelEnable.asseat={ensure=function()
 _G._nvEnsurePanel('_asseatPanel',_G._initAsseatPanel or _initAsseatPanel)if _G.
 _asseatPanel then _G._asseatPanel.Visible=true end end,setOn=function(on,fire)
 local st=_G._nvAsseat if st and st.setToggle then st.setToggle(on,fire~=false)
-end end}end end function __DARKLUA_BUNDLE_MODULES.aq():typeof(__modImpl())local
-v=__DARKLUA_BUNDLE_MODULES.cache.aq if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aq=v end return v.c end end do local function
+end end}end end function __DARKLUA_BUNDLE_MODULES.ar():typeof(__modImpl())local
+v=__DARKLUA_BUNDLE_MODULES.cache.ar if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ar=v end return v.c end end do local function
 __modImpl()return function(env)local _cs=env._cs local _nvL=env._nvL local
 createInstance=env.createInstance local getRootPart=env.getRootPart local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -16069,9 +16157,9 @@ _nvPanelEnable=_G._nvPanelEnable or{}_G._nvPanelEnable.asseat2={ensure=function(
 )_G._nvEnsurePanel('_asseat2Panel',_G._initAsseat2Panel or _initAsseat2Panel)if
 _G._asseat2Panel then _G._asseat2Panel.Visible=true end end,setOn=function(on,
 fire)local st=_G._nvAsseat2 if st and st.setToggle then st.setToggle(on,fire~=
-false)end end}end end function __DARKLUA_BUNDLE_MODULES.ar():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.ar if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ar=v end return v.c end end do local function
+false)end end}end end function __DARKLUA_BUNDLE_MODULES.as():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.as if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.as=v end return v.c end end do local function
 __modImpl()return function(env)local _cs=env._cs local _isMobile=env._isMobile
 local _mv=env._mv local _nvL=env._nvL local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local function
@@ -16096,9 +16184,9 @@ _nvPanelEnable=_G._nvPanelEnable or{}_G._nvPanelEnable.superfly={ensure=function
 ()_G._nvEnsurePanel('_flyPanel',_G._initFlyPanel or _initFlyPanel)if _G.
 _flyPanel then _G._flyPanel.Visible=true end end,setOn=function(on,fire)if _G.
 _flyToggleSet then _G._flyToggleSet(on,fire~=false)end end}end end function
-__DARKLUA_BUNDLE_MODULES.as():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.as if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.as=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.at():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.at if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.at=v end return v.c end end do local function
 __modImpl()return function(env)local _cs=env._cs local _nvL=env._nvL local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
 makePanelTitleBar local function makeRkToggle(parent,yOff,label,default,callback
@@ -16158,9 +16246,9 @@ end local setRk=makeRkToggle(rkCard,0,'RakNet Desync',false,function(v,init)
 doRaknet(v,init)if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle('raknet',v)end
 end)_G._nvRaknetSetEnable=function(on,fire)if setRk then setRk(on,fire~=false)
 end end end _setup()pcall(function()_nvL.applyThemeTo(_G._raknetPanel)end)end
-end function __DARKLUA_BUNDLE_MODULES.at():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.at if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.at=v end return v.c end end do local function
+end function __DARKLUA_BUNDLE_MODULES.au():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.au if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.au=v end return v.c end end do local function
 __modImpl()return function(env)local _cs=env._cs local _nvL=env._nvL local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
 makePanelTitleBar local players=env.players local function makeTimestopToggle(
@@ -16189,9 +16277,9 @@ makeTimestopToggle(tsCard,0,'Freeze all',false,function(v,init)doTimestop(v,init
 )if _G._nvMarkCmdToggle then _G._nvMarkCmdToggle('timestop',v)end end)_G.
 _nvTimestopSetEnable=function(on,fire)if setTs then setTs(on,fire~=false)end end
 end _setup()pcall(function()_nvL.applyThemeTo(_G._timestopPanel)end)end end
-function __DARKLUA_BUNDLE_MODULES.au():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.au if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.au=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.av():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.av if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.av=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local
@@ -16226,9 +16314,9 @@ return end zipKey=kc.Name zipListening=false conn:Disconnect()refreshKb()_nvL.
 notify('Zip','Bound to '..zipKey)end)end)K.slider(card,0,44,224,'Distance',1,80,
 zipStuds,function(v)zipStuds=v end,function(v)return v..' studs'end)end _setup()
 pcall(function()_nvL.applyThemeTo(_G._zipPanel)end)end end function
-__DARKLUA_BUNDLE_MODULES.av():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.av if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.av=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aw():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aw if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aw=v end return v.c end end do local function
 __modImpl()return function(env,parent,yOff,zBase,onHeight)local C=env.C local
 createInstance=env.createInstance local tween=env.tween local cfg=_G._nvEspTeam
 local teamsSvc=game:GetService('Teams')local K=_G._nv_popKit local z=zBase or
@@ -16275,9 +16363,9 @@ Connect(function()hovered=true paintIcon()end)head.MouseLeave:Connect(function()
 hovered=false paintIcon()end)pcall(function()teamsSvc.ChildAdded:Connect(
 function()task.defer(rebuild)end)teamsSvc.ChildRemoved:Connect(function()task.
 defer(rebuild)end)end)rebuild()return wrap end end function
-__DARKLUA_BUNDLE_MODULES.aw():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aw if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aw=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.ax():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ax if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ax=v end return v.c end end do local function
 __modImpl()return function(env,parent,yOff,zBase,opts)local C=env.C local
 createInstance=env.createInstance local tween=env.tween opts=opts or{}local
 items=type(opts.items)=='table'and opts.items or{}local selectedId=opts.selected
@@ -16342,9 +16430,9 @@ hovered=true paintIcon()end)headBtn.MouseLeave:Connect(function()hovered=false
 paintIcon()end)paintRows()applyHeight()return wrap,{setSelected=function(id,fire
 )setSelected(id,fire==true)end,getSelected=function()return selectedId end,
 setOpen=setOpen,setFallbackName=function(name)opts.fallbackName=name paintRows()
-end}end end function __DARKLUA_BUNDLE_MODULES.ax():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.ax if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ax=v end return v.c end end do local function
+end}end end function __DARKLUA_BUNDLE_MODULES.ay():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ay if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ay=v end return v.c end end do local function
 __modImpl()return function(env)local _cs=env._cs local _nvL=env._nvL local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
 makePanelTitleBar local tween=env.tween local function _setup()_G._espPanel=
@@ -16381,9 +16469,9 @@ end end _G._nvMakeTeamHideDropdown(teams,0,160,sizeFromDrop)_G._nvEspSetEnable=
 function(on,fire)if setEsp then setEsp(on,fire~=false)end end _G._nvEspPanelSync
 =function(mode)if setEsp then setEsp(mode=='esp',false)end if setChams then
 setChams(mode=='chams',false)end end end _setup()end end function
-__DARKLUA_BUNDLE_MODULES.ay():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.ay if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ay=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.az():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.az if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.az=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makeKeybind=env.makeKeybind local makePanelTitleBar=env.
@@ -16584,9 +16672,9 @@ false,function(v)if _G._visSetTracers then _G._visSetTracers(v)end end)Y=Y+132+
 scroll,18,Y,W,'Names, comma-separated (blank = anyone)',ab.aimTargets)targetsBox
 .FocusLost:Connect(function()abSetTargets(targetsBox.Text)end)Y=Y+36+18 scroll.
 CanvasSize=UDim2.new(0,0,0,Y)end end _setup()pcall(function()_nvL.applyThemeTo(
-_G._aimbotPanel)end)end end function __DARKLUA_BUNDLE_MODULES.az():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.az if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.az=v end return v.c end end do
+_G._aimbotPanel)end)end end function __DARKLUA_BUNDLE_MODULES.aA():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aA if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aA=v end return v.c end end do
 local function __modImpl()return function(env)local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local screen=env.screen local tween
 =env.tween local HUD_FONT='rbxasset://fonts/families/Montserrat.json'local th={
@@ -16642,9 +16730,9 @@ _nvL.lp.Character:FindFirstChild('HumanoidRootPart')local root=char:
 FindFirstChild('HumanoidRootPart')local dist=(myRoot and root)and math.floor((
 myRoot.Position-root.Position).Magnitude+0.5)or 0 th.sub.Text=math.floor(hp*100+
 0.5)..'% - '..dist..' studs'if _G._nv_menuShown then show(false)return end show(
-true)end end end function __DARKLUA_BUNDLE_MODULES.aA():typeof(__modImpl())local
-v=__DARKLUA_BUNDLE_MODULES.cache.aA if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aA=v end return v.c end end do local function
+true)end end end function __DARKLUA_BUNDLE_MODULES.aB():typeof(__modImpl())local
+v=__DARKLUA_BUNDLE_MODULES.cache.aB if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aB=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local createInstance=env.
 createInstance local tween=env.tween local pk={}local WHITE=Color3.new(1,1,1)
 local SUBTLE=Color3.fromRGB(150,150,156)local PILL,INK=Color3.fromRGB(242,242,
@@ -16742,9 +16830,9 @@ TextColor3=C.TEXT v.AnchorPoint=Vector2.new(1,0)v.Position=UDim2.new(1,0,0,6)v.
 Size=UDim2.fromOffset(90,16)v.Font=BOLD v.TextSize=12 v.TextColor3=C.TEXT v.
 TextXAlignment=Enum.TextXAlignment.Right s.track.AnchorPoint=Vector2.new(0,0.5)s
 .track.Position=UDim2.new(0,0,0,34)s.track.Size=UDim2.new(1,0,0,s.track.Size.Y.
-Offset)return s end return pk end end function __DARKLUA_BUNDLE_MODULES.aB():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aB if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aB=v end return v.c end end do
+Offset)return s end return pk end end function __DARKLUA_BUNDLE_MODULES.aC():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aC if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aC=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local _nvL=env._nvL local createInstance=env.createInstance local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -17090,9 +17178,9 @@ local txt=searchBox.Text if enterPressed and tonumber(txt)then playEmote(
 tonumber(txt))_nvL.notify('UGC Emotes','Playing Custom ID '..txt)end end)
 searchBox:GetPropertyChangedSignal('Text'):Connect(function()populateList(
 searchBox.Text)end)populateList()end _setup()pcall(function()_nvL.applyThemeTo(
-_G._ugcPanel)end)end end function __DARKLUA_BUNDLE_MODULES.aC():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aC if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aC=v end return v.c end end do
+_G._ugcPanel)end)end end function __DARKLUA_BUNDLE_MODULES.aD():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aD if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aD=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local _genv=env._genv local _nvL=env._nvL local createInstance=env.
 createInstance local makeFloatingPanel=env.makeFloatingPanel local
@@ -17292,9 +17380,9 @@ local bOn=b.online and true or false if aOn~=bOn then return aOn end local aJoin
 end)populate(rows)refreshBtn:SetAttribute('Refreshing',false)busy=false end)end
 refreshBtn.MouseButton1Click:Connect(refreshFriends)refreshFriends()end _setup()
 pcall(function()_nvL.applyThemeTo(_G._friendsPanel)end)end end function
-__DARKLUA_BUNDLE_MODULES.aD():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aD if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aD=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aE():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aE if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aE=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local getRootPart=env.getRootPart
 local makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -17409,9 +17497,9 @@ ifType=ifDef.id,ifValue=ifVal.Text~=''and ifVal.Text or(ifDef.placeholder or''),
 thenType=thenDef.id,thenValue=thenVal.Text~=''and thenVal.Text or(thenDef.
 placeholder or''),cooldown=tonumber(cooldown.Text)or 1.5,enabled=true,lastAt=0}
 saveRules()refreshRules()end)refreshRules()end _setup()pcall(function()_nvL.
-applyThemeTo(_G._automatePanel)end)end end function __DARKLUA_BUNDLE_MODULES.aE(
-):typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aE if not v then v={
-c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aE=v end return v.c end end do
+applyThemeTo(_G._automatePanel)end)end end function __DARKLUA_BUNDLE_MODULES.aF(
+):typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aF if not v then v={
+c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aF=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local _nvL=env._nvL local createInstance=env.createInstance local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -17552,9 +17640,9 @@ local saveBtn=pk.pill(saveWrap,12,8,BW-24,36,'Save custom bundle')saveBtn.
 MouseButton1Click:Connect(function()saveCustomAnims()_nvL.notify('Anim Spoofer',
 'Saved custom bundle to config!')end)customScroll.CanvasSize=UDim2.new(0,0,0,(#
 states*48)+64)end _setup()pcall(function()_nvL.applyThemeTo(_G._animBundlePanel)
-end)end end function __DARKLUA_BUNDLE_MODULES.aF():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aF if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aF=v end return v.c end end do local function
+end)end end function __DARKLUA_BUNDLE_MODULES.aG():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aG if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aG=v end return v.c end end do local function
 __modImpl()return function(env)local _cs=env._cs local _nvL=env._nvL local
 bgWallpaper=env.bgWallpaper local makeFloatingPanel=env.makeFloatingPanel local
 makePanelTitleBar=env.makePanelTitleBar local FAKELAG_MS=100 local function
@@ -17579,9 +17667,9 @@ _nvFakelagSetEnable=function(on,fire)if setFl then setFl(on,fire~=false)end end
 _G._nv_popC.line(fpCard,48)_G._nv_popC.slider(fpCard,53,'Delay',FAKELAG_MS,50,
 500,function(v)FAKELAG_MS=v end,function(v)return v..' ms'end)end _setup()pcall(
 function()_nvL.applyThemeTo(_G._fakelagPanel)end)end end function
-__DARKLUA_BUNDLE_MODULES.aG():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aG if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aG=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aH():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aH if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aH=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local players=
@@ -17637,9 +17725,9 @@ setRadar then setRadar(on,fire~=false)end end K.line(card,48)K.slider(card,53,
 function(v)cfg.rotate=v end)K.line(card,207)K.slider(card,212,'Size',cfg.size,
 120,320,function(v)cfg.size=v HALF=(v-20)/2-4 if hud then hud.Size=UDim2.
 fromOffset(v,v)end end,function(v)return v..' px'end)pcall(function()_nvL.
-applyThemeTo(_G._radarPanel)end)end end function __DARKLUA_BUNDLE_MODULES.aH():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aH if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aH=v end return v.c end end do
+applyThemeTo(_G._radarPanel)end)end end function __DARKLUA_BUNDLE_MODULES.aI():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aI if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aI=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local _nvL=env._nvL local createInstance=env.createInstance local
 makeFloatingPanel=env.makeFloatingPanel local makePanelTitleBar=env.
@@ -17708,9 +17796,9 @@ say(tostring(err or'Could not connect'))end end)end finishBtn.Activated:Connect(
 finish)addrField.FocusLost:Connect(function(enter)if enter then finish()end end)
 outRow.MouseButton1Click:Connect(function()SP.disconnect()refresh()end)refresh()
 pcall(function()_nvL.applyThemeTo(pnl)end)end end function
-__DARKLUA_BUNDLE_MODULES.aI():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aI if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aI=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aJ():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aJ if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aJ=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local runService
@@ -18132,9 +18220,9 @@ or 1)if cover.Image==''or M.mini or L.k>0 then dim=1 end dim=1-(1-dim)*(_G.
 _nv_getUiOpacity and _G._nv_getUiOpacity('pop')or 1)if P.dim~=dim then P.dim=dim
 tween(dimmer,QUICK,{BackgroundTransparency=dim})end if not showLyrics or M.mini
 then return end flow.step(dt,pos,len)end)pcall(function()_nvL.applyThemeTo(pnl)
-end)end end function __DARKLUA_BUNDLE_MODULES.aJ():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aJ if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aJ=v end return v.c end end do local function
+end)end end function __DARKLUA_BUNDLE_MODULES.aK():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aK if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aK=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local runService
@@ -18220,9 +18308,9 @@ _nvMarkCmdToggle then _G._nvMarkCmdToggle('rewind',v)end end,
 fire)if setRw then setRw(on,fire~=false)end end local mobileCard=pk.group(rwBody
 ,149,48)makeRWToggle(mobileCard,0,'Rewind',false,function(v)rwMobileHolding=v
 end,'Same as holding the key','previous')end _setup()end end function
-__DARKLUA_BUNDLE_MODULES.aK():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aK if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aK=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aL():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aL if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aL=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local _nv_profileStore=env.
 _nv_profileStore local _nv_safety=env._nv_safety local cmdReg=env.cmdReg local
 reg=env.reg local saveAutoExec=env.saveAutoExec local saveBinds=env.saveBinds
@@ -18368,9 +18456,9 @@ notify('Profiles',('Loaded %s (%d active command%s)'):format(prof.name or name,
 applied,applied==1 and''or's'))return end _nvL.notify('Profiles',
 'Usage: profile <save|load|list|delete> <name>')end)_G._npcControl={enabled=
 false,conn=nil,target=nil,moveCooldown=0,jumpCooldown=0,moveTimeout=0}end end
-function __DARKLUA_BUNDLE_MODULES.aL():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aL if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aL=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.aM():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aM if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aM=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvClear=
 env._nvClear local _nvL=env._nvL local _nvN=env._nvN local _nv_env=env._nv_env
 local _request=env._request local _safeHttpGet=env._safeHttpGet local
@@ -18974,9 +19062,9 @@ pcall(function()local rest=table.concat(a or{},' ',2)rest=rest:match(
 else local targets=collectPlayers(a)for _,p in targets do _nvVcSel[p.UserId]=nil
 nvVcClear(p.UserId)end end if _G._nvVcBoosterRefresh then pcall(_G.
 _nvVcBoosterRefresh)end _nvL.notify('VCBooster','Stopped boosting')end)end)end
-end end function __DARKLUA_BUNDLE_MODULES.aM():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aM if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aM=v end return v.c end end do local function
+end end function __DARKLUA_BUNDLE_MODULES.aN():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aN if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aN=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local
 createInstance=env.createInstance local makeFloatingPanel=env.makeFloatingPanel
 local makePanelTitleBar=env.makePanelTitleBar local BOLD,MEDIUM=Enum.Font.
@@ -19112,9 +19200,9 @@ ZIndex=158})end inlineRow(box,i*2,r,false)end elseif style=='inline'then for i,r
 in rows do inlineRow(scroll,i,r,true)end else for i,r in rows do card(scroll,i,r
 )end end task.defer(fit)end function L.show(rows,empty)L.set(rows,empty)pnl.
 Visible=true end function L.open()return pnl~=nil and pnl.Parent~=nil and pnl.
-Visible end return L end end end function __DARKLUA_BUNDLE_MODULES.aN():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aN if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aN=v end return v.c end end do
+Visible end return L end end end function __DARKLUA_BUNDLE_MODULES.aO():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aO if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aO=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local _nvL=env._nvL local _orbs=env._orbs local createInstance=env.
 createInstance local findPlayers=env.findPlayers local getRootPart=env.
@@ -19402,9 +19490,9 @@ floorY=floorY+step _airwalkFloorY=floorY end part.CFrame=CFrame.new(pos.X,floorY
 ,pos.Z)end)_airwalkCharConn=_nvL.lp.CharacterAdded:Connect(function()
 _airwalkFloorY=nil end)_nvL.notify('Airwalk','Enabled ,  Space to go up')end)
 reg('unairwalk','Disable airwalk','',{'uaw'},function()stopAirwalk()_nvL.notify(
-'Airwalk','Disabled')end)end end end function __DARKLUA_BUNDLE_MODULES.aO():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aO if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aO=v end return v.c end end do
+'Airwalk','Disabled')end)end end end function __DARKLUA_BUNDLE_MODULES.aP():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aP if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aP=v end return v.c end end do
 local function __modImpl()return function(env)local _cs=env._cs local _isMobile=
 env._isMobile local _mv=env._mv local _nvL=env._nvL local _nvN=env._nvN local
 _safeHttpGet=env._safeHttpGet local _safeLoadstring=env._safeLoadstring local
@@ -20034,9 +20122,9 @@ hamsterCleanup(true)local prof=_G._nv_profileRuntime if prof and prof.drop then
 prof:drop('hamster')end end)_nvL.notify('Hamster','Enabled ,  jump with space!')
 end)reg('unhamster','Disable hamster ball','',{'uhm'},function()if not
 hamsterActive then _nvL.notify('Hamster','Not active')return end hamsterCleanup(
-false)end)end end end function __DARKLUA_BUNDLE_MODULES.aP():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.aP if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aP=v end return v.c end end do local function
+false)end)end end end function __DARKLUA_BUNDLE_MODULES.aQ():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.aQ if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aQ=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local _nvN=env._nvN local createInstance=env.createInstance local
 findPlayers=env.findPlayers local getRootPart=env.getRootPart local players=env.
@@ -20626,9 +20714,9 @@ Create(localRoot,TweenInfo.new(0.15,Enum.EasingStyle.Linear,Enum.EasingDirection
 suckWalls[i]then suckWalls[i].CFrame=localRoot.CFrame*wall.offset end end end
 task.wait(0.1)end end)_nvL.notify('Suck','Started on '..targetName)end)reg(
 'unsuck','Stop suck','',{'usc'},function()cleanSuck()_nvL.notify('Suck',
-'Stopped')end)end end end function __DARKLUA_BUNDLE_MODULES.aQ():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aQ if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aQ=v end return v.c end end do
+'Stopped')end)end end end function __DARKLUA_BUNDLE_MODULES.aR():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aR if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aR=v end return v.c end end do
 local function __modImpl()return function(env)local _cs=env._cs local _nvL=env.
 _nvL local _nvN=env._nvN local _safeHttpGet=env._safeHttpGet local
 _safeLoadstring=env._safeLoadstring local reg=env.reg local runService=env.
@@ -20761,9 +20849,9 @@ scanWorkspaceXray,transVal,token)end reg('xray',
 'Enable X-ray (see through walls)','',{'xr'},function()togXray(true)_nvL.notify(
 'X-Ray','Enabled')end)reg('unxray','Disable X-ray','',{'uxr'},function()togXray(
 false)_nvL.notify('X-Ray','Disabled')end)end end end function
-__DARKLUA_BUNDLE_MODULES.aR():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aR if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aR=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aS():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aS if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aS=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local _nv_profileStore=env._nv_profileStore local createInstance=env.
 createInstance local findPlayers=env.findPlayers local font=env.font local
@@ -21936,9 +22024,9 @@ _nv_themePack then _,said=_G._nv_themePack(table.concat(a,' ',2))end _nvL.
 notify('Themes',said)end)reg('themereload',
 'Load the themes in Yunk/themes again','',{'reloadthemes'},function()local count
 =_G._nv_themeScan and _G._nv_themeScan()or 0 _nvL.notify('Themes',count..
-' loaded from Yunk/themes')end)end end function __DARKLUA_BUNDLE_MODULES.aS():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aS if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aS=v end return v.c end end do
+' loaded from Yunk/themes')end)end end function __DARKLUA_BUNDLE_MODULES.aT():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aT if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aT=v end return v.c end end do
 local function __modImpl()return function(env)local _nvL=env._nvL local reg=env.
 reg local lighting=game:GetService('Lighting')local players=game:GetService(
 'Players')local runService=game:GetService('RunService')local BUDGET=0.003 local
@@ -21987,9 +22075,9 @@ Wait()begin=os.clock()end end end)end reg('antilag',
 ,function()start()_nvL.notify('Low Graphics','On')end)reg('unantilag',
 'Restore graphics after antilag','',{'uantilag'},function()stop()_nvL.notify(
 'Low Graphics','Off')end)local gui=_G._nv_stageGui if gui then gui.Destroying:
-Connect(stop)end end end function __DARKLUA_BUNDLE_MODULES.aT():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aT if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aT=v end return v.c end end do
+Connect(stop)end end end function __DARKLUA_BUNDLE_MODULES.aU():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aU if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aU=v end return v.c end end do
 local function __modImpl()return function(env)local _cs=env._cs local _nvL=env.
 _nvL local cmdReg=env.cmdReg local findPlayers=env.findPlayers local getRootPart
 =env.getRootPart local players=env.players local reg=env.reg local runService=
@@ -22287,9 +22375,9 @@ if not p then return false end if not held()then _nvL.notify('Handle kill',
 while os.clock()-began<10 do local char=p.Character local hum=char and char:
 FindFirstChildOfClass('Humanoid')local tool=held()if not(hum and tool)or hum.
 Health<=0 then break end hitWith(tool,char)task.wait(0.1)end end)_nvL.notify(
-'Handle kill',p.DisplayName)end)end end function __DARKLUA_BUNDLE_MODULES.aU():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aU if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aU=v end return v.c end end do
+'Handle kill',p.DisplayName)end)end end function __DARKLUA_BUNDLE_MODULES.aV():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aV if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aV=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _nvL=env._nvL
 local cmdReg=env.cmdReg local createInstance=env.createInstance local
 findPlayers=env.findPlayers local getRootPart=env.getRootPart local mouse=env.
@@ -22599,9 +22687,9 @@ conn=runService.Heartbeat:Connect(function(dt)acc+=dt rescan+=dt if acc<0.4 then
 return end acc=0 if rescan>4 then rescan=0 all=npcs()end local root=myRoot()if
 not root then return end for _,e in all do if e.mine and e.hum.Parent then e.hum
 :MoveTo(root.Position)end end end)return function()conn:Disconnect()end end)end
-end function __DARKLUA_BUNDLE_MODULES.aV():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aV if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aV=v end return v.c end end do local function
+end function __DARKLUA_BUNDLE_MODULES.aW():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aW if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aW=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local _request=env._request
 local cmdReg=env.cmdReg local findPlayers=env.findPlayers local players=env.
 players local reg=env.reg local runService=env.runService local teleportService=
@@ -22778,9 +22866,9 @@ do job.on=false end table.clear(loops)_nvL.notify('Loop',n..' stopped')end)add(
 'Repeat','Use repeat <n> <cmd>')return false end n=math.clamp(math.floor(n),1,
 100)task.spawn(function()_nvL.execCmd(raw)for _=2,n do task.wait(0.1)hush(raw)
 end end)_nvL.notify('Repeat',raw..' x'..n)end)end end function
-__DARKLUA_BUNDLE_MODULES.aW():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aW if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aW=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aX():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aX if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aX=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvL=env._nvL local cmdReg=
 env.cmdReg local createInstance=env.createInstance local getRootPart=env.
 getRootPart local reg=env.reg local runService=env.runService local live={}
@@ -23023,9 +23111,9 @@ workspace.Gravity*1.08,0)local v=root.AssemblyLinearVelocity if v.Y>7 then root.
 AssemblyLinearVelocity=Vector3.new(v.X,7,v.Z)end if hum and hum.FloorMaterial~=
 Enum.Material.Air and hum:GetState()~=Enum.HumanoidStateType.Freefall then hum:
 ChangeState(Enum.HumanoidStateType.Freefall)end end)return function()keep:
-Disconnect()undo()end end)end end function __DARKLUA_BUNDLE_MODULES.aX():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aX if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aX=v end return v.c end end do
+Disconnect()undo()end end)end end function __DARKLUA_BUNDLE_MODULES.aY():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.aY if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aY=v end return v.c end end do
 local function __modImpl()return function(env)local _cs=env._cs local _nvL=env.
 _nvL local cmdReg=env.cmdReg local createInstance=env.createInstance local
 getRootPart=env.getRootPart local makeFloatingPanel=env.makeFloatingPanel local
@@ -23358,9 +23446,9 @@ workspace:Raycast(root.Position,-side,params)if hit and math.abs(hit.Normal.Y)<
 0.3 then used+=dt local run=hum.MoveDirection*hum.WalkSpeed*1.35 root.
 AssemblyLinearVelocity=Vector3.new(run.X,math.max(root.AssemblyLinearVelocity.Y,
 1.5),run.Z)end end)return function()conn:Disconnect()end end)end end function
-__DARKLUA_BUNDLE_MODULES.aY():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aY if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aY=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.aZ():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.aZ if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.aZ=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local _request=env._request
 local cmdReg=env.cmdReg local findPlayers=env.findPlayers local getRootPart=env.
 getRootPart local listPanel=env.listPanel local players=env.players local reg=
@@ -23595,9 +23683,9 @@ best.DisplayName..', '..math.floor(bestD)..' studs')end add('movement','nearest'
 ,'Teleport to the closest player','',{'closest'},function()return byDistance(
 false)end)add('movement','farthest','Teleport to the farthest player','',{
 'furthest'},function()return byDistance(true)end)end end function
-__DARKLUA_BUNDLE_MODULES.aZ():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.aZ if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.aZ=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.a_():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.a_ if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a_=v end return v.c end end do local function
 __modImpl()return function(src)local s=tostring(src or''):gsub('%s+',''):gsub(
 '[xX]','*')local pos=1 local expr local function peek()return s:sub(pos,pos)end
 local function number()local n=s:match('^%d*%.?%d+',pos)if not n then error(
@@ -23613,15 +23701,15 @@ r else v%=r end end end function expr()local v=term()while true do local c=peek(
 else v-=r end end end if s==''then return nil,'empty'end local ok,v=pcall(expr)
 if not ok then return nil,v end if pos<=#s then return nil,'unexpected '..s:sub(
 pos,pos)end if v~=v or v==math.huge or v==-math.huge then return nil,
-'not a number'end return v end end function __DARKLUA_BUNDLE_MODULES.a_():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.a_ if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a_=v end return v.c end end do
+'not a number'end return v end end function __DARKLUA_BUNDLE_MODULES.a0():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.a0 if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a0=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _cs=env._cs
 local _nvL=env._nvL local cmdReg=env.cmdReg local createInstance=env.
 createInstance local listPanel=env.listPanel local makeFloatingPanel=env.
 makeFloatingPanel local makePanelTitleBar=env.makePanelTitleBar local reg=env.
 reg local teleportService=env.teleportService local calc=
-__DARKLUA_BUNDLE_MODULES.a_()local http=game:GetService('HttpService')local tcs=
+__DARKLUA_BUNDLE_MODULES.a0()local http=game:GetService('HttpService')local tcs=
 game:GetService('TextChatService')local live={}local function add(cat,name,desc,
 args,aliases,fn)reg(name,desc,args,aliases,fn)cmdReg[#cmdReg].cat=cat cmdReg[#
 cmdReg].exact=true end local function toggle(cat,name,aliases,desc,args,title,
@@ -23782,9 +23870,9 @@ h.t),buttons={{label='Run again',icon='play',run=function()_nvL.execCmd(h.c)end}
 'clearhistory','Forget your recent commands','',{},function()table.clear(history
 )writeJson(HISTORY,history)if historyPanel and historyPanel.open()then
 historyPanel.set({},'Commands you run show up here')end _nvL.notify('History',
-'Cleared')end)end end function __DARKLUA_BUNDLE_MODULES.a0():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.a0 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a0=v end return v.c end end do local function
+'Cleared')end)end end function __DARKLUA_BUNDLE_MODULES.a1():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.a1 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a1=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local _request=env._request
 local cmdReg=env.cmdReg local findPlayers=env.findPlayers local getRootPart=env.
 getRootPart local listPanel=env.listPanel local players=env.players local reg=
@@ -24489,9 +24577,9 @@ buttons={{label='View',icon='spectate',run=function()_nvL.execCmd('spectate '..f
 reflectance=terrain.WaterTransparency,terrain.WaterReflectance terrain.
 WaterTransparency,terrain.WaterReflectance=1,0 return function()terrain.
 WaterTransparency,terrain.WaterReflectance=transparency,reflectance end end)end
-end function __DARKLUA_BUNDLE_MODULES.a1():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.a1 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a1=v end return v.c end end do local function
+end function __DARKLUA_BUNDLE_MODULES.a2():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.a2 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a2=v end return v.c end end do local function
 __modImpl()return function(env)local _nv_prof=env._nv_prof local cmdReg=env.
 cmdReg do local skipPanel={esp=true,aimbot=true,superfly=true,antilag=true,
 facebang=true,facebang2=true,bang=true,bang2=true,asseat=true,asseat2=true,
@@ -24525,9 +24613,9 @@ ensure then spec.ensure(true)end end local originalExec=c.exec c.exec=function(
 parts)if _G._nvEffectPanelInternal then return originalExec(parts)end if type(_G
 ._nvApplyPanelEnable)=='function'then _G._nvApplyPanelEnable(name,true)return
 true end return originalExec(parts)end end end end end end end function
-__DARKLUA_BUNDLE_MODULES.a2():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.a2 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a2=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.a3():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.a3 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a3=v end return v.c end end do local function
 __modImpl()return function(env)local _cmdCats=env._cmdCats local _cs=env._cs
 local _nvL=env._nvL local cmdReg=env.cmdReg local commandCountBadge=env.
 commandCountBadge local createInstance=env.createInstance local findPlayers=env.
@@ -24696,9 +24784,9 @@ function(a)addPluginFromWorkspace(table.concat(a,' ',2))end)reg('removeplugin',
 'Remove a plugin','<name>',{'unplugin'},function(a)local info=findPlugin(table.
 concat(a,' ',2))if not info then pluginNotify('Plugins','No plugin called '..
 tostring(a[2]or''))return false end removePlugin(info)end)_G._nv_plugins=plugins
-task.spawn(loadPlugins,true)end end function __DARKLUA_BUNDLE_MODULES.a3():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.a3 if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a3=v end return v.c end end do
+task.spawn(loadPlugins,true)end end function __DARKLUA_BUNDLE_MODULES.a4():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.a4 if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a4=v end return v.c end end do
 local function __modImpl()return function(env,panel)local C=env.C local _cs=env.
 _cs local _isMobile=env._isMobile local _mv=env._mv local _nvClear=env._nvClear
 local _nvL=env._nvL local _nvMakeSliderSwitch=env._nvMakeSliderSwitch local _nvN
@@ -24973,60 +25061,60 @@ lower()==q then return{p}end end for _,p in players:GetPlayers()do if p.Name:
 lower():sub(1,#q)==q or p.DisplayName:lower():sub(1,#q)==q then out[#out+1]=p
 end end if#out==0 then for _,p in players:GetPlayers()do if p.Name:lower():find(
 q,1,true)or p.DisplayName:lower():find(q,1,true)then out[#out+1]=p end end end
-return out end(function()local cmdStart=#cmdReg+1 __DARKLUA_BUNDLE_MODULES.aL()(
+return out end(function()local cmdStart=#cmdReg+1 __DARKLUA_BUNDLE_MODULES.aM()(
 {_nvL=_nvL,_nv_profileStore=_nv_profileStore,_nv_safety=_nv_safety,cmdReg=cmdReg
 ,reg=reg,saveAutoExec=saveAutoExec,saveBinds=saveBinds,saveSettings=saveSettings
 ,startSpatialShield=startSpatialShield,stopSpatialShield=stopSpatialShield})
-__DARKLUA_BUNDLE_MODULES.aM()({C=C,_cs=_cs,_nvClear=_nvClear,_nvL=_nvL,_nvN=_nvN
+__DARKLUA_BUNDLE_MODULES.aN()({C=C,_cs=_cs,_nvClear=_nvClear,_nvL=_nvL,_nvN=_nvN
 ,_nv_env=_nv_env,_request=_request,_safeHttpGet=_safeHttpGet,_safeLoadstring=
 _safeLoadstring,createInstance=createInstance,findPlayers=findPlayers,
 getRootPart=getRootPart,hiddenMap=hiddenMap,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar,players=players,reg=reg,runService=
 runService,screen=screen,teleportService=teleportService,tween=tween})local
-listPanel=__DARKLUA_BUNDLE_MODULES.aN()({C=C,_cs=_cs,createInstance=
+listPanel=__DARKLUA_BUNDLE_MODULES.aO()({C=C,_cs=_cs,createInstance=
 createInstance,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar})__DARKLUA_BUNDLE_MODULES.aO()({C=C,_cs=_cs,_nvL=_nvL,_orbs=
+makePanelTitleBar})__DARKLUA_BUNDLE_MODULES.aP()({C=C,_cs=_cs,_nvL=_nvL,_orbs=
 _orbs,createInstance=createInstance,findPlayers=findPlayers,getRootPart=
 getRootPart,listPanel=listPanel,mouse=mouse,reg=reg,runService=runService,spec=
 spec,stopOrbit=stopOrbit,userInputService=userInputService})
-__DARKLUA_BUNDLE_MODULES.aP()({_cs=_cs,_isMobile=_isMobile,_mv=_mv,_nvL=_nvL,
+__DARKLUA_BUNDLE_MODULES.aQ()({_cs=_cs,_isMobile=_isMobile,_mv=_mv,_nvL=_nvL,
 _nvN=_nvN,_safeHttpGet=_safeHttpGet,_safeLoadstring=_safeLoadstring,
 createInstance=createInstance,findPlayers=findPlayers,getRootPart=getRootPart,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=
 players,reg=reg,runService=runService,userInputService=userInputService})
-__DARKLUA_BUNDLE_MODULES.aQ()({C=C,_cs=_cs,_nvL=_nvL,_nvN=_nvN,createInstance=
+__DARKLUA_BUNDLE_MODULES.aR()({C=C,_cs=_cs,_nvL=_nvL,_nvN=_nvN,createInstance=
 createInstance,findPlayers=findPlayers,getRootPart=getRootPart,players=players,
 reg=reg,runService=runService,tween=tween,userInputService=userInputService})
-__DARKLUA_BUNDLE_MODULES.aR()({_cs=_cs,_nvL=_nvL,_nvN=_nvN,_safeHttpGet=
+__DARKLUA_BUNDLE_MODULES.aS()({_cs=_cs,_nvL=_nvL,_nvN=_nvN,_safeHttpGet=
 _safeHttpGet,_safeLoadstring=_safeLoadstring,reg=reg,runService=runService})
-__DARKLUA_BUNDLE_MODULES.aS()({C=C,_cs=_cs,_nvL=_nvL,_nv_profileStore=
+__DARKLUA_BUNDLE_MODULES.aT()({C=C,_cs=_cs,_nvL=_nvL,_nv_profileStore=
 _nv_profileStore,createInstance=createInstance,findPlayers=findPlayers,font=font
 ,getRootPart=getRootPart,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,players=players,reg=reg,runService=runService,saveAutoExec=
 saveAutoExec,saveSettings=saveSettings,tween=tween,tweenService=tweenService})
-__DARKLUA_BUNDLE_MODULES.aT()({_nvL=_nvL,reg=reg})__DARKLUA_BUNDLE_MODULES.aU()(
+__DARKLUA_BUNDLE_MODULES.aU()({_nvL=_nvL,reg=reg})__DARKLUA_BUNDLE_MODULES.aV()(
 {_cs=_cs,_nvL=_nvL,cmdReg=cmdReg,findPlayers=findPlayers,getRootPart=getRootPart
 ,players=players,reg=reg,runService=runService,userInputService=userInputService
-})__DARKLUA_BUNDLE_MODULES.aV()({C=C,_nvL=_nvL,cmdReg=cmdReg,createInstance=
+})__DARKLUA_BUNDLE_MODULES.aW()({C=C,_nvL=_nvL,cmdReg=cmdReg,createInstance=
 createInstance,findPlayers=findPlayers,getRootPart=getRootPart,mouse=mouse,
 players=players,reg=reg,runService=runService,screen=screen,userInputService=
-userInputService})__DARKLUA_BUNDLE_MODULES.aW()({_nvL=_nvL,_request=_request,
+userInputService})__DARKLUA_BUNDLE_MODULES.aX()({_nvL=_nvL,_request=_request,
 cmdReg=cmdReg,findPlayers=findPlayers,players=players,reg=reg,runService=
-runService,teleportService=teleportService})__DARKLUA_BUNDLE_MODULES.aX()({C=C,
+runService,teleportService=teleportService})__DARKLUA_BUNDLE_MODULES.aY()({C=C,
 _nvL=_nvL,cmdReg=cmdReg,createInstance=createInstance,getRootPart=getRootPart,
-reg=reg,runService=runService})__DARKLUA_BUNDLE_MODULES.aY()({_cs=_cs,_nvL=_nvL,
+reg=reg,runService=runService})__DARKLUA_BUNDLE_MODULES.aZ()({_cs=_cs,_nvL=_nvL,
 cmdReg=cmdReg,createInstance=createInstance,getRootPart=getRootPart,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=
 players,reg=reg,runService=runService,userInputService=userInputService})
-__DARKLUA_BUNDLE_MODULES.aZ()({_nvL=_nvL,_request=_request,cmdReg=cmdReg,
+__DARKLUA_BUNDLE_MODULES.a_()({_nvL=_nvL,_request=_request,cmdReg=cmdReg,
 findPlayers=findPlayers,getRootPart=getRootPart,listPanel=listPanel,players=
-players,reg=reg,runService=runService})__DARKLUA_BUNDLE_MODULES.a0()({C=C,_cs=
+players,reg=reg,runService=runService})__DARKLUA_BUNDLE_MODULES.a1()({C=C,_cs=
 _cs,_nvL=_nvL,cmdReg=cmdReg,createInstance=createInstance,listPanel=listPanel,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,reg=reg,
-teleportService=teleportService})__DARKLUA_BUNDLE_MODULES.a1()({_nvL=_nvL,
+teleportService=teleportService})__DARKLUA_BUNDLE_MODULES.a2()({_nvL=_nvL,
 _request=_request,cmdReg=cmdReg,findPlayers=findPlayers,getRootPart=getRootPart,
 listPanel=listPanel,players=players,reg=reg,runService=runService,
-userInputService=userInputService})__DARKLUA_BUNDLE_MODULES.a2()({_nv_prof=_G.
+userInputService=userInputService})__DARKLUA_BUNDLE_MODULES.a3()({_nv_prof=_G.
 _nv_profileRuntime,cmdReg=cmdReg})do local rank={}for i,name in string.split(
 [[disablebinds enablebinds copyemote fly zip unfly superfly unsuperfly hatfly unhatfly flyspeed togglefly helicopter unhelicopter wheelctrl unwheelctrl noclip unnoclip togglenoclip infjump uninfjump stationarywalk unstationarywalk chatedit invisible uninvisible fakelag unfakelag player radar unradar swim unswim fling unfling antifling unantifling ftp unftp tptool untptool sitwalk unsitwalk creepywalk uncreepywalk spasm unspasm sexyflip freecam unfreecam facebang unfacebang facebang2 unfacebang2 bang bang2 unbang2 speed jump fov char unchar goto setwaypoint gotowaypoint deletewaypoint clearwaypoints waypoints waypointtool headsit unheadsit headsit2 unheadsit2 backpack unbackpack backpack2 unbackpack2 shouldersit unshouldersit shouldersit2 unshouldersit2 carpet uncarpet stalk unstalk orbit unorbit walkto unwalkto pathfind unpathfind spectate unspectate friend unfriend inspect hide unhide mute unmute copyuser fcgoto rejoin serverhop platform reset console dex remotespy iy adonisbypass esp unesp aimbot unaimbot jerk wear unwear clearwearing clip unfollow join discord xnotify generate jobid muteallvc unmuteallvc listen unlisten vcbooster unvcbooster freecamspeed fcspeed infbaseplate removebaseplate ugc friends automate ugc2 animbundle stare unstare starenear unstarenear headstand unheadstand headstand2 unheadstand2 asseat unasseat asseat2 unasseat2 antiafk unantiafk fakeout annoy unannoy loopws unloopws loopjp unloopjp shaders unshaders cobalt naturaldisastergodmode vcbypasser vcb2 reanim touchfling untouchfling rewind unrewind shmost shlowest findfriendgroups gravity nogravity resetgravity ping fps freeze unfreeze age volume unlockcam ununlockcam shiftlock plastic unplastic untexturebp texturebp disablesit enablesit fullbright nofullbright nolights lights disableanims enableanims hipheight whisper viewpart unviewpart fireproximityprompts fireproximitypromptsfind noproximitypromptlimits instantproximityprompts uninstantproximityprompts disableproximityprompts enableproximityprompts fireclickdetectors droptools equiptools unequiptools grabtools autograbtools unautograbtools btools reach unreach noeffect loopnoeffect unloopnoeffect nofog loopnofog unloopnofog gamma loopgamma unloopgamma brightness loopbrightness unloopbrightness globalshadows unglobalshadows skybox unskybox copyname copyid switchteam nosales inviscam uninviscam antisit unantisit antikick unantikick antiteleport unantiteleport maxzoom float unfloat togglefloat nojumpcooldown unnojumpcooldown airwalk unairwalk time day night anim stopanim sit drift undrift delete recover loopdelete unloopdelete attach unattach nohats hats drophats serverinfo position copycoords light unlight respawn nilchar unnilchar r clearsettings clearprofiles profile autoexecute loopfling unloopfling naked firework npc unnpc stopnpc raknet unraknet timestop untimestop xray unxray walltp unwalltp suck unsuck spin unspin hamster unhamster clickfling unclickfling chatmute unchatmute hoverinventory unhoverinventory]]
 ,' ')do rank[name]=i end local moved=table.move(cmdReg,cmdStart,#cmdReg,1,{})
@@ -25439,7 +25527,7 @@ end end inputBox:GetPropertyChangedSignal('Text'):Connect(function()scroll.
 CanvasPosition=Vector2.zero updateAC(inputBox.Text)end)inputBox.Focused:Connect(
 function()updateAC(inputBox.Text)end)inputBox.FocusLost:Connect(function(enter)
 if enter and inputBox.Text~=''then _nvL.execCmd(inputBox.Text)inputBox.Text=''
-end end)reloadCustomCmds()do __DARKLUA_BUNDLE_MODULES.a3()({_cmdCats=_cmdCats,
+end end)reloadCustomCmds()do __DARKLUA_BUNDLE_MODULES.a4()({_cmdCats=_cmdCats,
 _cs=_cs,_nvL=_nvL,cmdReg=cmdReg,commandCountBadge=commandCountBadge,
 createInstance=createInstance,findPlayers=findPlayers,inputBox=inputBox,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=
@@ -25447,9 +25535,9 @@ players,reg=reg,screen=screen,sg=sg,updateAC=updateAC})end updateAC('')_G.
 _nv_refreshCmdUi=function()if updateAC then updateAC(inputBox.Text)end end panel
 :GetPropertyChangedSignal('Visible'):Connect(function()if panel.Visible then
 task.defer(function()if panel.Visible and updateAC then updateAC(inputBox.Text)
-end end)end end)end end function __DARKLUA_BUNDLE_MODULES.a4():typeof(__modImpl(
-))local v=__DARKLUA_BUNDLE_MODULES.cache.a4 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a4=v end return v.c end end do local function
+end end)end end)end end function __DARKLUA_BUNDLE_MODULES.a5():typeof(__modImpl(
+))local v=__DARKLUA_BUNDLE_MODULES.cache.a5 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a5=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvL=env._nvL local
 createInstance=env.createInstance local getRootPart=env.getRootPart local
 players=env.players local runService=env.runService local tween=env.tween local
@@ -25750,9 +25838,9 @@ GetPlayers()do if not alive then return end if p.Parent then addPlayer(p)end if
 i%8==0 then task.wait()end end turnToPlayer(_nvL.lp)pos=target layoutWheel(1)end
 )panel.Destroying:Connect(function()alive=false added:Disconnect()removed:
 Disconnect()moveConn:Disconnect()endConn:Disconnect()stepConn:Disconnect()end)
-end end end function __DARKLUA_BUNDLE_MODULES.a5():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.a5 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a5=v end return v.c end end do local function
+end end end function __DARKLUA_BUNDLE_MODULES.a6():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.a6 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a6=v end return v.c end end do local function
 __modImpl()return function(env,panel)local C=env.C local _cs=env._cs local _nvL=
 env._nvL local _request=env._request local createInstance=env.createInstance
 local font=env.font local hideMusicCover=env.hideMusicCover local
@@ -27722,9 +27810,9 @@ libraryNavigation=_G._nv_mountInlineMusic(panel,mp3Panel,tokenSec,hdr,hdrSub,
 function()if mp3PanelToggle then mp3PanelToggle(true)end end)showMp3Player=
 function()tokenSec.Visible=true if hdrSub then hdrSub.Text='Now playing'hdrSub.
 TextColor3=Color3.fromRGB(180,180,190)end if mp3PanelToggle then mp3PanelToggle(
-true)end end end end function __DARKLUA_BUNDLE_MODULES.a6():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.a6 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a6=v end return v.c end end do local function
+true)end end end end function __DARKLUA_BUNDLE_MODULES.a7():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.a7 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a7=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvClear=env._nvClear local
 _nvL=env._nvL local logo=env.logo local main=env.main local screen=env.screen
 local tabWindows=env.tabWindows local tween=env.tween local function ck(c)return
@@ -27912,9 +28000,9 @@ end end end)if type(_G._nvRefreshMusicPlaceholder)=='function'then pcall(_G.
 _nvRefreshMusicPlaceholder)end if type(_G._nvRefreshMusicTheme)=='function'then
 pcall(_G._nvRefreshMusicTheme)end if type(_G._nv_refreshPageGlows)=='function'
 then pcall(_G._nv_refreshPageGlows)end end end end function
-__DARKLUA_BUNDLE_MODULES.a7():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.a7 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a7=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.a8():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.a8 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a8=v end return v.c end end do local function
 __modImpl()return function(env,scroll,startY)local C=env.C local _nvL=env._nvL
 local createInstance=env.createInstance local font=env.font local makeCard=env.
 makeCard local makeRow=env.makeRow local sfx=env.sfx local function fileAt(path)
@@ -28085,9 +28173,9 @@ end end end end end if saved>0 then finishImport(slVal,'Slate/Onyx Emotes',saved
 [[No Slate or Onyx customs folder in your executor's workspace]])else
 finishImport(slVal,'Slate/Onyx Emotes',0,'empty',
 'Your Slate or Onyx customs folder has no emotes')end end)end)return akCardY+108
-+16,akCard end end function __DARKLUA_BUNDLE_MODULES.a8():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.a8 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a8=v end return v.c end end do local function
++16,akCard end end function __DARKLUA_BUNDLE_MODULES.a9():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.a9 if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.a9=v end return v.c end end do local function
 __modImpl()return function(env,panel)local C=env.C local _genv=env._genv local
 _nvL=env._nvL local createInstance=env.createInstance local tween=env.tween _G.
 _nv_pageHeader(panel,'Scripts','Discover something for your game')panel:
@@ -28560,9 +28648,9 @@ Connect(function()typingSerial+=1 showList()committed=''searchBox.Text=''
 doSearch('',true)end)retry.Activated:Connect(function()doSearch(searchBox.Text,
 true)end)panel.Destroying:Connect(function()alive=false serial+=1 typingSerial+=
 1 detailSerial+=1 end)task.defer(function()if alive then doSearch('',true)end
-end)end end function __DARKLUA_BUNDLE_MODULES.a9():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.a9 if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.a9=v end return v.c end end do local function
+end)end end function __DARKLUA_BUNDLE_MODULES.ba():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.ba if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.ba=v end return v.c end end do local function
 __modImpl()return function(env,panel)local C=env.C local _isMobile=env._isMobile
 local _nvL=env._nvL local _nv_env=env._nv_env local _nv_safety=env._nv_safety
 local createInstance=env.createInstance local font=env.font local hookWebhooks=
@@ -28787,9 +28875,9 @@ end button.MouseEnter:Connect(function()if currentCategory~=name then tween(
 title,settle,{TextTransparency=0.15})end end)button.MouseLeave:Connect(function(
 )if currentCategory~=name then tween(title,settle,{TextTransparency=0.4})end end
 )button.Activated:Connect(function()selectCategory(name)end)end selectCategory(
-'General')end end function __DARKLUA_BUNDLE_MODULES.ba():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.ba if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.ba=v end return v.c end end do local function
+'General')end end function __DARKLUA_BUNDLE_MODULES.bb():typeof(__modImpl())
+local v=__DARKLUA_BUNDLE_MODULES.cache.bb if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bb=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local createInstance=env.
 createInstance local runService=env.runService local tweenService=env.
 tweenService local userInputService=env.userInputService local doFakeban(
@@ -29029,9 +29117,9 @@ doBring(posArg)local c=_nvL.lp.Character local hrp=c and c:FindFirstChild(
 not x or not y or not z then return end hrp.CFrame=CFrame.new(x,y,z)end _G.
 doFakeban=doFakeban _G.doFreeze=doFreeze _G.doUnfreeze=doUnfreeze _G.doWeed=
 doWeed _G.doDrunk=doDrunk _G.doFlashbang=doFlashbang _G.doFlip=doFlip _G.doSpasm
-=doSpasm _G.doBring=doBring end end function __DARKLUA_BUNDLE_MODULES.bb():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bb if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bb=v end return v.c end end do
+=doSpasm _G.doBring=doBring end end function __DARKLUA_BUNDLE_MODULES.bc():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bc if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bc=v end return v.c end end do
 local function __modImpl()return function(env,replay)local C=env.C local
 _isMobile=env._isMobile local _nvL=env._nvL local _nv_version=env._nv_version
 local createInstance=env.createInstance local players=env.players local
@@ -29401,9 +29489,9 @@ _nv_setWrapVisible(false,true)end end)if I.page==2 then I.pressKey()task.delay(
 true tween(dim,TI(0.6),{BackgroundTransparency=0.45})tween(card,TI(0.6),{
 Position=UDim2.new(0.5,0,0.5,0),GroupTransparency=0})I.show(1)end)if not ok then
 warn('Yunk setup intro failed: '..tostring(err))I.finish()end end end function
-__DARKLUA_BUNDLE_MODULES.bc():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bc if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bc=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bd():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bd if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bd=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvL=env._nvL local builders=
 env.builders local contentFrames=env.contentFrames local createInstance=env.
 createInstance local font=env.font local makeCard=env.makeCard local players=env
@@ -29710,9 +29798,9 @@ refreshTargets()local _hbTick=0 local _hb _hb=runService.Heartbeat:Connect(
 function(dt)if not panel.Parent then _hb:Disconnect()return end _hbTick=_hbTick+
 dt if _hbTick>=2 then _hbTick=0 refreshTargets()end end)panel.Destroying:
 Connect(function()_hb:Disconnect()_pcConn:Disconnect()end)end end end function
-__DARKLUA_BUNDLE_MODULES.bd():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bd if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bd=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.be():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.be if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.be=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _cs=env._cs local _nvL=env.
 _nvL local createInstance=env.createInstance local tween=env.tween local kit=_G.
 _nv_kit if not(kit and _G._nv_decks)then return end local function build()local
@@ -30291,9 +30379,9 @@ Parent then seen=true elseif seen then conn:Disconnect()return end if not(_G.
 _nv_deckMode and _G._nv_deckMode()==4)then return end pcall(ui.frameNow,dt)if ui
 .lyricsStep then pcall(ui.lyricsStep,dt)end acc+=dt if acc>=0.2 then acc=0
 pcall(slow)end end)end _G._nv_queueTab(4,build)end end function
-__DARKLUA_BUNDLE_MODULES.be():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.be if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.be=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bf():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bf if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bf=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _genv=env._genv local _nvL=
 env._nvL local createInstance=env.createInstance local tween=env.tween local kit
 =_G._nv_kit if not kit or not _G._nv_decks then return end local function build(
@@ -30887,9 +30975,9 @@ _nv_deckRefresh[5]=function()F.paint()H.layoutShelf(U.restSize(shelf))Dt.layout(
 U.restSize(Dt.card))if not S.started then S.started=true doSearch('',true)end
 end task.spawn(function()local gui=_G._nv_stageGui while gui and gui.Parent do
 task.wait(1)end S.alive=false end)end _G._nv_queueTab(5,build)end end function
-__DARKLUA_BUNDLE_MODULES.bf():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bf if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bf=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bg():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bg if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bg=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _isMobile=env._isMobile local
 _nvL=env._nvL local _nv_env=env._nv_env local _nv_safety=env._nv_safety local
 createInstance=env.createInstance local hookWebhooks=env.hookWebhooks local
@@ -31848,9 +31936,9 @@ Visible=searchBox.Text~=''if q==query then return end query=q paintCats()render(
 )end)clearBtn.Activated:Connect(function()searchBox.Text=''end)accountHit.
 Activated:Connect(function()pickCategory('Chat & Identity')end)paintCats(true)
 render()_G._nv_deckRefresh[6]=function()accountName.Text=lp.DisplayName repaint(
-)end end _G._nv_queueTab(6,build)end end function __DARKLUA_BUNDLE_MODULES.bg():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bg if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bg=v end return v.c end end do
+)end end _G._nv_queueTab(6,build)end end function __DARKLUA_BUNDLE_MODULES.bh():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bh if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bh=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _nvL=env._nvL
 local createInstance=env.createInstance local players=env.players local tween=
 env.tween local kit=_G._nv_kit if type(kit)~='table'or type(_G._nv_decks)~=
@@ -32017,9 +32105,9 @@ checkPerm()U.refresh()paintCooldowns()end task.spawn(function()local acc,permAcc
 permAcc+=dt if permAcc>=0.75 then permAcc=0 pcall(checkPerm)end if _G.
 _nv_deckMode()==7 then acc+=dt if acc>=2 then acc=0 pcall(U.refresh)end pcall(
 paintCooldowns)end end end)end _G._nv_queueTab(7,build)end end function
-__DARKLUA_BUNDLE_MODULES.bh():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bh if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bh=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bi():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bi if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bi=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _nvL=env._nvL local
 createInstance=env.createInstance local tween=env.tween local kit=_G._nv_kit if
 not(kit and _G._nv_decks)then return end local function build()local Players=
@@ -32229,9 +32317,9 @@ local dt=task.wait(0.25)if _G._nv_deckMode and _G._nv_deckMode()==3 then tick+=
 dt pcall(U.paintAbout)if tick>=1 then tick=0 if S.filter=='Nearby'then pcall(U.
 rebuild)end for _,r in S.rows do pcall(U.paintAway,r)end pcall(U.paintActions)
 end end end end)end _G._nv_queueTab(3,build)end end function
-__DARKLUA_BUNDLE_MODULES.bi():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bi if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bi=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bj():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bj if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bj=v end return v.c end end do local function
 __modImpl()return function(env)local floor,max,min,abs,ceil,sqrt=math.floor,math
 .max,math.min,math.abs,math.ceil,math.sqrt local sbyte,sfind,ssub,sgsub=string.
 byte,string.find,string.sub,string.gsub local extract,band=bit32.extract,bit32.
@@ -32390,9 +32478,9 @@ ok then warn('Yunk coverColor callback: '..tostring(err))end end end if not p
 then task.spawn(finish,nil)return end local q=St.pending[p]if q then q[#q+1]=
 finish return end q={finish}St.pending[p]=q task.spawn(function()local ok,res=
 pcall(U.run,p)if not ok then res=nil end St.pending[p]=nil for i=1,#q do q[i](
-res)end end)end end end function __DARKLUA_BUNDLE_MODULES.bj():typeof(__modImpl(
-))local v=__DARKLUA_BUNDLE_MODULES.cache.bj if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bj=v end return v.c end end do local function
+res)end end)end end end function __DARKLUA_BUNDLE_MODULES.bk():typeof(__modImpl(
+))local v=__DARKLUA_BUNDLE_MODULES.cache.bk if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bk=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local wrap=_nvL.wrap local
 gui=_G._nv_stageGui if not(wrap and gui)then return end local starter=game:
 GetService('StarterGui')local guiService=game:GetService('GuiService')local
@@ -32449,9 +32537,9 @@ end elseif C.applied then C.offAt=C.offAt or now if now-C.offAt>=0.12 then show(
 )end end end conn=game:GetService('RunService').Heartbeat:Connect(function()
 pcall(tick)end)gui.Destroying:Connect(function()pcall(function()if conn then
 conn:Disconnect()end if C.applied then show()end end)end)end end function
-__DARKLUA_BUNDLE_MODULES.bk():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bk if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bk=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bl():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bl if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bl=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local gui=_G._nv_stageGui
 local tcs=game:GetService('TextChatService')if cloneref then pcall(function()tcs
 =cloneref(tcs)end)end local R={saved={}}local PROPS={'BackgroundColor3',
@@ -32549,9 +32637,9 @@ if _G._nv_rbxLogo==true then pcall(showLogo,icon)else dropLogo()end pcall(R.tint
 )end _G._nv_applyRobloxUi=R.apply R.apply()task.spawn(function()while not gui or
 gui.Parent do task.wait(0.5)R.apply()end end)if gui then gui.Destroying:Connect(
 function()for c in R.saved do restore(c)end glassTop({},0)dropLogo()for d in R.
-tinted do clearTint(d)end end)end end end function __DARKLUA_BUNDLE_MODULES.bl()
-:typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bl if not v then v={c
-=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bl=v end return v.c end end do
+tinted do clearTint(d)end end)end end end function __DARKLUA_BUNDLE_MODULES.bm()
+:typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bm if not v then v={c
+=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bm=v end return v.c end end do
 local function __modImpl()return function(env)local FX,isl,conns,spring,ease=env
 .FX,env.isl,env.conns,env.spring,env.ease local createInstance=env.
 createInstance local SUBTLE,WHITE=env.SUBTLE,env.WHITE local uis=game:
@@ -33088,9 +33176,9 @@ build()S.wire()isl.aeBottom=function()if isl.dock=='left'then return nil end if
 S.phase=='off'or S.a<0.1 then return isl.rowOn and 50 or nil end return S.root.
 Position.Y.Offset+S.root.Size.Y.Offset end isl.aeOver=function()return S.phase~=
 'off'and S.pointer(0)end _G._nv_islandCards=Cards return Cards end end function
-__DARKLUA_BUNDLE_MODULES.bm():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bm if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bm=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bn():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bn if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bn=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local _nvL=env._nvL local CORAL=Color3.
 fromRGB(255,96,96)local BAD={'error','fail','invalid','not found','couldn',
 'cannot',"can't",'unable','denied','missing','blocked','enter a','usage'}local
@@ -33148,9 +33236,9 @@ removeWatch=nil end end})shown=h h:set(view())removeWatch=Cards.onStep(function(
 lastMark>WATCHDOG then st.timedOut=true h:set(view())h:setHold(holdFor())end end
 )Cards.ping()return{run=run,finish=finish}end _G._nv_islandAutoexec=show Cards.
 onStop(function()if _G._nv_islandAutoexec==show then _G._nv_islandAutoexec=nil
-end end)end end function __DARKLUA_BUNDLE_MODULES.bn():typeof(__modImpl())local
-v=__DARKLUA_BUNDLE_MODULES.cache.bn if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bn=v end return v.c end end do local function
+end end)end end function __DARKLUA_BUNDLE_MODULES.bo():typeof(__modImpl())local
+v=__DARKLUA_BUNDLE_MODULES.cache.bo if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bo=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local isl,conns,spring,ease,_nvL=env.isl,
 env.conns,env.spring,env.ease,env._nvL local createInstance=env.createInstance
 local SUBTLE,WHITE=env.SUBTLE,env.WHITE local uis=game:GetService(
@@ -33512,9 +33600,9 @@ lastFrame=math.min(T.lastFrame,now-1)end if#T.slots==0 and not T.msg and not T.
 running then h:close()end end end conns[#conns+1]=uis.InputEnded:Connect(T.
 release)conns[#conns+1]=uis.InputChanged:Connect(T.moved)local removeTick=Cards.
 onStep(T.tick)Cards.onStop(function()removeTick()if T.unsub then pcall(T.unsub)
-end T.unsub=nil end)end end function __DARKLUA_BUNDLE_MODULES.bo():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bo if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bo=v end return v.c end end do
+end T.unsub=nil end)end end function __DARKLUA_BUNDLE_MODULES.bp():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bp if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bp=v end return v.c end end do
 local function __modImpl()return function(Cards,env)local _nvL,conns=env._nvL,
 env.conns local Players=game:GetService('Players')local uis=game:GetService(
 'UserInputService')local GREEN,ORANGE,RED=Color3.fromRGB(78,229,154),Color3.
@@ -33612,9 +33700,9 @@ Connect(function(p)local ok,err=pcall(T.playerLeft,p)if not ok then warn(
 'Yunk target card: '..tostring(err))end end)local removeStep=Cards.onStep(
 function()if os.clock()>=T.nextAt then T.sample()end end)Cards.onStop(function()
 removeStep()T.card,T.leaving=nil,nil end)end end function
-__DARKLUA_BUNDLE_MODULES.bp():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bp if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bp=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bq():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bq if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bq=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local _nvL,isl,conns=env._nvL,env.isl,env.
 conns local uis=game:GetService('UserInputService')local Players=game:
 GetService('Players')local TOUCH=Enum.UserInputType.Touch local HOLD=3.5 local
@@ -33717,9 +33805,9 @@ uis.InputEnded:Connect(function(input)if input~=st.touch then return end st.
 touch=nil if st.engaged then st.engaged=false st.draggedAt=os.clock()if st.h and
 st.h.alive then st.h:setHold(HOLD)end end end)end _G._nv_islandValue=show Cards.
 onStop(function()flush()if _G._nv_islandValue==show then _G._nv_islandValue=nil
-end end)end end function __DARKLUA_BUNDLE_MODULES.bq():typeof(__modImpl())local
-v=__DARKLUA_BUNDLE_MODULES.cache.bq if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bq=v end return v.c end end do local function
+end end)end end function __DARKLUA_BUNDLE_MODULES.br():typeof(__modImpl())local
+v=__DARKLUA_BUNDLE_MODULES.cache.br if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.br=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local _nvL=env._nvL local A={CORAL=Color3.
 fromRGB(255,96,96),HOLD=4,WINDOW=20,MAXLIFE=10,BREATH=1.2,STALE=15,INBOX=64,
 GATES=64,inbox={},gates={},gateCount=0,queued=false,live=nil,closedAt=-99}
@@ -33751,9 +33839,9 @@ local list=A.inbox if#list<A.INBOX then list[#list+1]={kind=text(r.kind)or
 'alert',title=title,sub=text(r.sub),source=text(r.source),icon=text(r.icon)}end
 return true end _G._nv_islandAlert=alert Cards.onStep(step)Cards.onStop(function
 ()if _G._nv_islandAlert==alert then _G._nv_islandAlert=nil end end)end end
-function __DARKLUA_BUNDLE_MODULES.br():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.br if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.br=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.bs():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bs if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bs=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local CORAL=Color3.fromRGB(255,96,96)local
 V={TICK=0.1,SLOW=1,IDLE_SLOW=5,POLL=0.5,ROSTER=5,HOLD=4,ACTIVE=1.2,MIC_SHOW=3,
 TALK=0.012,SUSTAIN=2,FULL=0.2,WINDOW=30,WINDOWS=4,SWITCH=0.6,LOUDER=0.15,STUCK=
@@ -34107,9 +34195,9 @@ pcall(V.teardown)end return end if not V.on then pcall(V.setup)if not V.on then
 V.nextTick=now+V.IDLE_SLOW return end end pcall(V.tick,now)end function V.stop()
 if V.stopped then return end V.teardown()V.stopped=true if V.removeStep then V.
 removeStep()end end V.removeStep=Cards.onStep(V.step)Cards.onStop(V.stop)end end
-function __DARKLUA_BUNDLE_MODULES.bs():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bs if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bs=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.bt():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bt if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bt=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local _nvL,createInstance,spring,ease=env.
 _nvL,env.createInstance,env.spring,env.ease local WHITE,SUBTLE=env.WHITE,env.
 SUBTLE local uis=game:GetService('UserInputService')local ts=game:GetService(
@@ -34308,9 +34396,9 @@ current))or'Esc to cancel'B.setPhase('choose')B.began=uis.InputBegan:Connect(B.
 keyDown)B.ended=uis.InputEnded:Connect(B.keyUp)Cards.ping()return true end _G.
 _nv_bindPrompt=B.prompt Cards.onStop(function()if B.active then B.release()end
 if _G._nv_bindPrompt==B.prompt then _G._nv_bindPrompt=nil end end)end end
-function __DARKLUA_BUNDLE_MODULES.bt():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bt if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bt=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.bu():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bu if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bu=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local _nvL=env._nvL local F={HOLD=5}
 function F.show(p)if _G._nv_islandFriends==false or not _nvL.notifEnabled or _G.
 _nvQuietNotify then return false end local ok,id,display,name=pcall(function()
@@ -34320,9 +34408,9 @@ lead='Friend',title=tostring(display or name or'Someone'),sub=
 'Joined your server'}})if not h.alive then return false end Cards.ping()return
 true end _G._nv_islandFriend=F.show Cards.onStop(function()if _G.
 _nv_islandFriend==F.show then _G._nv_islandFriend=nil end end)end end function
-__DARKLUA_BUNDLE_MODULES.bu():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bu if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bu=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bv():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bv if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bv=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local createInstance,an=env.createInstance,
 env.an local BOLD,MEDIUM=Enum.Font.GothamBold,Enum.Font.GothamMedium local WHITE
 =Color3.new(1,1,1)local SUBTLE=Color3.fromRGB(168,162,180)local BODY=Color3.
@@ -34486,9 +34574,9 @@ Disconnect()outside=nil end if P.ui then P.ui.root.GroupTransparency=1 end end})
 if not h.alive then return false end P.h=h expand()Cards.ping()return true end
 _G._nv_islandSuggest=P.show Cards.onStop(function()if _G._nv_islandSuggest==P.
 show then _G._nv_islandSuggest=nil end end)end end function
-__DARKLUA_BUNDLE_MODULES.bv():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bv if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bv=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bw():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bw if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bw=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local isl,conns,spring,ease,createInstance,
 _nvL=env.isl,env.conns,env.spring,env.ease,env.createInstance,env._nvL local
 WHITE,SUBTLE=env.WHITE,env.SUBTLE local UIS=game:GetService('UserInputService')
@@ -35109,9 +35197,9 @@ Size=UDim2.fromOffset(math.floor(M.icon-shrink*(1-C.swap)),math.floor(M.icon-
 shrink*(1-C.swap)))C.paintPanel(w,y,h)end Cards.onStep(function(dt)C.step(dt)end
 )Cards.onStop(function()C.bindWheel(false)if _G._nv_islandBar==C then _G.
 _nv_islandBar=nil end Cards.swipe=nil end)_G._nv_islandBar=C end end function
-__DARKLUA_BUNDLE_MODULES.bw():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bw if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bw=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bx():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bx if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bx=v end return v.c end end do local function
 __modImpl()return function(Cards,env)local isl,spring,ease,createInstance,Q,an=
 env.isl,env.spring,env.ease,env.createInstance,env.Q,env.an local WHITE=env.
 WHITE local NK=NumberSequenceKeypoint.new local ORDER={'music','anim','target',
@@ -35333,9 +35421,9 @@ max(R.k,0)or 1),key==center,dt)end if b.rig then b.soft=b.soft>0.01 and ease(b.
 soft,0,6,dt)or 0 b.rig.hold=vis and b.soft or 0 end R.neck(b,key~=center and
 left and vis)end end R.snapFlip=false end Cards.onStep(function(dt)R.step(dt)end
 )Cards.onStop(function()isl.rowOn,isl.rowOver,isl.rowMid,isl.onExpand=false,nil,
-nil,nil Cards.rowHides=nil end)end end function __DARKLUA_BUNDLE_MODULES.bx():
-typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.bx if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bx=v end return v.c end end do
+nil,nil Cards.rowHides=nil end)end end function __DARKLUA_BUNDLE_MODULES.by():
+typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.by if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.by=v end return v.c end end do
 local function __modImpl()return function(env)local _nvL=env._nvL local
 createInstance=env.createInstance local tween=env.tween local gui=_G.
 _nv_stageGui if not gui then return end local dock=gui:FindFirstChild('Wrap')or
@@ -36152,18 +36240,18 @@ end conns[#conns+1]=isl.sg.DescendantAdded:Connect(FX.claim)local function
 spring(s,dt,omega,zeta)dt=math.min(dt,0.1)local n=math.clamp(math.ceil(dt*240),1
 ,24)local h=dt/n for _=1,n do s.v+=(-omega*omega*(s.x-s.g)-2*zeta*omega*s.v)*h s
 .x+=s.v*h end if math.abs(s.x-s.g)<0.05 and math.abs(s.v)<0.5 then s.x,s.v=s.g,0
-end end local cards=__DARKLUA_BUNDLE_MODULES.bm()({FX=FX,SUBTLE=SUBTLE,WHITE=
+end end local cards=__DARKLUA_BUNDLE_MODULES.bn()({FX=FX,SUBTLE=SUBTLE,WHITE=
 WHITE,conns=conns,createInstance=createInstance,ease=ease,isl=isl,spring=spring}
 )do local kindEnv={SUBTLE=SUBTLE,WHITE=WHITE,_nvL=_nvL,conns=conns,
 createInstance=createInstance,ease=ease,isl=isl,spring=spring,Q=Q,an=an}for _,
-load in{function()return __DARKLUA_BUNDLE_MODULES.bn()end,function()return
-__DARKLUA_BUNDLE_MODULES.bo()end,function()return __DARKLUA_BUNDLE_MODULES.bp()
-end,function()return __DARKLUA_BUNDLE_MODULES.bq()end,function()return
-__DARKLUA_BUNDLE_MODULES.br()end,function()return __DARKLUA_BUNDLE_MODULES.bs()
-end,function()return __DARKLUA_BUNDLE_MODULES.bt()end,function()return
-__DARKLUA_BUNDLE_MODULES.bu()end,function()return __DARKLUA_BUNDLE_MODULES.bv()
-end,function()return __DARKLUA_BUNDLE_MODULES.bw()end,function()return
-__DARKLUA_BUNDLE_MODULES.bx()end}do local ok,err=pcall(function()load()(cards,
+load in{function()return __DARKLUA_BUNDLE_MODULES.bo()end,function()return
+__DARKLUA_BUNDLE_MODULES.bp()end,function()return __DARKLUA_BUNDLE_MODULES.bq()
+end,function()return __DARKLUA_BUNDLE_MODULES.br()end,function()return
+__DARKLUA_BUNDLE_MODULES.bs()end,function()return __DARKLUA_BUNDLE_MODULES.bt()
+end,function()return __DARKLUA_BUNDLE_MODULES.bu()end,function()return
+__DARKLUA_BUNDLE_MODULES.bv()end,function()return __DARKLUA_BUNDLE_MODULES.bw()
+end,function()return __DARKLUA_BUNDLE_MODULES.bx()end,function()return
+__DARKLUA_BUNDLE_MODULES.by()end}do local ok,err=pcall(function()load()(cards,
 kindEnv)end)if not ok then warn('Yunk island kind: '..tostring(err))end end end
 local turned={0,0}function isl.goalSize()if isl.state=='expanded'and isl.mode==
 'anim'then return an.DROP end local g if isl.state=='compact'and isl.mode==
@@ -36675,9 +36763,9 @@ and not Q.warnedCards then Q.warnedCards=true warn('Yunk island cards: '..
 tostring(errCards))end local okFx,errFx=pcall(FX.step)if ok then ok,err=okFx,
 errFx end if not ok and not Q.warned then Q.warned=true warn('Yunk music fx: '..
 tostring(err))end end)gui.Destroying:Connect(stop)end end function
-__DARKLUA_BUNDLE_MODULES.by():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.by if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.by=v end return v.c end end do local function
+__DARKLUA_BUNDLE_MODULES.bz():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bz if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bz=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local createInstance=env.
 createInstance local gui=_G._nv_stageGui if not gui then return end local kit=_G
 ._nv_kit local SUBTLE=(kit and kit.SUBTLE)or Color3.fromRGB(150,150,156)local
@@ -36885,9 +36973,9 @@ _nvBoot.tutorialOpen==true))do task.wait(0.25)end task.wait(gatedRun and 2.5 or
 and suggest.hasCard then local ok,has=pcall(suggest.hasCard)if ok and has then
 return end end local ok,err=pcall(P.start)if not ok then warn('Yunk promo: '..
 tostring(err))pcall(P.stop)end end)gui.Destroying:Connect(function()pcall(P.stop
-)end)end end function __DARKLUA_BUNDLE_MODULES.bz():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bz if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bz=v end return v.c end end do local function
+)end)end end function __DARKLUA_BUNDLE_MODULES.bA():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bA if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bA=v end return v.c end end do local function
 __modImpl()return function(env)local _nvAny=env._nvAny local _nvL=env._nvL local
 createInstance=env.createInstance local saveSettings=env.saveSettings local vars
 ={}local function say(text)if type(_nvL.notify)=='function'then pcall(_nvL.
@@ -38080,9 +38168,9 @@ character=me.Character or me.CharacterAdded:Wait()character:WaitForChild(
 'HumanoidRootPart',10)if _G._nv_charName~=name then return end local ok,problem=
 _G._nv_charWear(name)if not ok then say(problem)end end)end task.defer(_G.
 _nv_charApply)end)if not ok then warn('Yunk char: '..tostring(err))end end end
-function __DARKLUA_BUNDLE_MODULES.bA():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bA if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bA=v end return v.c end end do local function
+function __DARKLUA_BUNDLE_MODULES.bB():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bB if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bB=v end return v.c end end do local function
 __modImpl()return function(env)local C=env.C local _fab=env._fab local _fabIcon=
 env._fabIcon local _genv=env._genv local _isMobile=env._isMobile local _nvL=env.
 _nvL local _nv_createTabFrame=env._nv_createTabFrame local _nv_ensureTabBuilt=
@@ -38125,9 +38213,9 @@ _nvL.firstTab()or 1 if _G._nv_setWrapVisible then _G._nv_setWrapVisible(true)end
 if _isMobile then _fab.Visible=true _fabIcon.ImageColor3=C.ACCENT end end stage(
 'Loading resources..')task.wait()pcall(function()if _G._nv_ls_fade then _G.
 _nv_ls_fade()end end)task.delay(0.75,function()_G._nv_homeReady=true end)end end
-function __DARKLUA_BUNDLE_MODULES.bB():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.bB if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.bB=v end return v.c end end end(function(...)
+function __DARKLUA_BUNDLE_MODULES.bC():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.bC if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.bC=v end return v.c end end end(function(...)
 local _nvShared=nil pcall(function()if type(getgenv)=='function'then _nvShared=
 getgenv()end end)if rawget(_G,'_nv_session')or(type(_nvShared)=='table'and
 rawget(_nvShared,'_nv_session'))then pcall(function()game:GetService(
@@ -39029,14 +39117,14 @@ Transparency=_G._nv_glowT(s,0.45)end end)end return rim end _G._nv_glowT=_G.
 _nv_glowT or function(sh,t)sh:SetAttribute('NvGlowT',t)return t end _G.
 _nv_glass(_fab,FAB_H/2)do __DARKLUA_BUNDLE_MODULES.m()({_nvL=_nvL,
 _safeLoadstring=_safeLoadstring})__DARKLUA_BUNDLE_MODULES.n()({})end do
-__DARKLUA_BUNDLE_MODULES.v()({C=C,ICONS=ICONS,_globalBg=_globalBg,_globalOv=
+__DARKLUA_BUNDLE_MODULES.w()({C=C,ICONS=ICONS,_globalBg=_globalBg,_globalOv=
 _globalOv,_isMobile=_isMobile,_nvAny=_nvAny,_nvClear=_nvClear,_nvL=_nvL,
 _nv_createTabFrame=_nv_createTabFrame,_nv_ensureTabBuilt=_nv_ensureTabBuilt,
 _tabBuilt=_tabBuilt,builders=builders,contentArea=contentArea,contentFrames=
 contentFrames,createInstance=createInstance,hideMusicCover=hideMusicCover,logo=
 logo,main=main,players=players,runService=runService,saveSettings=saveSettings,
 tween=tween,tweenService=tweenService,userInputService=userInputService})end do
-__DARKLUA_BUNDLE_MODULES.w()({_isMobile=_isMobile,_nvL=_nvL,userInputService=
+__DARKLUA_BUNDLE_MODULES.x()({_isMobile=_isMobile,_nvL=_nvL,userInputService=
 userInputService})end do local HINT_FILE='Yunk/interface_hint.txt'_G.
 _nv_openHint=function()local seen=false pcall(function()if type(readfile)~=
 'function'or type(isfile)~='function'or not isfile(HINT_FILE)then return end
@@ -39099,13 +39187,13 @@ local keyName=inp.KeyCode.Name local cmd=_nvL.chordFor(keyName)or _nvL._nv_binds
 [keyName]if not cmd then return end task.spawn(function()if type(_G.
 _nvFireBoundCmd)=='function'then pcall(_G._nvFireBoundCmd,cmd)elseif _G.
 _nv_execCmd then pcall(_G._nv_execCmd,cmd,false)end end)end)_nvL.activeIndex=0
-contentArea.Visible=false do __DARKLUA_BUNDLE_MODULES.x()({_genv=_genv,
+contentArea.Visible=false do __DARKLUA_BUNDLE_MODULES.y()({_genv=_genv,
 createInstance=createInstance,sg=sg})end if _G._nv_ls_setstage then _G.
 _nv_ls_setstage('Loading resources..')elseif _G._nv_ls_status then _G.
 _nv_ls_status.Text='Loading resources..'end _G._nvDiscordHoldUi=false _G.
 _nv_bootHold=true _nvL.isOpen=false _nvL._sidebarReady=true _G._nv_bootPulse=os.
 clock()if _isMobile then _fab.Visible=false end task.wait()do
-__DARKLUA_BUNDLE_MODULES.y()({C=C,_nvL=_nvL,createInstance=createInstance,
+__DARKLUA_BUNDLE_MODULES.z()({C=C,_nvL=_nvL,createInstance=createInstance,
 tweenService=tweenService})end local function _nvMakeSliderSwitch(parent,default
 ,zindex,layout)layout=type(layout)=='table'and layout or{}local set,track=_G.
 _nv_switch(parent,default,{z=zindex or 14,anchor=layout.anchor,position=layout.
@@ -39365,7 +39453,7 @@ Enum.TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,TextColor3=C.DIM
 .new(0,1),BackgroundTransparency=0,Position=UDim2.new(0,14,1,0),Size=UDim2.new(1
 ,-28,0,1),ZIndex=14,Visible=false})end return val end local function makeKeybind
 (parent,yOffset,label,defaultKey,onChange,clearOnEscape,allowMouse)return
-__DARKLUA_BUNDLE_MODULES.z()({C=C,_nvL=_nvL,createInstance=createInstance,font=
+__DARKLUA_BUNDLE_MODULES.A()({C=C,_nvL=_nvL,createInstance=createInstance,font=
 font,saveSettings=saveSettings,sfx=sfx,tween=tween,userInputService=
 userInputService},parent,yOffset,label,defaultKey,onChange,clearOnEscape,
 allowMouse)end function _nvL.makeScroll(parent,headerH,canvasH)local scroll=
@@ -39376,7 +39464,7 @@ CanvasSize=UDim2.new(0,0,0,0)})pcall(function()scroll.AutomaticCanvasSize=Enum.
 AutomaticSize.Y end)scroll.ZIndex=11 scroll.Parent=parent return scroll end _nvL
 .sliderRegistry={}do end local screen=sg _G._floatingPanelScales={}local
 _nvFloatCloseRest=setmetatable({},{__mode='k'})_G._nv_placeFloatingPanel=
-function(pnl)return __DARKLUA_BUNDLE_MODULES.A()({_fixedPanels=_fixedPanels,_nvL
+function(pnl)return __DARKLUA_BUNDLE_MODULES.B()({_fixedPanels=_fixedPanels,_nvL
 =_nvL,screen=screen},pnl)end function _G._nv_utilitySurface(pnl)pnl.
 BackgroundTransparency=1 local corner=pnl:FindFirstChildOfClass('UICorner')or
 createInstance('UICorner',{Parent=pnl})corner.CornerRadius=UDim.new(0,20)local
@@ -39403,18 +39491,18 @@ end if not pnl:FindFirstChild('DarkGlow')then pcall(function()local sh=
 createInstance('UIShadow',{Name='DarkGlow',Color=Color3.new(0,0,0),BlurRadius=
 UDim.new(0,30),Offset=UDim2.fromOffset(0,12),Transparency=0.45,ZIndex=-1,Parent=
 pnl})sh.Transparency=_G._nv_glowT(sh,0.45)end)end end do
-__DARKLUA_BUNDLE_MODULES.B()({_globalBg=_globalBg,_globalOv=_globalOv,_nvL=_nvL,
+__DARKLUA_BUNDLE_MODULES.C()({_globalBg=_globalBg,_globalOv=_globalOv,_nvL=_nvL,
 createInstance=createInstance,saveSettings=saveSettings})end function _G.
 _nv_utilitySlider(parent,label,initial,minimum,maximum,onChange,formatValue)
-return __DARKLUA_BUNDLE_MODULES.C()({createInstance=createInstance},parent,label
-,initial,minimum,maximum,onChange,formatValue)end do __DARKLUA_BUNDLE_MODULES.D(
-)({_nvL=_nvL})end do __DARKLUA_BUNDLE_MODULES.E()({})end do
-__DARKLUA_BUNDLE_MODULES.F()({createInstance=createInstance})end do
-__DARKLUA_BUNDLE_MODULES.G()({_nvL=_nvL})end do __DARKLUA_BUNDLE_MODULES.H()({
+return __DARKLUA_BUNDLE_MODULES.D()({createInstance=createInstance},parent,label
+,initial,minimum,maximum,onChange,formatValue)end do __DARKLUA_BUNDLE_MODULES.E(
+)({_nvL=_nvL})end do __DARKLUA_BUNDLE_MODULES.F()({})end do
+__DARKLUA_BUNDLE_MODULES.G()({createInstance=createInstance})end do
+__DARKLUA_BUNDLE_MODULES.H()({_nvL=_nvL})end do __DARKLUA_BUNDLE_MODULES.I()({
 _nvL=_nvL})end function _G._nv_mountInlineMusic(panel,library,nowPlaying,header,
-subtitle,onOpen)return __DARKLUA_BUNDLE_MODULES.I()({C=C,createInstance=
+subtitle,onOpen)return __DARKLUA_BUNDLE_MODULES.J()({C=C,createInstance=
 createInstance,tween=tween},panel,library,nowPlaying,header,subtitle,onOpen)end
-function _G._nv_reanimationLayout(state,panel)return __DARKLUA_BUNDLE_MODULES.K(
+function _G._nv_reanimationLayout(state,panel)return __DARKLUA_BUNDLE_MODULES.L(
 )({C=C,_nvL=_nvL,createInstance=createInstance,tween=tween,userInputService=
 userInputService},state,panel)end _G._nv_panelZooms=function(pnl)for _,d in pnl:
 GetDescendants()do if d:IsA('ScrollingFrame')then local node,grows=d,true while
@@ -39464,19 +39552,19 @@ pnl:GetAttribute('_nvClosing')then return end if pnl:GetAttribute('_nvCloseTok')
 0.5 or math.abs(pnl.Position.X.Offset-cx)>1 or math.abs(pnl.Position.Y.Offset-cy
 )>1 if moved then return end pnl.AnchorPoint=restAnchor pnl.Position=UDim2.
 fromOffset(px,py)end)end _G._nv_askPlaceWindow=function(pnl,showAt)return
-__DARKLUA_BUNDLE_MODULES.L()({_nvL=_nvL,runService=runService,screen=screen,
+__DARKLUA_BUNDLE_MODULES.M()({_nvL=_nvL,runService=runService,screen=screen,
 tween=tween,tweenService=tweenService,userInputService=userInputService},pnl,
-showAt)end(function()return __DARKLUA_BUNDLE_MODULES.M()({tween=tween})end)();(
-function()return __DARKLUA_BUNDLE_MODULES.N()({_nvL=_nvL,createInstance=
+showAt)end(function()return __DARKLUA_BUNDLE_MODULES.N()({tween=tween})end)();(
+function()return __DARKLUA_BUNDLE_MODULES.O()({_nvL=_nvL,createInstance=
 createInstance,tween=tween,userInputService=userInputService})end)()
 local function makeFloatingPanel(w,h,anchorX,anchorY)return
-__DARKLUA_BUNDLE_MODULES.O()({C=C,_fixedPanels=_fixedPanels,_nvFloatCloseRest=
+__DARKLUA_BUNDLE_MODULES.P()({C=C,_fixedPanels=_fixedPanels,_nvFloatCloseRest=
 _nvFloatCloseRest,_nvL=_nvL,createInstance=createInstance,runService=runService,
 screen=screen,tween=tween,userInputService=userInputService},w,h,anchorX,anchorY
 )end local function makePanelTitleBar(pnl,title,onClose)return
-__DARKLUA_BUNDLE_MODULES.P()({C=C,_nvFloatCloseRest=_nvFloatCloseRest,_nvL=_nvL,
+__DARKLUA_BUNDLE_MODULES.Q()({C=C,_nvFloatCloseRest=_nvFloatCloseRest,_nvL=_nvL,
 createInstance=createInstance,tween=tween},pnl,title,onClose)end builders[1]=
-function(panel)return __DARKLUA_BUNDLE_MODULES.Q()({C=C,_genv=_genv,_nvL=_nvL,
+function(panel)return __DARKLUA_BUNDLE_MODULES.R()({C=C,_genv=_genv,_nvL=_nvL,
 createInstance=createInstance,players=players,sg=sg,tween=tween},panel)end if
 _nvL.wrap and(_nvL.isOpen or _nvL.wrap.Visible)and _nvL.wrap:GetAttribute(
 'Expanded')then _nvL.setActiveTab(1,false)end local function getRootPart(char)if
@@ -39515,15 +39603,15 @@ rebuildNoclipCache)if players.LocalPlayer.Character then rebuildNoclipCache(
 players.LocalPlayer.Character)end end _nvL.lp.CharacterAdded:Connect(function()
 task.defer(function()if not sg.Parent then _G._nv_stealthParent(sg)end if _nvL.
 panelOpen then task.wait(0.5)pcall(_nvL.shiftBackpack,true)end end)end);(
-function()return __DARKLUA_BUNDLE_MODULES.R()({_isMobile=_isMobile,_mv=_mv,_nvL=
+function()return __DARKLUA_BUNDLE_MODULES.S()({_isMobile=_isMobile,_mv=_mv,_nvL=
 _nvL,createInstance=createInstance,getRootPart=getRootPart,runService=runService
-,userInputService=userInputService})end)()do __DARKLUA_BUNDLE_MODULES.S()({_nvL=
+,userInputService=userInputService})end)()do __DARKLUA_BUNDLE_MODULES.T()({_nvL=
 _nvL,createInstance=createInstance,getRootPart=getRootPart,runService=runService
-})end do __DARKLUA_BUNDLE_MODULES.T()({_nvL=_nvL,createInstance=createInstance,
+})end do __DARKLUA_BUNDLE_MODULES.U()({_nvL=_nvL,createInstance=createInstance,
 getRootPart=getRootPart,runService=runService,userInputService=userInputService}
 )end _nvL.invisRunning=false _nvL.TurnVisible=function()end _nvL.fakelagActive=
 false _nvL.swimming=false _nvL.swimConn=nil _nvL.swimGrav=nil local hiddenMap={}
-do __DARKLUA_BUNDLE_MODULES.U()({_nvL=_nvL,runService=runService,
+do __DARKLUA_BUNDLE_MODULES.V()({_nvL=_nvL,runService=runService,
 userInputService=userInputService})end local spec={target=nil,charConn=nil,
 camConn=nil}_G._nv_spec=spec spec.lock=function()local t=spec.target if not(t
 and t.Character)then return end workspace.CurrentCamera.CameraSubject=t.
@@ -39719,31 +39807,31 @@ Character)if hrp and hrp.Parent and typeof(sethiddenproperty)=='function'then _G
 ._nv_setRepRoot(hrp,nil)end end)pcall(enableAnims,_nvL.lp.Character)end _G.
 _nvBG2.enableAnims=enableAnims _G._nvBG2.stopAnims=stopAnims _G._nvBG2.
 findNearest=findNearest _G._nvBG2.loop=bg2Loop end);(function()return
-__DARKLUA_BUNDLE_MODULES.V()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nvN=_nvN,
+__DARKLUA_BUNDLE_MODULES.W()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nvN=_nvN,
 createInstance=createInstance,players=players,screen=screen,sfx=sfx,tween=tween}
-)end)();(function()return __DARKLUA_BUNDLE_MODULES.W()({C=C,_nvL=_nvL,
+)end)();(function()return __DARKLUA_BUNDLE_MODULES.X()({C=C,_nvL=_nvL,
 createInstance=createInstance,screen=screen,sfx=sfx,tween=tween})end)()_cs.
 _nvDragOwner=nil _G._nv_csRef=_cs _cs.makePanelDraggable=function(pnl,bar,onMove
-,onDragStart,onDragEnd)return __DARKLUA_BUNDLE_MODULES.X()({_cs=_cs,runService=
+,onDragStart,onDragEnd)return __DARKLUA_BUNDLE_MODULES.Y()({_cs=_cs,runService=
 runService,userInputService=userInputService},pnl,bar,onMove,onDragStart,
 onDragEnd)end _cs.fbPanel=nil _cs.bangPanel=nil _cs.vcbPanel=nil _cs.
 fbpToggleBtn=nil _cs.bangToggleBtn=nil _cs.invisPanel=nil _cs.nvPop=(function()
-return __DARKLUA_BUNDLE_MODULES.Y()({C=C,createInstance=createInstance,tween=
-tween})end)();(function()return __DARKLUA_BUNDLE_MODULES.Z()({C=C,_cs=_cs,_nvL=
+return __DARKLUA_BUNDLE_MODULES.Z()({C=C,createInstance=createInstance,tween=
+tween})end)();(function()return __DARKLUA_BUNDLE_MODULES._()({C=C,_cs=_cs,_nvL=
 _nvL,createInstance=createInstance,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar,players=players,runService=runService})end)(
-);(function()return __DARKLUA_BUNDLE_MODULES._()({_cs=_cs,_nvL=_nvL,getRootPart=
-getRootPart,runService=runService})end)();(function()return
-__DARKLUA_BUNDLE_MODULES.aa()({C=C,_cs=_cs,_isMobile=_isMobile,_nvFloatCloseRest
+);(function()return __DARKLUA_BUNDLE_MODULES.aa()({_cs=_cs,_nvL=_nvL,getRootPart
+=getRootPart,runService=runService})end)();(function()return
+__DARKLUA_BUNDLE_MODULES.ab()({C=C,_cs=_cs,_isMobile=_isMobile,_nvFloatCloseRest
 =_nvFloatCloseRest,_nvL=_nvL,createInstance=createInstance,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,tween=tween})end)();(
-function()return __DARKLUA_BUNDLE_MODULES.ab()({C=C,_cs=_cs,createInstance=
+function()return __DARKLUA_BUNDLE_MODULES.ac()({C=C,_cs=_cs,createInstance=
 createInstance,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,userInputService=userInputService})end)();(function()return
-__DARKLUA_BUNDLE_MODULES.ac()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
+__DARKLUA_BUNDLE_MODULES.ad()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
 createInstance,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,tween=tween})end)();(function()return __DARKLUA_BUNDLE_MODULES
-.ad()({C=C,_cs=_cs,_nvL=_nvL,_nvN=_nvN,createInstance=createInstance,
+.ae()({C=C,_cs=_cs,_nvL=_nvL,_nvN=_nvN,createInstance=createInstance,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=
 players,tween=tween})end)()_G._reanimAPI=nil _G._reanimLoaded=false _G.
 _reanimPanel=nil _G._reanimSpeedPanel=nil _G._touchFlingPanel=nil _G._espPanel=
@@ -39830,29 +39918,29 @@ _nvToggleBusy[cname]=nil return true end _G._nvFireBoundCmd=function(cmd)if
 type(cmd)~='string'or cmd==''then return end local cname=cmd:match('^(%S+)')or
 cmd if type(_G._nvToggleCmd)=='function'and _G._nvToggleCmd(cname)then return
 end if type(_G._nv_execCmd)=='function'then pcall(_G._nv_execCmd,cmd,false)end
-end do __DARKLUA_BUNDLE_MODULES.ae()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
+end do __DARKLUA_BUNDLE_MODULES.af()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
 createInstance,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
-makePanelTitleBar,tween=tween})end(function()return __DARKLUA_BUNDLE_MODULES.aj(
+makePanelTitleBar,tween=tween})end(function()return __DARKLUA_BUNDLE_MODULES.ak(
 )({_nvAny=_nvAny,_nvL=_nvL,_safeLoadstring=_safeLoadstring,createInstance=
 createInstance})end)()_initReanimPanel=function()return __DARKLUA_BUNDLE_MODULES
-.ak()({C=C,_cs=_cs,_nvAny=_nvAny,_nvL=_nvL,_nvMakeSliderSwitch=
+.al()({C=C,_cs=_cs,_nvAny=_nvAny,_nvL=_nvL,_nvMakeSliderSwitch=
 _nvMakeSliderSwitch,_nv_accentColorSequence=_nv_accentColorSequence,
 _safeLoadstring=_safeLoadstring,createInstance=createInstance,font=font,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,
 runService=runService,sfx=sfx,tween=tween,tweenService=tweenService,
 userInputService=userInputService})end _G._initReanimPanel=_initReanimPanel _G.
-_nv_popKit=(function()return __DARKLUA_BUNDLE_MODULES.al()({C=C,createInstance=
-createInstance,tween=tween})end)()__DARKLUA_BUNDLE_MODULES.an()({_nvL=_nvL,
+_nv_popKit=(function()return __DARKLUA_BUNDLE_MODULES.am()({C=C,createInstance=
+createInstance,tween=tween})end)()__DARKLUA_BUNDLE_MODULES.ao()({_nvL=_nvL,
 _safeHttpGet=_safeHttpGet,_safeLoadstring=_safeLoadstring})
-__DARKLUA_BUNDLE_MODULES.ao()({C=C,_cs=_cs,_nvL=_nvL,_safeHttpGet=_safeHttpGet,
+__DARKLUA_BUNDLE_MODULES.ap()({C=C,_cs=_cs,_nvL=_nvL,_safeHttpGet=_safeHttpGet,
 createInstance=createInstance,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar})_initTouchFlingPanel=function()return
-__DARKLUA_BUNDLE_MODULES.ap()({_cs=_cs,_nvL=_nvL,bgWallpaper=bgWallpaper,
+__DARKLUA_BUNDLE_MODULES.aq()({_cs=_cs,_nvL=_nvL,bgWallpaper=bgWallpaper,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=
 players,runService=runService})end _G._initTouchFlingPanel=_initTouchFlingPanel
 if _G._nvBindPanelEnable then _G._nvBindPanelEnable('touchfling',
 '_touchFlingPanel','_initTouchFlingPanel','_nvTouchFlingSetEnable')end
-_initAsseatPanel=function()return __DARKLUA_BUNDLE_MODULES.aq()({_cs=_cs,_nvL=
+_initAsseatPanel=function()return __DARKLUA_BUNDLE_MODULES.ar()({_cs=_cs,_nvL=
 _nvL,createInstance=createInstance,getRootPart=getRootPart,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=players,runService
 =runService,userInputService=userInputService})end _G._initAsseatPanel=
@@ -39861,7 +39949,7 @@ asseat={ensure=function()_G._nvEnsurePanel('_asseatPanel',_G._initAsseatPanel or
 _initAsseatPanel)if _G._asseatPanel then _G._asseatPanel.Visible=true end end,
 setOn=function(on,fire)local st=_G._nvAsseat if st and st.setToggle then st.
 setToggle(on,fire~=false)end end}_initAsseat2Panel=function()return
-__DARKLUA_BUNDLE_MODULES.ar()({_cs=_cs,_nvL=_nvL,createInstance=createInstance,
+__DARKLUA_BUNDLE_MODULES.as()({_cs=_cs,_nvL=_nvL,createInstance=createInstance,
 getRootPart=getRootPart,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,players=players,runService=runService,userInputService=
 userInputService})end _G._initAsseat2Panel=_initAsseat2Panel _G._nvPanelEnable=
@@ -39869,24 +39957,24 @@ _G._nvPanelEnable or{}_G._nvPanelEnable.asseat2={ensure=function()_G.
 _nvEnsurePanel('_asseat2Panel',_G._initAsseat2Panel or _initAsseat2Panel)if _G.
 _asseat2Panel then _G._asseat2Panel.Visible=true end end,setOn=function(on,fire)
 local st=_G._nvAsseat2 if st and st.setToggle then st.setToggle(on,fire~=false)
-end end}_initFlyPanel=function()return __DARKLUA_BUNDLE_MODULES.as()({_cs=_cs,
+end end}_initFlyPanel=function()return __DARKLUA_BUNDLE_MODULES.at()({_cs=_cs,
 _isMobile=_isMobile,_mv=_mv,_nvL=_nvL,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar})end _G._initFlyPanel=_initFlyPanel _G.
 _nvPanelEnable=_G._nvPanelEnable or{}_G._nvPanelEnable.superfly={ensure=function
 ()_G._nvEnsurePanel('_flyPanel',_G._initFlyPanel or _initFlyPanel)if _G.
 _flyPanel then _G._flyPanel.Visible=true end end,setOn=function(on,fire)if _G.
 _flyToggleSet then _G._flyToggleSet(on,fire~=false)end end}_initRaknetPanel=
-function()return __DARKLUA_BUNDLE_MODULES.at()({_cs=_cs,_nvL=_nvL,
+function()return __DARKLUA_BUNDLE_MODULES.au()({_cs=_cs,_nvL=_nvL,
 makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=makePanelTitleBar})end _G.
 _initRaknetPanel=_initRaknetPanel if _G._nvBindPanelEnable then _G.
 _nvBindPanelEnable('raknet','_raknetPanel','_initRaknetPanel',
 '_nvRaknetSetEnable')end _G._timestopConns={}_initTimestopPanel=function()return
-__DARKLUA_BUNDLE_MODULES.au()({_cs=_cs,_nvL=_nvL,makeFloatingPanel=
+__DARKLUA_BUNDLE_MODULES.av()({_cs=_cs,_nvL=_nvL,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=players})end _G.
 _initTimestopPanel=_initTimestopPanel if _G._nvBindPanelEnable then _G.
 _nvBindPanelEnable('timestop','_timestopPanel','_initTimestopPanel',
 '_nvTimestopSetEnable')end _initZipPanel=function()return
-__DARKLUA_BUNDLE_MODULES.av()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
+__DARKLUA_BUNDLE_MODULES.aw()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
 createInstance,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,userInputService=userInputService})end _G._initZipPanel=
 _initZipPanel _G._nvEspTeam=_G._nvEspTeam or{useTeamColor=false,hidden={}}_G.
@@ -39899,57 +39987,57 @@ return col end local t=p.Team if t then ok,col=pcall(function()return t.
 TeamColor.Color end)if ok and typeof(col)=='Color3'then return col end end end
 return fallback or C.ACCENT end _G._nvEspTeamPing=function()if _G._visRefresh
 then pcall(_G._visRefresh)end end _G._nvMakeTeamHideDropdown=function(parent,
-yOff,zBase,onHeight)return __DARKLUA_BUNDLE_MODULES.aw()({C=C,createInstance=
+yOff,zBase,onHeight)return __DARKLUA_BUNDLE_MODULES.ax()({C=C,createInstance=
 createInstance,tween=tween},parent,yOff,zBase,onHeight)end _G.
 _nvMakeSelectDropdown=function(parent,yOff,zBase,opts)return
-__DARKLUA_BUNDLE_MODULES.ax()({C=C,createInstance=createInstance,tween=tween},
+__DARKLUA_BUNDLE_MODULES.ay()({C=C,createInstance=createInstance,tween=tween},
 parent,yOff,zBase,opts)end _initEspPanel=function()return
-__DARKLUA_BUNDLE_MODULES.ay()({_cs=_cs,_nvL=_nvL,makeFloatingPanel=
+__DARKLUA_BUNDLE_MODULES.az()({_cs=_cs,_nvL=_nvL,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,tween=tween})end _G.
 _initEspPanel=_initEspPanel if _G._nvBindPanelEnable then _G._nvBindPanelEnable(
 'esp','_espPanel','_initEspPanel','_nvEspSetEnable')end _G._aimbotPanel=nil
-_initAimbotPanel=function()return __DARKLUA_BUNDLE_MODULES.az()({C=C,_cs=_cs,
+_initAimbotPanel=function()return __DARKLUA_BUNDLE_MODULES.aA()({C=C,_cs=_cs,
 _nvL=_nvL,createInstance=createInstance,makeFloatingPanel=makeFloatingPanel,
 makeKeybind=makeKeybind,makePanelTitleBar=makePanelTitleBar,players=players,
 runService=runService,screen=screen,tween=tween,userInputService=
 userInputService})end _G._initAimbotPanel=_initAimbotPanel do
-__DARKLUA_BUNDLE_MODULES.aA()({_cs=_cs,_nvL=_nvL,createInstance=createInstance,
+__DARKLUA_BUNDLE_MODULES.aB()({_cs=_cs,_nvL=_nvL,createInstance=createInstance,
 screen=screen,tween=tween})end if _G._nvBindPanelEnable then _G.
 _nvBindPanelEnable('aimbot','_aimbotPanel','_initAimbotPanel',
 '_nvAimbotSetEnable')end _G._nv_popC=(function()return __DARKLUA_BUNDLE_MODULES.
-aB()({C=C,createInstance=createInstance,tween=tween})end)()_initUGCPanel=
-function()return __DARKLUA_BUNDLE_MODULES.aC()({C=C,_cs=_cs,_nvL=_nvL,
+aC()({C=C,createInstance=createInstance,tween=tween})end)()_initUGCPanel=
+function()return __DARKLUA_BUNDLE_MODULES.aD()({C=C,_cs=_cs,_nvL=_nvL,
 createInstance=createInstance,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar})end _G._initUGCPanel=_initUGCPanel
-_initFriendsPanel=function()return __DARKLUA_BUNDLE_MODULES.aD()({C=C,_cs=_cs,
+_initFriendsPanel=function()return __DARKLUA_BUNDLE_MODULES.aE()({C=C,_cs=_cs,
 _genv=_genv,_nvL=_nvL,createInstance=createInstance,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,players=players,tween=
 tween})end _G._initFriendsPanel=_initFriendsPanel _initAutomatePanel=function()
-return __DARKLUA_BUNDLE_MODULES.aE()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
+return __DARKLUA_BUNDLE_MODULES.aF()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
 createInstance,getRootPart=getRootPart,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar,runService=runService})end _G.
 _initAutomatePanel=_initAutomatePanel _initAnimBundlePanel=function()return
-__DARKLUA_BUNDLE_MODULES.aF()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
+__DARKLUA_BUNDLE_MODULES.aG()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
 createInstance,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,tween=tween})end _G._initAnimBundlePanel=_initAnimBundlePanel
-_initFakelagPanel=function()return __DARKLUA_BUNDLE_MODULES.aG()({_cs=_cs,_nvL=
+_initFakelagPanel=function()return __DARKLUA_BUNDLE_MODULES.aH()({_cs=_cs,_nvL=
 _nvL,bgWallpaper=bgWallpaper,makeFloatingPanel=makeFloatingPanel,
 makePanelTitleBar=makePanelTitleBar})end _G._initFakelagPanel=_initFakelagPanel
 if _G._nvBindPanelEnable then _G._nvBindPanelEnable('fakelag','_fakelagPanel',
 '_initFakelagPanel','_nvFakelagSetEnable')end _initRadarPanel=function()return
-__DARKLUA_BUNDLE_MODULES.aH()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
+__DARKLUA_BUNDLE_MODULES.aI()({C=C,_cs=_cs,_nvL=_nvL,createInstance=
 createInstance,makeFloatingPanel=makeFloatingPanel,makePanelTitleBar=
 makePanelTitleBar,players=players,runService=runService,screen=screen})end _G.
 _initRadarPanel=_initRadarPanel if _G._nvBindPanelEnable then _G.
 _nvBindPanelEnable('radar','_radarPanel','_initRadarPanel','_nvRadarSetEnable')
-end local function _initSpotifyPanel()return __DARKLUA_BUNDLE_MODULES.aI()({C=C,
+end local function _initSpotifyPanel()return __DARKLUA_BUNDLE_MODULES.aJ()({C=C,
 _cs=_cs,_nvL=_nvL,createInstance=createInstance,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar})end _G._initSpotifyPanel=
 _initSpotifyPanel _G._nv_openSpotify=function()local pnl=_G._nvEnsurePanel and
 _G._nvEnsurePanel('_spotifyPanel','_initSpotifyPanel')if pnl then if _G.
 _nv_spotifyPanelRefresh then pcall(_G._nv_spotifyPanelRefresh)end pnl.Visible=
 true end end local function _initPlayerPanel()return __DARKLUA_BUNDLE_MODULES.
-aJ()({C=C,_cs=_cs,_nvL=_nvL,createInstance=createInstance,makeFloatingPanel=
+aK()({C=C,_cs=_cs,_nvL=_nvL,createInstance=createInstance,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,runService=runService,
 tween=tween,userInputService=userInputService})end _G._initPlayerPanel=
 _initPlayerPanel _G._nv_openPlayer=function(show)local pnl=_G._nvEnsurePanel and
@@ -39959,7 +40047,7 @@ pnl.Visible or closing end if show then if not pnl.Visible then pnl.Visible=true
 end return end if not pnl.Visible or closing then return end local close=_G.
 _nv_panelClosers and _G._nv_panelClosers[pnl]if close then close()else pnl.
 Visible=false end end _initRewindPanel=function()return __DARKLUA_BUNDLE_MODULES
-.aK()({C=C,_cs=_cs,_nvL=_nvL,createInstance=createInstance,makeFloatingPanel=
+.aL()({C=C,_cs=_cs,_nvL=_nvL,createInstance=createInstance,makeFloatingPanel=
 makeFloatingPanel,makePanelTitleBar=makePanelTitleBar,runService=runService,
 tween=tween,userInputService=userInputService})end _G._initRewindPanel=
 _initRewindPanel if _G._nvBindPanelEnable then _G._nvBindPanelEnable('rewind',
@@ -39977,7 +40065,7 @@ micupStorage end end end)playerGui.ChildRemoved:Connect(function(child)if child:
 IsA('Folder')and table.find(MicUpFolders,child.Name)then local stored=
 micupStorage:FindFirstChild(child.Name)if stored then stored:Clone().Parent=
 playerGui end end end)end)()builders[2]=function(panel)return
-__DARKLUA_BUNDLE_MODULES.a4()({C=C,_cs=_cs,_isMobile=_isMobile,_mv=_mv,_nvClear=
+__DARKLUA_BUNDLE_MODULES.a5()({C=C,_cs=_cs,_isMobile=_isMobile,_mv=_mv,_nvClear=
 _nvClear,_nvL=_nvL,_nvMakeSliderSwitch=_nvMakeSliderSwitch,_nvN=_nvN,_nv_env=
 _nv_env,_nv_profileStore=_nv_profileStore,_nv_safety=_nv_safety,_orbs=_orbs,
 _request=_request,_safeHttpGet=_safeHttpGet,_safeLoadstring=_safeLoadstring,
@@ -39988,14 +40076,14 @@ makePanelTitleBar,mouse=mouse,players=players,runService=runService,saveAutoExec
 sfx,sg=sg,spec=spec,startSpatialShield=startSpatialShield,stopOrbit=stopOrbit,
 stopSpatialShield=stopSpatialShield,teleportService=teleportService,tween=tween,
 tweenService=tweenService,userInputService=userInputService},panel)end builders[
-3]=(function()return __DARKLUA_BUNDLE_MODULES.a5()({C=C,_nvL=_nvL,createInstance
+3]=(function()return __DARKLUA_BUNDLE_MODULES.a6()({C=C,_nvL=_nvL,createInstance
 =createInstance,getRootPart=getRootPart,players=players,runService=runService,
 tween=tween,userInputService=userInputService})end)()builders[4]=function(panel)
-return __DARKLUA_BUNDLE_MODULES.a6()({C=C,_cs=_cs,_nvL=_nvL,_request=_request,
+return __DARKLUA_BUNDLE_MODULES.a7()({C=C,_cs=_cs,_nvL=_nvL,_request=_request,
 createInstance=createInstance,font=font,hideMusicCover=hideMusicCover,
 musicIslandCover=musicIslandCover,runService=runService,tween=tween,
 userInputService=userInputService},panel)end(function()return
-__DARKLUA_BUNDLE_MODULES.a7()({C=C,_nvClear=_nvClear,_nvL=_nvL,logo=logo,main=
+__DARKLUA_BUNDLE_MODULES.a8()({C=C,_nvClear=_nvClear,_nvL=_nvL,logo=logo,main=
 main,screen=screen,tabWindows=tabWindows,tween=tween})end)()function
 buildSettingsPrefixRow(generalCard)local row=createInstance('Frame',{Parent=
 generalCard,BackgroundTransparency=1,Position=UDim2.new(0,0,0,0),Size=UDim2.new(
@@ -40033,17 +40121,17 @@ currentThemeName=='Modern')and'Fluent'or'Modern'pcall(_nvL.applyTheme,nextName)
 themeVal.Text=nextName pcall(function()if not isfolder('Yunk')then makefolder(
 'Yunk')end writefile('Yunk/theme.txt',nextName)end)saveSettings()if sfx.scroll
 then sfx.scroll()end end)end function buildSettingsAkWallpaperSections(scroll,
-startY)return __DARKLUA_BUNDLE_MODULES.a8()({C=C,_nvL=_nvL,createInstance=
+startY)return __DARKLUA_BUNDLE_MODULES.a9()({C=C,_nvL=_nvL,createInstance=
 createInstance,font=font,makeCard=makeCard,makeRow=makeRow,sfx=sfx},scroll,
-startY)end builders[5]=function(panel)return __DARKLUA_BUNDLE_MODULES.a9()({C=C,
+startY)end builders[5]=function(panel)return __DARKLUA_BUNDLE_MODULES.ba()({C=C,
 _genv=_genv,_nvL=_nvL,createInstance=createInstance,tween=tween},panel)end
-builders[6]=function(panel)return __DARKLUA_BUNDLE_MODULES.ba()({C=C,_isMobile=
+builders[6]=function(panel)return __DARKLUA_BUNDLE_MODULES.bb()({C=C,_isMobile=
 _isMobile,_nvL=_nvL,_nv_env=_nv_env,_nv_safety=_nv_safety,createInstance=
 createInstance,font=font,hookWebhooks=hookWebhooks,makeCard=makeCard,makeKeybind
 =makeKeybind,makeToggle=makeToggle,saveSettings=saveSettings,spamGuard=spamGuard
 ,startSpatialShield=startSpatialShield,stopSpatialShield=stopSpatialShield,tween
 =tween},panel)end _lighting=game:GetService('Lighting');(function()return
-__DARKLUA_BUNDLE_MODULES.bb()({_nvL=_nvL,createInstance=createInstance,
+__DARKLUA_BUNDLE_MODULES.bc()({_nvL=_nvL,createInstance=createInstance,
 runService=runService,tweenService=tweenService,userInputService=
 userInputService})end)();(function()local _pendingCmds={}local _chatHooked=false
 local function _dispatchChat(msg)local pfx=(type(_G._nv_commandPrefix)=='string'
@@ -40067,7 +40155,7 @@ makefolder('Yunk')end if type(writefile)=='function'then writefile(
 elseif saved~='Fluent'and saved~='Modern'then saved='Modern'end _nvL.
 currentThemeName=saved _G._nvThemeName=saved end)pcall(_nvL.applyTheme,_nvL.
 currentThemeName)local function runIntro(replay)return __DARKLUA_BUNDLE_MODULES.
-bc()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nv_version=_nv_version,createInstance=
+bd()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nv_version=_nv_version,createInstance=
 createInstance,players=players,saveSettings=saveSettings,sg=sg,tween=tween,
 userInputService=userInputService},replay)end _G._nv_replayIntro=function()if _G
 ._nv_introOpen then return end task.spawn(runIntro,true)end _nvL.BOOT_SOUND=
@@ -40085,7 +40173,7 @@ zoomOut,{FieldOfView=fov})end task.delay(1.2,function()if _nvL.bootZoomStop==
 stop then _nvL.bootZoomStop=nil end end)end)end task.spawn(function()local t0=os
 .clock()while not _G._nv_bootDone and os.clock()-t0<20 do task.wait(0.05)end
 pcall(_nvL.bootFx)pcall(function()if _G._nv_ls_fade then _G._nv_ls_fade()end end
-)runIntro()end);(function()return __DARKLUA_BUNDLE_MODULES.bd()({C=C,_nvL=_nvL,
+)runIntro()end);(function()return __DARKLUA_BUNDLE_MODULES.be()({C=C,_nvL=_nvL,
 builders=builders,contentFrames=contentFrames,createInstance=createInstance,font
 =font,makeCard=makeCard,players=players,runService=runService,tween=tween})end)(
 )_G._nv_autoexecRun=function(cmd)local wins=_G._nv_windows if wins and wins.
@@ -40096,26 +40184,26 @@ _nv_autoexec==0 then return end local spins=0 while not _G._nv_execCmd and spins
 local queue=table.clone(_nvL._nv_autoexec)local card=_G._nv_islandAutoexec and
 _G._nv_islandAutoexec(queue)or nil for i,cmd in queue do if card then card.run(i
 ,cmd)else pcall(_G._nv_autoexecRun,cmd)end task.wait(0.08)end if card then card.
-finish()end end)do(function()return __DARKLUA_BUNDLE_MODULES.be()({C=C,_cs=_cs,
+finish()end end)do(function()return __DARKLUA_BUNDLE_MODULES.bf()({C=C,_cs=_cs,
 _nvL=_nvL,createInstance=createInstance,tween=tween})end)()end end do(function()
-return __DARKLUA_BUNDLE_MODULES.bf()({C=C,_genv=_genv,_nvL=_nvL,createInstance=
+return __DARKLUA_BUNDLE_MODULES.bg()({C=C,_genv=_genv,_nvL=_nvL,createInstance=
 createInstance,tween=tween})end)()end do(function()return
-__DARKLUA_BUNDLE_MODULES.bg()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nv_env=_nv_env
+__DARKLUA_BUNDLE_MODULES.bh()({C=C,_isMobile=_isMobile,_nvL=_nvL,_nv_env=_nv_env
 ,_nv_safety=_nv_safety,createInstance=createInstance,hookWebhooks=hookWebhooks,
 players=players,saveSettings=saveSettings,spamGuard=spamGuard,startSpatialShield
 =startSpatialShield,stopSpatialShield=stopSpatialShield,tween=tween})end)()end
-do(function()return __DARKLUA_BUNDLE_MODULES.bh()({C=C,_nvL=_nvL,createInstance=
+do(function()return __DARKLUA_BUNDLE_MODULES.bi()({C=C,_nvL=_nvL,createInstance=
 createInstance,players=players,tween=tween})end)()end do(function()return
-__DARKLUA_BUNDLE_MODULES.bi()({C=C,_nvL=_nvL,createInstance=createInstance,tween
-=tween})end)()end do(function()return __DARKLUA_BUNDLE_MODULES.bj()({})end)()end
-pcall(function()__DARKLUA_BUNDLE_MODULES.bk()({_nvL=_nvL})end)pcall(function()
-__DARKLUA_BUNDLE_MODULES.bl()({_nvL=_nvL})end)do(function()return
-__DARKLUA_BUNDLE_MODULES.by()({_nvL=_nvL,createInstance=createInstance,tween=
-tween})end)()end do(function()return __DARKLUA_BUNDLE_MODULES.bz()({_nvL=_nvL,
+__DARKLUA_BUNDLE_MODULES.bj()({C=C,_nvL=_nvL,createInstance=createInstance,tween
+=tween})end)()end do(function()return __DARKLUA_BUNDLE_MODULES.bk()({})end)()end
+pcall(function()__DARKLUA_BUNDLE_MODULES.bl()({_nvL=_nvL})end)pcall(function()
+__DARKLUA_BUNDLE_MODULES.bm()({_nvL=_nvL})end)do(function()return
+__DARKLUA_BUNDLE_MODULES.bz()({_nvL=_nvL,createInstance=createInstance,tween=
+tween})end)()end do(function()return __DARKLUA_BUNDLE_MODULES.bA()({_nvL=_nvL,
 createInstance=createInstance})end)()end do(function()return
-__DARKLUA_BUNDLE_MODULES.bA()({_nvAny=_nvAny,_nvL=_nvL,createInstance=
+__DARKLUA_BUNDLE_MODULES.bB()({_nvAny=_nvAny,_nvL=_nvL,createInstance=
 createInstance,saveSettings=saveSettings})end)()end do __DARKLUA_BUNDLE_MODULES.
-bB()({C=C,_fab=_fab,_fabIcon=_fabIcon,_genv=_genv,_isMobile=_isMobile,_nvL=_nvL,
+bC()({C=C,_fab=_fab,_fabIcon=_fabIcon,_genv=_genv,_isMobile=_isMobile,_nvL=_nvL,
 _nv_createTabFrame=_nv_createTabFrame,_nv_ensureTabBuilt=_nv_ensureTabBuilt,
 contentFrames=contentFrames,createInstance=createInstance})end do local function
 fixBrand(text)if type(text)~='string'then return text end if not text:lower():
