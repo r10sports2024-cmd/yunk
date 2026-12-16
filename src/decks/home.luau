@@ -39,19 +39,19 @@ local wrapSg = env.wrapSg
 
  -- top right bar: clock + language toggle
  local topBar = mark(kit.card(deck, "TopBar", "tr", 0, 0, 280, 44))
- kit.icon(topBar, "clock", 16, 16, 14)
- local clockText = kit.text(topBar, "", Enum.Font.GothamBold, 15, C.TEXT, 40, 0, 46, 44)
- local dateText = kit.text(topBar, "", Enum.Font.GothamMedium, 12, SUBTLE, 90, 0, 56, 44)
- local langBtn = kit.softButton(topBar, 174, 7, 102, 30, function()
+ kit.icon(topBar, "clock", 16, 14, 14)
+ local clockText = kit.text(topBar, "", Enum.Font.GothamBold, 15, C.TEXT, 38, 0, 44, 44)
+ local dateText = kit.text(topBar, "", Enum.Font.GothamMedium, 12, SUBTLE, 84, 0, 56, 44)
+ local langBtn = kit.softButton(topBar, 156, 7, 114, 30, function()
   if I then I.toggle() end
  end, Color3.fromRGB(22, 34, 58), 15)
- kit.icon(langBtn, "globe", 14, 11, 8, Color3.fromRGB(122, 170, 255)).ZIndex = 22
- local langText = kit.text(langBtn, "EN-US", Enum.Font.GothamBold, 11, C.TEXT, 29, 0, 64, 30)
+ kit.icon(langBtn, "globe", 14, 11, 8, Color3.fromRGB(128, 178, 255)).ZIndex = 22
+ local langText = kit.text(langBtn, "English", Enum.Font.GothamBold, 11, Color3.fromRGB(236, 242, 255), 30, 0, 78, 30)
  langText.ZIndex = 22
  langText.TextXAlignment = Enum.TextXAlignment.Left
  local function paintLang()
   local pt = I and I.getLang() == "pt"
-  langText.Text = pt and "PT-BR" or "EN-US"
+  langText.Text = pt and "Português" or "English"
  end
  paintLang()
  if I then
@@ -168,14 +168,24 @@ local wrapSg = env.wrapSg
   {"Cmds", "apps", Color3.fromRGB(13, 40, 51), Color3.fromRGB(64, 186, 255), function() _nvL.setActiveTab(2, true) end},
   {"Scripts", "code", Color3.fromRGB(38, 28, 62), Color3.fromRGB(168, 120, 255), function() _nvL.setActiveTab(5, true) end},
   {"Music", "note", Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186), function() _nvL.setActiveTab(4, true) end},
-  {"Bypass", "mic", Color3.fromRGB(52, 30, 12), Color3.fromRGB(255, 156, 64), function() kit.run("vcbypasser") end},
  }
- local tileGap = 6
- local tileW = math.floor((260 - 36 - tileGap * 3) / 4)
+ local tileGap = 8
+ local tileW = math.floor((260 - 36 - tileGap * 2) / 3)
  for n, t in tiles do
-  local b = kit.softButton(quick, 18 + (n - 1) * (tileW + tileGap), 46, tileW, 109, t[5], t[3], 16)
-  kit.icon(b, t[2], 18, math.floor((tileW - 18) / 2), 16, t[4]).ZIndex = 22
-  local lbl = kit.text(b, t[1], Enum.Font.GothamBold, 10, C.TEXT, 0, 109 - 14 - 18, tileW, 16, Enum.TextXAlignment.Center)
+  local b = kit.softButton(quick, 18 + (n - 1) * (tileW + tileGap), 44, tileW, 68, t[5], t[3], 16)
+  kit.icon(b, t[2], 18, math.floor((tileW - 18) / 2), 10, t[4]).ZIndex = 22
+  local lbl = kit.text(b, t[1], Enum.Font.GothamBold, 11, C.TEXT, 0, 68 - 14 - 14, tileW, 14, Enum.TextXAlignment.Center)
+  lbl.ZIndex = 22
+ end
+ local extras = {
+  {"Bypasser", "mic", Color3.fromRGB(52, 30, 12), Color3.fromRGB(255, 156, 64), function() kit.run("vcbypasser") end},
+  {"Chatedit", "code", Color3.fromRGB(52, 18, 22), Color3.fromRGB(255, 96, 102), function() kit.run("chatedit") end},
+ }
+ local extraW = math.floor((260 - 36 - 8) / 2)
+ for n, t in extras do
+  local b = kit.softButton(quick, 18 + (n - 1) * (extraW + 8), 120, extraW, 36, t[5], t[3], 13)
+  kit.icon(b, t[2], 14, 11, 11, t[4]).ZIndex = 22
+  local lbl = kit.text(b, t[1], Enum.Font.GothamBold, 10, C.TEXT, 29, 0, extraW - 33, 36)
   lbl.ZIndex = 22
  end
 
