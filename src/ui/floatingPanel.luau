@@ -46,6 +46,7 @@ local userInputService = env.userInputService
 	local pStroke = createInstance("UIStroke", { Parent = pnl, Color = C.STROKE, Thickness = 1, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
 	pcall(function() pStroke.LineJoinMode = Enum.LineJoinMode.Round end)
 	_G._nv_utilitySurface(pnl)
+	if _G._nv_fx then pcall(_G._nv_fx.attach, pnl, 28, { waves = false, line = false, strength = 0.8, z = 154 }) end
 	_fixedPanels[#_fixedPanels + 1] = pnl
 	local pnlUIScale = createInstance("UIScale", { Parent = pnl })
 

@@ -137,6 +137,7 @@ return function(env)
 		local wantLine = opts.line
 		if wantLine == nil then wantLine = height >= 80 end
 		local strength = tonumber(opts.strength) or 1
+		local baseZ = tonumber(opts.z) or 3
 		local tweens = {}
 		local elements = {}
 		local r = { target = target, strength = strength, elements = elements, waves = {} }
@@ -155,7 +156,7 @@ return function(env)
 			local aura = reg(createInstance("Frame", {
 				Parent = target, Name = "FxAura", Size = UDim2.fromScale(1, 1),
 				BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0,
-				BorderSizePixel = 0, ZIndex = 3, Active = false,
+				BorderSizePixel = 0, ZIndex = baseZ, Active = false,
 			}))
 			createInstance("UICorner", { Parent = aura, CornerRadius = UDim.new(0, radius) })
 			r.auraGrad = createInstance("UIGradient", { Parent = aura, Rotation = 90 })
@@ -166,7 +167,7 @@ return function(env)
 			local waveMask = reg(createInstance("Frame", {
 				Parent = target, Name = "FxWaves", Size = UDim2.fromScale(1, 1),
 				BackgroundTransparency = 1, BorderSizePixel = 0, ClipsDescendants = true,
-				ZIndex = 3, Active = false,
+				ZIndex = baseZ, Active = false,
 			}))
 			createInstance("UICorner", { Parent = waveMask, CornerRadius = UDim.new(0, radius) })
 			local function band(colorIds, yFrac, heightScale, rotation, duration, peak)
@@ -174,7 +175,7 @@ return function(env)
 					Parent = waveMask, Name = "FxWave", AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromScale(0.5, yFrac), Size = UDim2.new(1.55, 0, heightScale, 0),
 					BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0,
-					BorderSizePixel = 0, Rotation = rotation, ZIndex = 3, Active = false,
+					BorderSizePixel = 0, Rotation = rotation, ZIndex = baseZ, Active = false,
 				})
 				local grad = createInstance("UIGradient", { Parent = frame, Rotation = 0, Offset = Vector2.new(-0.3, 0) })
 				r.waves[#r.waves + 1] = { grad = grad, colors = colorIds, peak = peak }
@@ -190,7 +191,7 @@ return function(env)
 			local sheen = reg(createInstance("Frame", {
 				Parent = target, Name = "FxSheen", Size = UDim2.fromScale(1, 1),
 				BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0,
-				BorderSizePixel = 0, ZIndex = 3, Active = false,
+				BorderSizePixel = 0, ZIndex = baseZ, Active = false,
 			}))
 			createInstance("UICorner", { Parent = sheen, CornerRadius = UDim.new(0, radius) })
 			r.sheenGrad = createInstance("UIGradient", {
@@ -203,7 +204,7 @@ return function(env)
 		if opts.edge ~= false then
 			local edge = reg(createInstance("Frame", {
 				Parent = target, Name = "FxEdge", Size = UDim2.fromScale(1, 1),
-				BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3, Active = false,
+				BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = baseZ, Active = false,
 			}))
 			createInstance("UICorner", { Parent = edge, CornerRadius = UDim.new(0, radius) })
 			local stroke = createInstance("UIStroke", {
@@ -221,7 +222,7 @@ return function(env)
 				Parent = target, Name = "FxTopLine", AnchorPoint = Vector2.new(0.5, 0),
 				Position = UDim2.fromScale(0.5, 0), Size = UDim2.new(0.5, 0, 0, 1),
 				BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0,
-				BorderSizePixel = 0, ZIndex = 4, Active = false,
+				BorderSizePixel = 0, ZIndex = baseZ + 1, Active = false,
 			}))
 			r.lineGrad = createInstance("UIGradient", { Parent = line, Rotation = 0 })
 			r.lineColors = { 2, 3 }

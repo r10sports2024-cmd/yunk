@@ -981,6 +981,7 @@ local _nvL = env._nvL
 		["Hex color for the second effect color"] = "Cor hexadecimal do segundo efeito",
 		["Hex color for the third effect color"] = "Cor hexadecimal do terceiro efeito",
 		["Invalid color. Use #RRGGBB."] = "Cor inválida. Use #RRGGBB.",
+		["Pick a color box"] = "Clique em uma caixinha de cor",
 		["Effects"] = "Efeitos",
 	}
 

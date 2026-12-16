@@ -169,26 +169,29 @@ local tween = env.tween
     get = function() return math.floor(_G._nv_fx.get().intensity * 100 + 0.5) end,
     live = function(v) _G._nv_fx.setIntensity(v, true) end,
     set = function(v) _G._nv_fx.setIntensity(v) end},
-   {cat = "Appearance", group = "Effects", kind = "text", label = "Effect color 1", desc = "Hex color for the first effect color", keys = "effects color hex visual vfx", boxW = 96,
-    placeholder = "#9A70FF",
+   {cat = "Appearance", group = "Effects", kind = "fxColor", slot = 1, label = "Effect color 1", desc = "Pick a color box", keys = "effects color hex visual vfx",
     get = function() return _G._nv_fx.get().hex[1] end,
     set = function(val)
-     local h = _G._nv_fx.get().hex
-     if not _G._nv_fx.setColors(val, h[2], h[3]) and _nvL.notify then _nvL.notify("Effects", "Invalid color. Use #RRGGBB.") end
+     if type(val) == "table" then
+      local h = _G._nv_fx.get().hex
+      _G._nv_fx.setColors(val.hex, h[2], h[3])
+     end
     end},
-   {cat = "Appearance", group = "Effects", kind = "text", label = "Effect color 2", desc = "Hex color for the second effect color", keys = "effects color hex visual vfx", boxW = 96,
-    placeholder = "#54C6FF",
+   {cat = "Appearance", group = "Effects", kind = "fxColor", slot = 2, label = "Effect color 2", desc = "Pick a color box", keys = "effects color hex visual vfx",
     get = function() return _G._nv_fx.get().hex[2] end,
     set = function(val)
-     local h = _G._nv_fx.get().hex
-     if not _G._nv_fx.setColors(h[1], val, h[3]) and _nvL.notify then _nvL.notify("Effects", "Invalid color. Use #RRGGBB.") end
+     if type(val) == "table" then
+      local h = _G._nv_fx.get().hex
+      _G._nv_fx.setColors(h[1], val.hex, h[3])
+     end
     end},
-   {cat = "Appearance", group = "Effects", kind = "text", label = "Effect color 3", desc = "Hex color for the third effect color", keys = "effects color hex visual vfx", boxW = 96,
-    placeholder = "#FF6CBE",
+   {cat = "Appearance", group = "Effects", kind = "fxColor", slot = 3, label = "Effect color 3", desc = "Pick a color box", keys = "effects color hex visual vfx",
     get = function() return _G._nv_fx.get().hex[3] end,
     set = function(val)
-     local h = _G._nv_fx.get().hex
-     if not _G._nv_fx.setColors(h[1], h[2], val) and _nvL.notify then _nvL.notify("Effects", "Invalid color. Use #RRGGBB.") end
+     if type(val) == "table" then
+      local h = _G._nv_fx.get().hex
+      _G._nv_fx.setColors(h[1], h[2], val.hex)
+     end
     end},
    {cat = "Updates", group = "Updates", kind = "button", label = "What's new", desc = "See what changed in each Yunk update", keys = "updates update log changelog whats new patch notes version",
     button = "Open",
@@ -1138,6 +1141,56 @@ local tween = env.tween
    end
    b.Activated:Connect(function() if spec.get() ~= opt[1] then commit(spec, opt[1]) end end)
    cx += w + 6
+  end
+  build.live(row, function() for _, p in paintAll do p() end end)
+  for _, p in paintAll do p() end
+  return h
+ end
+ function kinds.fxColor(parent, spec, x, y, W, compact)
+  local SWATCHES = {
+   "#9A70FF", "#7C4DFF", "#54C6FF", "#22D3EE", "#2DD4BF", "#39D98A",
+   "#A3E635", "#FFE066", "#FFB020", "#FF8A3D", "#FF5A3D", "#FF3D6E",
+   "#FF6CBE", "#E879F9", "#F472B6", "#FFFFFF", "#C7C7D1", "#8A8A96",
+  }
+  local function hexColor(hex)
+   local h = tostring(hex):gsub("#", "")
+   return Color3.fromRGB(tonumber(h:sub(1, 2), 16) or 255, tonumber(h:sub(3, 4), 16) or 255, tonumber(h:sub(5, 6), 16) or 255)
+  end
+  local cell, gap = 26, 8
+  local cols = math.max(4, math.floor((W - 28 + gap) / (cell + gap)))
+  local rows = math.ceil(#SWATCHES / cols)
+  local top = (spec.desc and spec.desc ~= "") and 46 or 38
+  local h = top + rows * (cell + 4) + 2
+  local row = build.row(parent, spec, x, y, W, h, W - 28, false, false)
+  local paintAll = {}
+  for i, hex in ipairs(SWATCHES) do
+   local rr = math.floor((i - 1) / cols)
+   local cc = (i - 1) % cols
+   local sw = createInstance("TextButton", {
+    Parent = row, Name = "ColorBox", Text = "", AutoButtonColor = false,
+    BackgroundColor3 = hexColor(hex), BorderSizePixel = 0,
+    Position = UDim2.fromOffset(14 + cc * (cell + gap), top + rr * (cell + 4)),
+    Size = UDim2.fromOffset(cell, cell), ZIndex = 22,
+   })
+   createInstance("UICorner", { Parent = sw, CornerRadius = UDim.new(0, 8) })
+   local stroke = createInstance("UIStroke", {
+    Parent = sw, ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+    Color = Color3.new(1, 1, 1), Thickness = 2, Transparency = 0.85,
+   })
+   pcall(function() stroke.BorderStrokePosition = Enum.BorderStrokePosition.Inner end)
+   local scale = createInstance("UIScale", { Parent = sw, Scale = 1 })
+   sw.MouseEnter:Connect(function() tween(scale, TweenInfo.new(0.12), { Scale = 1.12 }) end)
+   sw.MouseLeave:Connect(function() tween(scale, TweenInfo.new(0.15), { Scale = 1 }) end)
+   local function paint()
+    local cur = tostring(spec.get and spec.get() or ""):upper()
+    local on = cur == hex:upper()
+    stroke.Transparency = on and 0.02 or 0.85
+    sw.BackgroundTransparency = on and 0 or 0.05
+   end
+   sw.Activated:Connect(function()
+    if spec.get and spec.get() ~= hex and spec.set then commit(spec, { index = spec.slot, hex = hex }) end
+   end)
+   paintAll[#paintAll + 1] = paint
   end
   build.live(row, function() for _, p in paintAll do p() end end)
   for _, p in paintAll do p() end

@@ -848,6 +848,7 @@ local wrapSg = env.wrapSg
  })
  pillCard:SetAttribute("NvFade", true)
  _G._nv_glass(pillCard, 18, true)
+ if _G._nv_fx then pcall(_G._nv_fx.attach, pillCard, 18, { waves = false, line = false, strength = 0.9 }) end
  local pillBtn = createInstance("TextButton", {
    Parent = pillCard,
    Text = "",

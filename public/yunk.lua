@@ -819,7 +819,8 @@ applying=false local DICT={['Home']='In\u{ed}cio',['Commands']='Comandos',[
 'Cor hexadecimal do primeiro efeito',['Hex color for the second effect color']=
 'Cor hexadecimal do segundo efeito',['Hex color for the third effect color']=
 'Cor hexadecimal do terceiro efeito',['Invalid color. Use #RRGGBB.']=
-'Cor inv\u{e1}lida. Use #RRGGBB.',['Effects']='Efeitos'}local MONTHS={january=
+'Cor inv\u{e1}lida. Use #RRGGBB.',['Pick a color box']=
+'Clique em uma caixinha de cor',['Effects']='Efeitos'}local MONTHS={january=
 'janeiro',february='fevereiro',march='mar\u{e7}o',april='abril',may='maio',june=
 'junho',july='julho',august='agosto',september='setembro',october='outubro',
 november='novembro',december='dezembro'}local WEEKDAYS={Mon='Seg',Tue='Ter',Wed=
@@ -929,24 +930,25 @@ GetAttribute('NvFxAttached')if existing then return end target:SetAttribute(
 'NvFxAttached',true)radius=tonumber(radius)or 28 local height=tonumber(target.
 Size and target.Size.Y.Offset)or 0 local wantWaves=opts.waves if wantWaves==nil
 then wantWaves=height>=80 end local wantLine=opts.line if wantLine==nil then
-wantLine=height>=80 end local strength=tonumber(opts.strength)or 1 local tweens=
-{}local elements={}local r={target=target,strength=strength,elements=elements,
-waves={}}local function reg(obj)elements[#elements+1]=obj return obj end
-local function addTween(obj,info,goal)local tw=tweenService:Create(obj,info,goal
-)pcall(function()tw:Play()end)tweens[#tweens+1]=tw end if opts.aura~=false then
-local aura=reg(createInstance('Frame',{Parent=target,Name='FxAura',Size=UDim2.
-fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0,
-BorderSizePixel=0,ZIndex=3,Active=false}))createInstance('UICorner',{Parent=aura
-,CornerRadius=UDim.new(0,radius)})r.auraGrad=createInstance('UIGradient',{Parent
-=aura,Rotation=90})r.auraColors={1,2}end if wantWaves then local waveMask=reg(
-createInstance('Frame',{Parent=target,Name='FxWaves',Size=UDim2.fromScale(1,1),
-BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true,ZIndex=3,Active
-=false}))createInstance('UICorner',{Parent=waveMask,CornerRadius=UDim.new(0,
-radius)})local function band(colorIds,yFrac,heightScale,rotation,duration,peak)
-local frame=createInstance('Frame',{Parent=waveMask,Name='FxWave',AnchorPoint=
-Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,yFrac),Size=UDim2.new(1.55,0,
+wantLine=height>=80 end local strength=tonumber(opts.strength)or 1 local baseZ=
+tonumber(opts.z)or 3 local tweens={}local elements={}local r={target=target,
+strength=strength,elements=elements,waves={}}local function reg(obj)elements[#
+elements+1]=obj return obj end local function addTween(obj,info,goal)local tw=
+tweenService:Create(obj,info,goal)pcall(function()tw:Play()end)tweens[#tweens+1]
+=tw end if opts.aura~=false then local aura=reg(createInstance('Frame',{Parent=
+target,Name='FxAura',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1
+),BackgroundTransparency=0,BorderSizePixel=0,ZIndex=baseZ,Active=false}))
+createInstance('UICorner',{Parent=aura,CornerRadius=UDim.new(0,radius)})r.
+auraGrad=createInstance('UIGradient',{Parent=aura,Rotation=90})r.auraColors={1,2
+}end if wantWaves then local waveMask=reg(createInstance('Frame',{Parent=target,
+Name='FxWaves',Size=UDim2.fromScale(1,1),BackgroundTransparency=1,
+BorderSizePixel=0,ClipsDescendants=true,ZIndex=baseZ,Active=false}))
+createInstance('UICorner',{Parent=waveMask,CornerRadius=UDim.new(0,radius)})
+local function band(colorIds,yFrac,heightScale,rotation,duration,peak)local
+frame=createInstance('Frame',{Parent=waveMask,Name='FxWave',AnchorPoint=Vector2.
+new(0.5,0.5),Position=UDim2.fromScale(0.5,yFrac),Size=UDim2.new(1.55,0,
 heightScale,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0,
-BorderSizePixel=0,Rotation=rotation,ZIndex=3,Active=false})local grad=
+BorderSizePixel=0,Rotation=rotation,ZIndex=baseZ,Active=false})local grad=
 createInstance('UIGradient',{Parent=frame,Rotation=0,Offset=Vector2.new(-0.3,0)}
 )r.waves[#r.waves+1]={grad=grad,colors=colorIds,peak=peak}addTween(grad,
 TweenInfo.new(duration,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true)
@@ -956,197 +958,197 @@ Position=UDim2.fromScale(0.5,yFrac-0.06)})end local seed=#records+1 band({1,2,3}
 ,0.9,0.62,-10,8.5+(seed%3),0.62)band({2,3,1},1.04,0.42,9,10+(seed%4),0.72)end if
 opts.sheen~=false then local sheen=reg(createInstance('Frame',{Parent=target,
 Name='FxSheen',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=0,BorderSizePixel=0,ZIndex=3,Active=false}))
+BackgroundTransparency=0,BorderSizePixel=0,ZIndex=baseZ,Active=false}))
 createInstance('UICorner',{Parent=sheen,CornerRadius=UDim.new(0,radius)})r.
 sheenGrad=createInstance('UIGradient',{Parent=sheen,Rotation=35,Offset=Vector2.
 new(-0.75,0),Color=ColorSequence.new(Color3.new(1,1,1))})addTween(r.sheenGrad,
 TweenInfo.new(5+(#tostring(target.Name)%4)*0.7,Enum.EasingStyle.Sine,Enum.
 EasingDirection.InOut,-1,true),{Offset=Vector2.new(0.75,0)})end if opts.edge~=
 false then local edge=reg(createInstance('Frame',{Parent=target,Name='FxEdge',
-Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3,
-Active=false}))createInstance('UICorner',{Parent=edge,CornerRadius=UDim.new(0,
-radius)})local stroke=createInstance('UIStroke',{Parent=edge,ApplyStrokeMode=
-Enum.ApplyStrokeMode.Border,Thickness=1.35,Color=Color3.new(1,1,1),Transparency=
-0})pcall(function()stroke.BorderStrokePosition=Enum.BorderStrokePosition.Inner
-end)r.edgeGrad=createInstance('UIGradient',{Parent=stroke,Rotation=0})r.
-edgeColors={1,2,3}addTween(r.edgeGrad,TweenInfo.new(9+(#tostring(target.Name)%3)
-*1.5,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,-1,false),{Rotation=360}
-)end if wantLine then local line=reg(createInstance('Frame',{Parent=target,Name=
-'FxTopLine',AnchorPoint=Vector2.new(0.5,0),Position=UDim2.fromScale(0.5,0),Size=
-UDim2.new(0.5,0,0,1),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0
-,BorderSizePixel=0,ZIndex=4,Active=false}))r.lineGrad=createInstance(
-'UIGradient',{Parent=line,Rotation=0})r.lineColors={2,3}end records[#records+1]=
-r pcall(target.Destroying.Connect,target.Destroying,function()for _,tw in tweens
-do pcall(function()tw:Cancel()end)end local idx=table.find(records,r)if idx then
-table.remove(records,idx)end end)paintRecord(r)end function API.sync(silent)if
-_nvL then _nvL.fxEnabled=state.enabled _nvL.fxIntensity=math.floor(state.
-intensity*100+0.5)_nvL.fxColorA=toHex(state.colors[1])_nvL.fxColorB=toHex(state.
-colors[2])_nvL.fxColorC=toHex(state.colors[3])end applyAll()if not silent and
-type(_G._nv_saveSettings)=='function'then pcall(_G._nv_saveSettings)end end
-function API.setEnabled(on,silent)state.enabled=on and true or false API.sync(
-silent)end function API.setIntensity(v,silent)state.intensity=clamp01((tonumber(
-v)or 100)/100)API.sync(silent)end function API.setColors(a,b,c,silent)local ca,
-cb,cc=parseHex(a),parseHex(b),parseHex(c)if not ca or not cb or not cc then
-return false end state.colors={ca,cb,cc}API.sync(silent)return true end function
-API.applyPalette(name,silent)local p=PRESETS[name]if not p then return false end
-state.colors={p[1],p[2],p[3]}API.sync(silent)return true end function API.
-presetNames()return PRESET_ORDER end function API.preset(name)return PRESETS[
-name]end function API.get()return{enabled=state.enabled,intensity=state.
-intensity,colors={state.colors[1],state.colors[2],state.colors[3]},hex={toHex(
-state.colors[1]),toHex(state.colors[2]),toHex(state.colors[3])}}end function API
-.paletteName()local hex={toHex(state.colors[1]),toHex(state.colors[2]),toHex(
-state.colors[3])}for _,name in PRESET_ORDER do local p=PRESETS[name]if toHex(p[1
-])==hex[1]and toHex(p[2])==hex[2]and toHex(p[3])==hex[3]then return name end end
-return'custom'end function API.readSettings()state.enabled=_nvL.fxEnabled~=false
-state.intensity=clamp01((tonumber(_nvL.fxIntensity)or 100)/100)state.colors={
-parseHex(_nvL.fxColorA)or PRESETS.aurora[1],parseHex(_nvL.fxColorB)or PRESETS.
-aurora[2],parseHex(_nvL.fxColorC)or PRESETS.aurora[3]}applyAll()end _G._nv_fx=
-API return API end end function __DARKLUA_BUNDLE_MODULES.b():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.b if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.b=v end return v.c end end do local function
+Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=
+baseZ,Active=false}))createInstance('UICorner',{Parent=edge,CornerRadius=UDim.
+new(0,radius)})local stroke=createInstance('UIStroke',{Parent=edge,
+ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Thickness=1.35,Color=Color3.new(1,1,
+1),Transparency=0})pcall(function()stroke.BorderStrokePosition=Enum.
+BorderStrokePosition.Inner end)r.edgeGrad=createInstance('UIGradient',{Parent=
+stroke,Rotation=0})r.edgeColors={1,2,3}addTween(r.edgeGrad,TweenInfo.new(9+(#
+tostring(target.Name)%3)*1.5,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,
+-1,false),{Rotation=360})end if wantLine then local line=reg(createInstance(
+'Frame',{Parent=target,Name='FxTopLine',AnchorPoint=Vector2.new(0.5,0),Position=
+UDim2.fromScale(0.5,0),Size=UDim2.new(0.5,0,0,1),BackgroundColor3=Color3.new(1,1
+,1),BackgroundTransparency=0,BorderSizePixel=0,ZIndex=baseZ+1,Active=false}))r.
+lineGrad=createInstance('UIGradient',{Parent=line,Rotation=0})r.lineColors={2,3}
+end records[#records+1]=r pcall(target.Destroying.Connect,target.Destroying,
+function()for _,tw in tweens do pcall(function()tw:Cancel()end)end local idx=
+table.find(records,r)if idx then table.remove(records,idx)end end)paintRecord(r)
+end function API.sync(silent)if _nvL then _nvL.fxEnabled=state.enabled _nvL.
+fxIntensity=math.floor(state.intensity*100+0.5)_nvL.fxColorA=toHex(state.colors[
+1])_nvL.fxColorB=toHex(state.colors[2])_nvL.fxColorC=toHex(state.colors[3])end
+applyAll()if not silent and type(_G._nv_saveSettings)=='function'then pcall(_G.
+_nv_saveSettings)end end function API.setEnabled(on,silent)state.enabled=on and
+true or false API.sync(silent)end function API.setIntensity(v,silent)state.
+intensity=clamp01((tonumber(v)or 100)/100)API.sync(silent)end function API.
+setColors(a,b,c,silent)local ca,cb,cc=parseHex(a),parseHex(b),parseHex(c)if not
+ca or not cb or not cc then return false end state.colors={ca,cb,cc}API.sync(
+silent)return true end function API.applyPalette(name,silent)local p=PRESETS[
+name]if not p then return false end state.colors={p[1],p[2],p[3]}API.sync(silent
+)return true end function API.presetNames()return PRESET_ORDER end function API.
+preset(name)return PRESETS[name]end function API.get()return{enabled=state.
+enabled,intensity=state.intensity,colors={state.colors[1],state.colors[2],state.
+colors[3]},hex={toHex(state.colors[1]),toHex(state.colors[2]),toHex(state.colors
+[3])}}end function API.paletteName()local hex={toHex(state.colors[1]),toHex(
+state.colors[2]),toHex(state.colors[3])}for _,name in PRESET_ORDER do local p=
+PRESETS[name]if toHex(p[1])==hex[1]and toHex(p[2])==hex[2]and toHex(p[3])==hex[3
+]then return name end end return'custom'end function API.readSettings()state.
+enabled=_nvL.fxEnabled~=false state.intensity=clamp01((tonumber(_nvL.fxIntensity
+)or 100)/100)state.colors={parseHex(_nvL.fxColorA)or PRESETS.aurora[1],parseHex(
+_nvL.fxColorB)or PRESETS.aurora[2],parseHex(_nvL.fxColorC)or PRESETS.aurora[3]}
+applyAll()end _G._nv_fx=API return API end end function __DARKLUA_BUNDLE_MODULES
+.b():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.b if not v then v
+={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b=v end return v.c end end do
+local function __modImpl()return function(env)local _nvL=env._nvL local
+createInstance=env.createInstance local UI_STYLES={transparent={
+BackgroundTransparency=1,BorderSizePixel=0},button={BackgroundTransparency=1,
+BorderSizePixel=0,Text='',AutoButtonColor=false},icon={BackgroundTransparency=1,
+BorderSizePixel=0,ScaleType=Enum.ScaleType.Fit}}local UI_SKIP={ref=true,children
+=true,style=true,scale=true,stroke=true,corner=true,position=true,size=true,
+anchor=true,center=true,icon=true}local function copyBag(spec,props)local
+refName=nil for key,value in spec do if key=='ref'then refName=value elseif key
+~='children'and type(key)=='string'then props[key]=value end end return refName
+end local function adorn(className,spec,parent,refs)local props={}local refName=
+copyBag(spec,props)props.Parent=parent local object=createInstance(className,
+props)if refName and refs then refs[refName]=object end return object end local
+mountNode=function(rootSpec,rootHost,refs)local stackN=1 local stackSpec={
+rootSpec}local stackHost={rootHost}local rootObject=nil while stackN>0 do local
+node=stackSpec[stackN]local host=stackHost[stackN]stackSpec[stackN]=nil
+stackHost[stackN]=nil stackN-=1 local props={}local styleName=node.style if
+type(styleName)=='string'then local preset=UI_STYLES[styleName]if preset then
+for key,value in preset do props[key]=value end end end if node.center then
+props.AnchorPoint=Vector2.new(0.5,0.5)props.Position=UDim2.fromScale(0.5,0.5)end
+if node.anchor then props.AnchorPoint=Vector2.new(node.anchor[1],node.anchor[2])
+end if node.position~=nil then local position=node.position props.Position=
+typeof(position)=='UDim2'and position or UDim2.fromOffset(position[1],position[2
+])end if node.size~=nil then local size=node.size props.Size=typeof(size)==
+'UDim2'and size or UDim2.fromOffset(size[1],size[2])end for key,value in node do
+if type(key)=='string'and not UI_SKIP[key]then props[key]=value end end props.
+Parent=host local object=createInstance(node[1],props)if rootObject==nil then
+rootObject=object end if node.ref and refs then refs[node.ref]=object end if
+node.corner~=nil then local radius=node.corner createInstance('UICorner',{
+CornerRadius=typeof(radius)=='UDim'and radius or UDim.new(0,radius),Parent=
+object})end if node.stroke then adorn('UIStroke',node.stroke,object,refs)end if
+node.scale then adorn('UIScale',node.scale,object,refs)end if node.icon~=nil and
+type(_G._nv_lazyFluent)=='function'then _G._nv_lazyFluent(object,node.icon)end
+local children=node.children if type(children)=='table'then for index=#children,
+1,-1 do stackN+=1 stackSpec[stackN]=children[index]stackHost[stackN]=object end
+end end return rootObject end _nvL.ui={mount=function(spec,parent,options)local
+refs=options and options.refs return mountNode(spec,parent,refs)end}end end
+function __DARKLUA_BUNDLE_MODULES.c():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.c if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.c=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local createInstance=env.
-createInstance local UI_STYLES={transparent={BackgroundTransparency=1,
-BorderSizePixel=0},button={BackgroundTransparency=1,BorderSizePixel=0,Text='',
-AutoButtonColor=false},icon={BackgroundTransparency=1,BorderSizePixel=0,
-ScaleType=Enum.ScaleType.Fit}}local UI_SKIP={ref=true,children=true,style=true,
-scale=true,stroke=true,corner=true,position=true,size=true,anchor=true,center=
-true,icon=true}local function copyBag(spec,props)local refName=nil for key,value
-in spec do if key=='ref'then refName=value elseif key~='children'and type(key)==
-'string'then props[key]=value end end return refName end local function adorn(
-className,spec,parent,refs)local props={}local refName=copyBag(spec,props)props.
-Parent=parent local object=createInstance(className,props)if refName and refs
-then refs[refName]=object end return object end local mountNode=function(
-rootSpec,rootHost,refs)local stackN=1 local stackSpec={rootSpec}local stackHost=
-{rootHost}local rootObject=nil while stackN>0 do local node=stackSpec[stackN]
-local host=stackHost[stackN]stackSpec[stackN]=nil stackHost[stackN]=nil stackN-=
-1 local props={}local styleName=node.style if type(styleName)=='string'then
-local preset=UI_STYLES[styleName]if preset then for key,value in preset do props
-[key]=value end end end if node.center then props.AnchorPoint=Vector2.new(0.5,
-0.5)props.Position=UDim2.fromScale(0.5,0.5)end if node.anchor then props.
-AnchorPoint=Vector2.new(node.anchor[1],node.anchor[2])end if node.position~=nil
-then local position=node.position props.Position=typeof(position)=='UDim2'and
-position or UDim2.fromOffset(position[1],position[2])end if node.size~=nil then
-local size=node.size props.Size=typeof(size)=='UDim2'and size or UDim2.
-fromOffset(size[1],size[2])end for key,value in node do if type(key)=='string'
-and not UI_SKIP[key]then props[key]=value end end props.Parent=host local object
-=createInstance(node[1],props)if rootObject==nil then rootObject=object end if
-node.ref and refs then refs[node.ref]=object end if node.corner~=nil then local
-radius=node.corner createInstance('UICorner',{CornerRadius=typeof(radius)==
-'UDim'and radius or UDim.new(0,radius),Parent=object})end if node.stroke then
-adorn('UIStroke',node.stroke,object,refs)end if node.scale then adorn('UIScale',
-node.scale,object,refs)end if node.icon~=nil and type(_G._nv_lazyFluent)==
-'function'then _G._nv_lazyFluent(object,node.icon)end local children=node.
-children if type(children)=='table'then for index=#children,1,-1 do stackN+=1
-stackSpec[stackN]=children[index]stackHost[stackN]=object end end end return
-rootObject end _nvL.ui={mount=function(spec,parent,options)local refs=options
-and options.refs return mountNode(spec,parent,refs)end}end end function
-__DARKLUA_BUNDLE_MODULES.c():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
-.cache.c if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c=v end
-return v.c end end do local function __modImpl()return function(env)local _nvL=
-env._nvL local createInstance=env.createInstance local _nvLoadOk,_nvLoadResult=
-pcall(function()if _G._nv_ls_boot then return end _G._nv_ls_boot=true local
-players=game:GetService('Players')local runService=game:GetService('RunService')
-local coreGui=game:GetService('CoreGui')local lp=players.LocalPlayer
-local function sweep(parent)if typeof(parent)~='Instance'then return end local
-kids pcall(function()kids=parent:GetChildren()end)if type(kids)~='table'then
-return end for _,v in kids do pcall(function()if v.Name=='NV_LoadScreen'or v.
-Name=='PulseEdgeLoadingScreen'or v:GetAttribute('_nvLS')==true then v:Destroy()
-end end)end end pcall(function()if typeof(_G._nv_ls)=='Instance'then _G._nv_ls:
-Destroy()end end)pcall(function()local pg=lp and lp:FindFirstChild('PlayerGui')
-if pg then sweep(pg)end end)pcall(function()sweep(coreGui)end)pcall(function()
-local h=nil if typeof(gethui)=='function'then h=gethui()end if typeof(h)~=
-'Instance'and typeof(hui)=='function'then h=hui()end if typeof(h)~='Instance'and
-typeof(hui)=='Instance'then h=hui end if typeof(h)=='Instance'then sweep(h)end
-end)local refs={}local gui=_nvL.ui.mount({'ScreenGui',ref='gui',Name=
-'NV_LoadScreen',IgnoreGuiInset=true,ResetOnSpawn=false,DisplayOrder=100000,
-ZIndexBehavior=Enum.ZIndexBehavior.Sibling,children={{'Frame',ref='root',Name=
-'Root',Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,
-children={{'Frame',ref='scrim',Name='Wash',Size=UDim2.fromScale(1,1),
-BackgroundColor3=Color3.fromRGB(8,8,9),BackgroundTransparency=1,BorderSizePixel=
-0,Active=true,ZIndex=1},{'CanvasGroup',ref='card',Name='Card',AnchorPoint=
-Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,10),Size=UDim2.fromOffset(208,
-188),BackgroundTransparency=1,BorderSizePixel=0,GroupTransparency=1,ZIndex=2,
-children={{'UICorner',CornerRadius=UDim.new(0,28)},{'Frame',ref='surface',Name=
-'Surface',Size=UDim2.fromScale(1,1),BorderSizePixel=0,BackgroundColor3=Color3.
-new(1,1,1),BackgroundTransparency=0,ZIndex=2,children={{'UICorner',CornerRadius=
-UDim.new(0,28)},{'UIGradient',ref='body',Name='Body',Rotation=90,Color=
-ColorSequence.new(Color3.fromRGB(8,8,9),Color3.fromRGB(26,26,28))},{'UIStroke',
-ref='rim',Name='Rim',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.
-new(1,1,1),Thickness=1,children={{'UIGradient',ref='rimLight',Rotation=90,
-Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.84),
-NumberSequenceKeypoint.new(0.5,0.92),NumberSequenceKeypoint.new(1,0.78)})}}}}},{
-'CanvasGroup',ref='shine',Name='SurfaceShine',Position=UDim2.fromOffset(0,0),
-Size=UDim2.new(1,0,0,56),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3,
-Active=false,GroupColor3=Color3.new(1,1,1),GroupTransparency=0,children={{
-'UICorner',CornerRadius=UDim.new(0,28)},{'Frame',ref='shineFill',Name='Fill',
-Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=0.84,BorderSizePixel=0,ZIndex=1,children={{'UIGradient',
-ref='shineGrad',Rotation=90,Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(0,0.14),NumberSequenceKeypoint.new(0.3,0.62),
-NumberSequenceKeypoint.new(0.62,0.94),NumberSequenceKeypoint.new(1,1)})}}}}},{
-'TextLabel',ref='title',Name='Title',BackgroundTransparency=1,Position=UDim2.
-fromOffset(16,20),Size=UDim2.fromOffset(176,18),Font=Enum.Font.GothamBold,
-TextSize=14,TextColor3=Color3.fromRGB(244,244,244),Text='Yunk',TextXAlignment=
-Enum.TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=4},{
-'Frame',ref='host',Name='Mark',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
-fromOffset(104,92),Size=UDim2.fromOffset(64,64),BackgroundTransparency=1,
-BorderSizePixel=0,ZIndex=5,children={{'Frame',ref='ring',Name='Ring',AnchorPoint
-=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(64
-,64),BackgroundTransparency=1,BorderSizePixel=0,Rotation=0,ZIndex=5,children={{
-'UICorner',CornerRadius=UDim.new(1,0)},{'UIStroke',ref='stroke',ApplyStrokeMode=
-Enum.ApplyStrokeMode.Border,Color=Color3.fromRGB(242,242,244),Thickness=2,
-Transparency=0,children={{'UIGradient',ref='sweep',Rotation=90,Transparency=
-NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(
-0.14,0.28),NumberSequenceKeypoint.new(0.32,0.86),NumberSequenceKeypoint.new(1,
-0.86)})}}}}}}},{'TextLabel',ref='caption',Name='Status',BackgroundTransparency=1
-,Position=UDim2.fromOffset(16,146),Size=UDim2.fromOffset(176,18),Font=Enum.Font.
-GothamMedium,TextSize=13,TextColor3=Color3.fromRGB(160,160,160),Text=
-'Loading resources..',TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=
-Enum.TextYAlignment.Center,ZIndex=6}}}}}}},nil,{refs=refs})local scrim=refs.
-scrim local card=refs.card local sweep=refs.sweep local ring=refs.ring local
-caption=refs.caption pcall(function()refs.rim.BorderStrokePosition=Enum.
-BorderStrokePosition.Inner end)pcall(function()refs.stroke.BorderStrokePosition=
-Enum.BorderStrokePosition.Center end)pcall(function()refs.shine.Interactable=
-false end)local shadow pcall(function()shadow=createInstance('UIShadow',{Name=
-'DarkGlow',Color=Color3.new(0,0,0),BlurRadius=UDim.new(0,26),Offset=UDim2.
-fromOffset(0,10),Transparency=1,ZIndex=-1,Parent=card})end)do local hosted=false
-pcall(function()local h=nil if typeof(gethui)=='function'then h=gethui()end if
-typeof(h)~='Instance'and typeof(hui)=='function'then h=hui()end if typeof(h)~=
-'Instance'and typeof(hui)=='Instance'then h=hui end if typeof(h)=='Instance'then
-if typeof(cloneref)=='function'then local c=cloneref(h)if typeof(c)=='Instance'
-then h=c end end gui.Parent=h hosted=true end end)if not hosted then pcall(
-function()local cg=coreGui if typeof(cloneref)=='function'then local c=cloneref(
-cg)if typeof(c)=='Instance'then cg=c end end gui.Parent=cg end)end if not gui.
-Parent and lp then pcall(function()gui.Parent=lp:FindFirstChild('PlayerGui')or
-lp:WaitForChild('PlayerGui')end)end if not gui.Parent then pcall(function()lp=lp
-or players.LocalPlayerAdded:Wait()if lp then gui.Parent=lp:WaitForChild(
-'PlayerGui')end end)end pcall(function()if syn and type(syn.protect_gui)==
-'function'then syn.protect_gui(gui)elseif type(protect_gui)=='function'then
-protect_gui(gui)elseif type(protectgui)=='function'then protectgui(gui)end end)
-pcall(function()gui:SetAttribute('_nvLS',true)end)end if not gui.Parent then
-pcall(function()gui:Destroy()end)_G._nv_ls_boot=nil return end local spin=90
-local born=os.clock()local fadeAt local dying=false local function quintOut(t)t=
-math.clamp(t,0,1)local u=1-t return 1-u*u*u*u*u end local function paint(dt)spin
-=(spin+(dt or 0)*(360/1.6))%360 sweep.Rotation=spin ring.Rotation=0 local vis=
-quintOut((os.clock()-born)/0.48)if fadeAt then vis=vis*(1-quintOut((os.clock()-
-fadeAt)/0.42))end card.GroupTransparency=1-vis scrim.BackgroundTransparency=1-
-vis*0.58 card.Position=UDim2.new(0.5,0,0.5,math.floor((1-vis)*10+0.5))if shadow
-then shadow.Transparency=0.45+0.55*card.GroupTransparency end end paint(0)
-local function kill()_nvL.discard(gui)_G._nv_ls=nil _G._nv_ls_status=nil _G.
-_nv_ls_setstage=nil _G._nv_ls_fade=nil end local conn conn=runService.
-RenderStepped:Connect(function(dt)if not gui.Parent then conn:Disconnect()return
-end paint(dt)if fadeAt and os.clock()-fadeAt>=0.42 then conn:Disconnect()kill()
-end end)local function fade()if dying then return end dying=true fadeAt=fadeAt
-or os.clock()end _G._nv_ls=gui _G._nv_ls_status=caption _G._nv_ls_setstage=
-function(text)if type(text)=='string'and text~=''then caption.Text=text end end
-_G._nv_ls_fade=fade _G._nv_bootPulse=os.clock()task.spawn(function()while gui.
-Parent and not dying and not _G._nv_bootDone do task.wait(3)if dying or _G.
-_nv_bootDone or not gui.Parent then return end if os.clock()-(_G._nv_bootPulse
-or 0)>20 then fade()return end end end)pcall(function()runService.Heartbeat:
-Wait()end)end)if not _nvLoadOk then warn('Yunk loader: '..tostring(_nvLoadResult
-))end if _nvLoadOk and _nvLoadResult==false then error('aborted',0)end end end
-function __DARKLUA_BUNDLE_MODULES.d():typeof(__modImpl())local v=
-__DARKLUA_BUNDLE_MODULES.cache.d if not v then v={c=__modImpl()}
+createInstance local _nvLoadOk,_nvLoadResult=pcall(function()if _G._nv_ls_boot
+then return end _G._nv_ls_boot=true local players=game:GetService('Players')
+local runService=game:GetService('RunService')local coreGui=game:GetService(
+'CoreGui')local lp=players.LocalPlayer local function sweep(parent)if typeof(
+parent)~='Instance'then return end local kids pcall(function()kids=parent:
+GetChildren()end)if type(kids)~='table'then return end for _,v in kids do pcall(
+function()if v.Name=='NV_LoadScreen'or v.Name=='PulseEdgeLoadingScreen'or v:
+GetAttribute('_nvLS')==true then v:Destroy()end end)end end pcall(function()if
+typeof(_G._nv_ls)=='Instance'then _G._nv_ls:Destroy()end end)pcall(function()
+local pg=lp and lp:FindFirstChild('PlayerGui')if pg then sweep(pg)end end)pcall(
+function()sweep(coreGui)end)pcall(function()local h=nil if typeof(gethui)==
+'function'then h=gethui()end if typeof(h)~='Instance'and typeof(hui)=='function'
+then h=hui()end if typeof(h)~='Instance'and typeof(hui)=='Instance'then h=hui
+end if typeof(h)=='Instance'then sweep(h)end end)local refs={}local gui=_nvL.ui.
+mount({'ScreenGui',ref='gui',Name='NV_LoadScreen',IgnoreGuiInset=true,
+ResetOnSpawn=false,DisplayOrder=100000,ZIndexBehavior=Enum.ZIndexBehavior.
+Sibling,children={{'Frame',ref='root',Name='Root',Size=UDim2.fromScale(1,1),
+BackgroundTransparency=1,BorderSizePixel=0,children={{'Frame',ref='scrim',Name=
+'Wash',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(8,8,9),
+BackgroundTransparency=1,BorderSizePixel=0,Active=true,ZIndex=1},{'CanvasGroup',
+ref='card',Name='Card',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0
+,0.5,10),Size=UDim2.fromOffset(208,188),BackgroundTransparency=1,BorderSizePixel
+=0,GroupTransparency=1,ZIndex=2,children={{'UICorner',CornerRadius=UDim.new(0,28
+)},{'Frame',ref='surface',Name='Surface',Size=UDim2.fromScale(1,1),
+BorderSizePixel=0,BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0,
+ZIndex=2,children={{'UICorner',CornerRadius=UDim.new(0,28)},{'UIGradient',ref=
+'body',Name='Body',Rotation=90,Color=ColorSequence.new(Color3.fromRGB(8,8,9),
+Color3.fromRGB(26,26,28))},{'UIStroke',ref='rim',Name='Rim',ApplyStrokeMode=Enum
+.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Thickness=1,children={{
+'UIGradient',ref='rimLight',Rotation=90,Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(0,0.84),NumberSequenceKeypoint.new(0.5,0.92),
+NumberSequenceKeypoint.new(1,0.78)})}}}}},{'CanvasGroup',ref='shine',Name=
+'SurfaceShine',Position=UDim2.fromOffset(0,0),Size=UDim2.new(1,0,0,56),
+BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3,Active=false,GroupColor3=
+Color3.new(1,1,1),GroupTransparency=0,children={{'UICorner',CornerRadius=UDim.
+new(0,28)},{'Frame',ref='shineFill',Name='Fill',Size=UDim2.fromScale(1,1),
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=0.84,
+BorderSizePixel=0,ZIndex=1,children={{'UIGradient',ref='shineGrad',Rotation=90,
+Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.14),
+NumberSequenceKeypoint.new(0.3,0.62),NumberSequenceKeypoint.new(0.62,0.94),
+NumberSequenceKeypoint.new(1,1)})}}}}},{'TextLabel',ref='title',Name='Title',
+BackgroundTransparency=1,Position=UDim2.fromOffset(16,20),Size=UDim2.fromOffset(
+176,18),Font=Enum.Font.GothamBold,TextSize=14,TextColor3=Color3.fromRGB(244,244,
+244),Text='Yunk',TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.
+TextYAlignment.Center,ZIndex=4},{'Frame',ref='host',Name='Mark',AnchorPoint=
+Vector2.new(0.5,0.5),Position=UDim2.fromOffset(104,92),Size=UDim2.fromOffset(64,
+64),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5,children={{'Frame',ref=
+'ring',Name='Ring',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5
+,0.5),Size=UDim2.fromOffset(64,64),BackgroundTransparency=1,BorderSizePixel=0,
+Rotation=0,ZIndex=5,children={{'UICorner',CornerRadius=UDim.new(1,0)},{
+'UIStroke',ref='stroke',ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3
+.fromRGB(242,242,244),Thickness=2,Transparency=0,children={{'UIGradient',ref=
+'sweep',Rotation=90,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(
+0,0),NumberSequenceKeypoint.new(0.14,0.28),NumberSequenceKeypoint.new(0.32,0.86)
+,NumberSequenceKeypoint.new(1,0.86)})}}}}}}},{'TextLabel',ref='caption',Name=
+'Status',BackgroundTransparency=1,Position=UDim2.fromOffset(16,146),Size=UDim2.
+fromOffset(176,18),Font=Enum.Font.GothamMedium,TextSize=13,TextColor3=Color3.
+fromRGB(160,160,160),Text='Loading resources..',TextXAlignment=Enum.
+TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=6}}}}}}},
+nil,{refs=refs})local scrim=refs.scrim local card=refs.card local sweep=refs.
+sweep local ring=refs.ring local caption=refs.caption pcall(function()refs.rim.
+BorderStrokePosition=Enum.BorderStrokePosition.Inner end)pcall(function()refs.
+stroke.BorderStrokePosition=Enum.BorderStrokePosition.Center end)pcall(function(
+)refs.shine.Interactable=false end)local shadow pcall(function()shadow=
+createInstance('UIShadow',{Name='DarkGlow',Color=Color3.new(0,0,0),BlurRadius=
+UDim.new(0,26),Offset=UDim2.fromOffset(0,10),Transparency=1,ZIndex=-1,Parent=
+card})end)do local hosted=false pcall(function()local h=nil if typeof(gethui)==
+'function'then h=gethui()end if typeof(h)~='Instance'and typeof(hui)=='function'
+then h=hui()end if typeof(h)~='Instance'and typeof(hui)=='Instance'then h=hui
+end if typeof(h)=='Instance'then if typeof(cloneref)=='function'then local c=
+cloneref(h)if typeof(c)=='Instance'then h=c end end gui.Parent=h hosted=true end
+end)if not hosted then pcall(function()local cg=coreGui if typeof(cloneref)==
+'function'then local c=cloneref(cg)if typeof(c)=='Instance'then cg=c end end gui
+.Parent=cg end)end if not gui.Parent and lp then pcall(function()gui.Parent=lp:
+FindFirstChild('PlayerGui')or lp:WaitForChild('PlayerGui')end)end if not gui.
+Parent then pcall(function()lp=lp or players.LocalPlayerAdded:Wait()if lp then
+gui.Parent=lp:WaitForChild('PlayerGui')end end)end pcall(function()if syn and
+type(syn.protect_gui)=='function'then syn.protect_gui(gui)elseif type(
+protect_gui)=='function'then protect_gui(gui)elseif type(protectgui)=='function'
+then protectgui(gui)end end)pcall(function()gui:SetAttribute('_nvLS',true)end)
+end if not gui.Parent then pcall(function()gui:Destroy()end)_G._nv_ls_boot=nil
+return end local spin=90 local born=os.clock()local fadeAt local dying=false
+local function quintOut(t)t=math.clamp(t,0,1)local u=1-t return 1-u*u*u*u*u end
+local function paint(dt)spin=(spin+(dt or 0)*(360/1.6))%360 sweep.Rotation=spin
+ring.Rotation=0 local vis=quintOut((os.clock()-born)/0.48)if fadeAt then vis=vis
+*(1-quintOut((os.clock()-fadeAt)/0.42))end card.GroupTransparency=1-vis scrim.
+BackgroundTransparency=1-vis*0.58 card.Position=UDim2.new(0.5,0,0.5,math.floor((
+1-vis)*10+0.5))if shadow then shadow.Transparency=0.45+0.55*card.
+GroupTransparency end end paint(0)local function kill()_nvL.discard(gui)_G.
+_nv_ls=nil _G._nv_ls_status=nil _G._nv_ls_setstage=nil _G._nv_ls_fade=nil end
+local conn conn=runService.RenderStepped:Connect(function(dt)if not gui.Parent
+then conn:Disconnect()return end paint(dt)if fadeAt and os.clock()-fadeAt>=0.42
+then conn:Disconnect()kill()end end)local function fade()if dying then return
+end dying=true fadeAt=fadeAt or os.clock()end _G._nv_ls=gui _G._nv_ls_status=
+caption _G._nv_ls_setstage=function(text)if type(text)=='string'and text~=''then
+caption.Text=text end end _G._nv_ls_fade=fade _G._nv_bootPulse=os.clock()task.
+spawn(function()while gui.Parent and not dying and not _G._nv_bootDone do task.
+wait(3)if dying or _G._nv_bootDone or not gui.Parent then return end if os.
+clock()-(_G._nv_bootPulse or 0)>20 then fade()return end end end)pcall(function(
+)runService.Heartbeat:Wait()end)end)if not _nvLoadOk then warn('Yunk loader: '..
+tostring(_nvLoadResult))end if _nvLoadOk and _nvLoadResult==false then error(
+'aborted',0)end end end function __DARKLUA_BUNDLE_MODULES.d():typeof(__modImpl()
+)local v=__DARKLUA_BUNDLE_MODULES.cache.d if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.d=v end return v.c end end do local function
 __modImpl()return function(env)local _nvL=env._nvL local _request=env._request
 local function pickRequest()local fn=_request if type(fn)~='function'then pcall(
@@ -4503,198 +4505,200 @@ local quick=TweenInfo.new(0.18,Enum.EasingStyle.Quad,Enum.EasingDirection.Out)
 local pillCard=createInstance('Frame',{Parent=pill.corners.tl.frame,Name=
 'WidgetsPill',ZIndex=60,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
 fromOffset(118,36),Position=UDim2.fromOffset(0,92),Visible=false})pillCard:
-SetAttribute('NvFade',true)_G._nv_glass(pillCard,18,true)local pillBtn=
-createInstance('TextButton',{Parent=pillCard,Text='',AutoButtonColor=false,
-BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ZIndex=61})kit.icon(pillCard,
-'apps',16,14,10,C.TEXT).ZIndex=62 kit.text(pillCard,'Widgets',Enum.Font.
-GothamBold,13,C.TEXT,38,0,70,36).ZIndex=62 local pillLift=createInstance('Frame'
-,{Parent=pillCard,Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=1,BorderSizePixel=0,ZIndex=59})createInstance('UICorner',
-{Parent=pillLift,CornerRadius=UDim.new(0,18)})pillBtn.MouseEnter:Connect(
-function()tween(pillLift,TweenInfo.new(0.15),{BackgroundTransparency=0.93})end)
-pillBtn.MouseLeave:Connect(function()tween(pillLift,TweenInfo.new(0.15),{
-BackgroundTransparency=1})end)if _G._nv_pressable then pcall(_G._nv_pressable,
-pillBtn,0.95)end local editor=kit.card({},'WidgetEditor','tr',0,58,300,200)
-editor.ZIndex=30 editor:SetAttribute('NoZoom',true)for _,name in{'ResizeCorner',
-'ResizeSide','ResizeTop'}do local zone=editor:FindFirstChild(name)if zone then
-zone:Destroy()end end local editorFrame=editor.Parent local editorLayer=
-editorFrame.ZIndex local top=createInstance('Frame',{Parent=editor,Name='Top',
-BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,0,0,52),ZIndex=5})
-local scroll=createInstance('ScrollingFrame',{Parent=editor,Name='Pieces',
-BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5,Position=UDim2.fromOffset(0,
-52),Size=UDim2.new(1,0,1,-60),ScrollBarThickness=0,ScrollingDirection=Enum.
-ScrollingDirection.Y,CanvasSize=UDim2.new()})local foot=createInstance('Frame',{
-Parent=editor,Name='Foot',BackgroundTransparency=1,BorderSizePixel=0,AnchorPoint
-=Vector2.new(0,1),Position=UDim2.fromScale(0,1),Size=UDim2.new(1,0,0,64),ZIndex=
-5,Visible=false})local function centered(parent,w,h,iconName,text,ink,size)local
-tw=textService:GetTextSize(text,size,Enum.Font.GothamBold,Vector2.new(400,h)).X
-local start=math.floor((w-(iconName and 20 or 0)-tw)/2)local glyph if iconName
-then glyph=kit.icon(parent,iconName,14,start,math.floor((h-14)/2),ink)glyph.
-ZIndex=22 end local l=kit.text(parent,text,Enum.Font.GothamBold,size,ink,start+(
-iconName and 20 or 0),0,tw+4,h)l.ZIndex=22 return l,glyph end local function
-roundButton(parent,x,y,iconName,fn)local b=kit.softButton(parent,x,y,30,30,fn,
-nil,15)kit.icon(b,iconName,12,9,9,C.TEXT).ZIndex=22 return b end local function
-chip(parent,x,y,w,iconName,text,selected,fn)local b=kit.softButton(parent,x,y,w,
-34,fn,selected and LIGHT or nil,12)centered(b,w,34,iconName,text,selected and
-INK or C.TEXT,12)return b end local function primary(parent,x,y,w,text,fn)local
-b=kit.softButton(parent,x,y,w,40,fn,LIGHT,20)return b,centered(b,w,40,nil,text,
-INK,13)end local function field(parent,x,y,w,h,text,placeholder,multiline,maxLen
-,onChange)local bg=createInstance('Frame',{Parent=parent,Position=UDim2.
-fromOffset(x,y),Size=UDim2.fromOffset(w,h),BorderSizePixel=0,ZIndex=22,
-BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.94,ClipsDescendants=
-true})createInstance('UICorner',{Parent=bg,CornerRadius=UDim.new(0,10)})local
-stroke=createInstance('UIStroke',{Parent=bg,ApplyStrokeMode=Enum.ApplyStrokeMode
-.Border,Color=Color3.new(1,1,1),Transparency=0.92})local box=createInstance(
-'TextBox',{Parent=bg,BackgroundTransparency=1,BorderSizePixel=0,Font=Enum.Font.
-GothamMedium,TextSize=13,TextColor3=C.TEXT,PlaceholderColor3=PLACEHOLDER,
-PlaceholderText=placeholder,Text=text or'',ClearTextOnFocus=false,MultiLine=
-multiline,TextWrapped=multiline,TextXAlignment=Enum.TextXAlignment.Left,
-TextYAlignment=multiline and Enum.TextYAlignment.Top or Enum.TextYAlignment.
-Center,Position=UDim2.fromOffset(10,multiline and 8 or 0),Size=UDim2.new(1,-20,1
-,multiline and-16 or 0),ZIndex=23})box.Focused:Connect(function()tween(stroke,
-TweenInfo.new(0.15),{Transparency=0.7})end)box.FocusLost:Connect(function()
-tween(stroke,TweenInfo.new(0.15),{Transparency=0.92})end)box:
-GetPropertyChangedSignal('Text'):Connect(function()local t=clip(box.Text,maxLen)
-if t~=box.Text then box.Text=t return end onChange(t)end)return box end
-local function clearView()top:ClearAllChildren()scroll:ClearAllChildren()foot:
-ClearAllChildren()end local function setPanelHeight(contentH,footer,instant)
-local chrome=52+(footer and 64 or 8)local h=math.min(chrome+contentH,400)scroll.
-Size=UDim2.new(1,0,1,-chrome)scroll.CanvasSize=UDim2.fromOffset(0,contentH)foot.
-Visible=footer editor:SetAttribute('RestW',300)editor:SetAttribute('RestH',h)if
-instant then editor.Size=UDim2.fromOffset(300,h)else tween(editor,smooth,{Size=
-UDim2.fromOffset(300,h)})end end panel.isOpen,panel.view=false,'list'local draft
-,openIndex,showAdd,refreshToken=nil,nil,false,nil local showStart=false local
-previews=setmetatable({},{__mode='k'})local listView,editView local function
-copySpec(spec)local pieces={}for _,p in spec.pieces do local c={}for k,v in p do
-c[k]=v end if p.buttons then c.buttons={}for _,b in p.buttons do c.buttons[#c.
-buttons+1]={label=b.label,cmd=b.cmd}end end pieces[#pieces+1]=c end return{id=
-spec.id,slot=spec.slot,pieces=pieces,seen={}}end local function newPiece(kind)if
-kind=='heading'or kind=='text'then return{type=kind,text=''}end if kind=='image'
-then return{type='image',src=''}end if kind=='buttons'then return{type='buttons'
-,buttons={{label='',cmd=''}}}end if kind=='stat'then return{type='stat',stat=
-'fps'}end return{type='divider'}end local function schedule()local token={}
-refreshToken=token task.delay(0.12,function()if refreshToken==token and draft
-then refresh(draft.id,draft,true)end end)end local function refreshNow()
-refreshToken=nil if draft then refresh(draft.id,draft,true)end end
-local function paintPreview(p)local st=previews[p]if not(st and st.ui and st.ui.
-pic.Parent)then return end st.ui.pic.Image=st.ready and st.asset or''st.ui.mark.
-Visible=not(st.ready and st.asset)st.ui.status.Text=st.status or''end
-local function queuePreview(p)local st=previews[p]or{}previews[p]=st local src,d
-=p.src,draft local token={}st.token=token st.ready=src~=''and src==st.loadedSrc
-st.asset=nil st.status=src==''and''or'Loading...'paintPreview(p)if src==''then
-return end task.delay(0.5,function()if st.token~=token or p.src~=src then return
-end resolveCached(src,function(ok,asset,iw,ih,note)if st.token~=token or p.src~=
-src then return end st.ready,st.asset,st.status=ok,ok and asset or nil,note if
-ok then st.loadedSrc=src p.iw,p.ih=iw,ih if d then d.seen[src]=true end if draft
-==d then refreshNow()end end paintPreview(p)end)end)end local function
-finishDraft()local d=draft draft,openIndex,showAdd,refreshToken=nil,nil,false,
-nil if not d then return nil,{}end local touched=srcsOf(store.find(d.id))for src
-in d.seen do touched[src]=true end for _,p in d.pieces do if p.type=='image'and
-type(p.src)=='string'and p.src~=''then touched[p.src]=true end end return d,
-touched end local function commit()local d,touched=finishDraft()if not d then
-return end local raw={id=d.id,slot=d.slot,pieces={}}for _,p in d.pieces do local
-st=previews[p]if not(p.type=='image'and st and not st.ready)then raw.pieces[#raw
-.pieces+1]=p end end local spec=WG.sanitize({v=2,list={raw}},newId)[1]if spec
-then spec.slot=d.slot store.update(spec)refresh(d.id,spec,false)local m=mounted[
-d.id]if m then kit.saveCard(m.card)end else store.remove(d.id)unmount(d.id,false
-)end for src in touched do dropImageCache(src)end if pill.paintReset then pill.
-paintReset()end end local function deleteDraft()local d,touched=finishDraft()if
-not d then return end store.remove(d.id)unmount(d.id,false)for src in touched do
-dropImageCache(src)end if pill.paintReset then pill.paintReset()end end
-local function newWidget(pieces)if#store.list>=WG.MAX then return end local spec
-=copySpec({id=newId(),slot=WG.freeSlot(store.list),pieces=pieces or{}})spec.seen
-=nil store.list[#store.list+1]=spec if not mount(spec)then table.remove(store.
-list)return end panel.open('edit',spec.id)end local function pieceFields(p,y,
-summary)local function touch()if summary.Parent then summary.Text=WG.summaryOf(p
-)end schedule()end if p.type=='heading'then field(scroll,12,y,276,36,p.text,
-'Heading',false,40,function(t)p.text=t touch()end)return y+44 elseif p.type==
-'text'then field(scroll,12,y,276,96,p.text,'Text',true,400,function(t)p.text=t
-touch()end)return y+104 elseif p.type=='image'then field(scroll,12,y,276,36,p.
-src,'Paste an image link or Roblox id',false,500,function(t)p.src=t p.iw,p.ih=
-nil,nil queuePreview(p)schedule()end)local box=createInstance('Frame',{Parent=
-scroll,Position=UDim2.fromOffset(12,y+44),Size=UDim2.fromOffset(276,110),
-BorderSizePixel=0,ZIndex=22,BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=0.955,ClipsDescendants=true})createInstance('UICorner',{
-Parent=box,CornerRadius=UDim.new(0,12)})local pic=createInstance('ImageLabel',{
-Parent=box,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),
-ScaleType=Enum.ScaleType.Fit,ZIndex=23})pic:SetAttribute('NvNoTone',true)local
-mark=kit.icon(box,'image',24,126,43,SUBTLE)mark.ZIndex=23 local st=previews[p]or
-{}previews[p]=st st.ui={pic=pic,mark=mark,status=kit.text(scroll,'',Enum.Font.
-GothamMedium,11,SUBTLE,14,y+160,272,14)}if p.src~=''and not st.asset then if st.
-ready then resolveCached(p.src,function(ok,asset,_,_,note)if ok then st.asset,st
-.status=asset,note paintPreview(p)end end)else queuePreview(p)end end
-paintPreview(p)return y+182 elseif p.type=='buttons'then local many=#p.buttons>1
-for bi,b in p.buttons do field(scroll,12,y,84,34,b.label,'Label',false,14,
-function(t)b.label=t touch()end)field(scroll,102,y,many and 148 or 186,34,b.cmd,
-'Command',false,60,function(t)b.cmd=t touch()end)if many then roundButton(scroll
-,258,y+2,'clear',function()table.remove(p.buttons,bi)refreshNow()editView()end)
-end y+=42 end if#p.buttons<3 then local add=kit.softButton(scroll,12,y,276,32,
-function()table.insert(p.buttons,{label='',cmd=''})refreshNow()editView()end,nil
-,12)centered(add,276,32,'add','Add button',C.TEXT,12)y+=40 end return y elseif p
-.type=='stat'then for n,s in WG.STATS do local col,row=(n-1)%3,(n-1)//3 chip(
-scroll,12+col*94,y+row*40,88,s.icon,s.name,p.stat==s.key,function()if p.stat~=s.
-key then p.stat=s.key refreshNow()editView()end end)end return y+80 end return y
-end listView=function(instant)clearView()kit.text(top,'Widgets',Enum.Font.
-GothamBold,14,C.TEXT,18,16,120,18)kit.text(top,#store.list..' of '..WG.MAX,Enum.
-Font.GothamMedium,12,SUBTLE,130,16,110,18,Enum.TextXAlignment.Right)roundButton(
-top,254,10,'clear',function()panel.close()end)local y=4 if#store.list==0 then
-local e=kit.text(scroll,'No widgets yet. Make one and it shows up on Home.',Enum
-.Font.GothamMedium,12,SUBTLE,20,y,260,34)e.TextWrapped=true e.TextYAlignment=
-Enum.TextYAlignment.Top y+=40 end for _,spec in store.list do local row=
-createInstance('TextButton',{Parent=scroll,Text='',AutoButtonColor=false,
+SetAttribute('NvFade',true)_G._nv_glass(pillCard,18,true)if _G._nv_fx then
+pcall(_G._nv_fx.attach,pillCard,18,{waves=false,line=false,strength=0.9})end
+local pillBtn=createInstance('TextButton',{Parent=pillCard,Text='',
+AutoButtonColor=false,BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ZIndex=
+61})kit.icon(pillCard,'apps',16,14,10,C.TEXT).ZIndex=62 kit.text(pillCard,
+'Widgets',Enum.Font.GothamBold,13,C.TEXT,38,0,70,36).ZIndex=62 local pillLift=
+createInstance('Frame',{Parent=pillCard,Size=UDim2.fromScale(1,1),
 BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,BorderSizePixel=0,
-Position=UDim2.fromOffset(12,y),Size=UDim2.fromOffset(276,52),ZIndex=21})row:
+ZIndex=59})createInstance('UICorner',{Parent=pillLift,CornerRadius=UDim.new(0,18
+)})pillBtn.MouseEnter:Connect(function()tween(pillLift,TweenInfo.new(0.15),{
+BackgroundTransparency=0.93})end)pillBtn.MouseLeave:Connect(function()tween(
+pillLift,TweenInfo.new(0.15),{BackgroundTransparency=1})end)if _G._nv_pressable
+then pcall(_G._nv_pressable,pillBtn,0.95)end local editor=kit.card({},
+'WidgetEditor','tr',0,58,300,200)editor.ZIndex=30 editor:SetAttribute('NoZoom',
+true)for _,name in{'ResizeCorner','ResizeSide','ResizeTop'}do local zone=editor:
+FindFirstChild(name)if zone then zone:Destroy()end end local editorFrame=editor.
+Parent local editorLayer=editorFrame.ZIndex local top=createInstance('Frame',{
+Parent=editor,Name='Top',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
+new(1,0,0,52),ZIndex=5})local scroll=createInstance('ScrollingFrame',{Parent=
+editor,Name='Pieces',BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5,
+Position=UDim2.fromOffset(0,52),Size=UDim2.new(1,0,1,-60),ScrollBarThickness=0,
+ScrollingDirection=Enum.ScrollingDirection.Y,CanvasSize=UDim2.new()})local foot=
+createInstance('Frame',{Parent=editor,Name='Foot',BackgroundTransparency=1,
+BorderSizePixel=0,AnchorPoint=Vector2.new(0,1),Position=UDim2.fromScale(0,1),
+Size=UDim2.new(1,0,0,64),ZIndex=5,Visible=false})local function centered(parent,
+w,h,iconName,text,ink,size)local tw=textService:GetTextSize(text,size,Enum.Font.
+GothamBold,Vector2.new(400,h)).X local start=math.floor((w-(iconName and 20 or 0
+)-tw)/2)local glyph if iconName then glyph=kit.icon(parent,iconName,14,start,
+math.floor((h-14)/2),ink)glyph.ZIndex=22 end local l=kit.text(parent,text,Enum.
+Font.GothamBold,size,ink,start+(iconName and 20 or 0),0,tw+4,h)l.ZIndex=22
+return l,glyph end local function roundButton(parent,x,y,iconName,fn)local b=kit
+.softButton(parent,x,y,30,30,fn,nil,15)kit.icon(b,iconName,12,9,9,C.TEXT).ZIndex
+=22 return b end local function chip(parent,x,y,w,iconName,text,selected,fn)
+local b=kit.softButton(parent,x,y,w,34,fn,selected and LIGHT or nil,12)centered(
+b,w,34,iconName,text,selected and INK or C.TEXT,12)return b end local function
+primary(parent,x,y,w,text,fn)local b=kit.softButton(parent,x,y,w,40,fn,LIGHT,20)
+return b,centered(b,w,40,nil,text,INK,13)end local function field(parent,x,y,w,h
+,text,placeholder,multiline,maxLen,onChange)local bg=createInstance('Frame',{
+Parent=parent,Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),
+BorderSizePixel=0,ZIndex=22,BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=0.94,ClipsDescendants=true})createInstance('UICorner',{
+Parent=bg,CornerRadius=UDim.new(0,10)})local stroke=createInstance('UIStroke',{
+Parent=bg,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),
+Transparency=0.92})local box=createInstance('TextBox',{Parent=bg,
+BackgroundTransparency=1,BorderSizePixel=0,Font=Enum.Font.GothamMedium,TextSize=
+13,TextColor3=C.TEXT,PlaceholderColor3=PLACEHOLDER,PlaceholderText=placeholder,
+Text=text or'',ClearTextOnFocus=false,MultiLine=multiline,TextWrapped=multiline,
+TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=multiline and Enum.
+TextYAlignment.Top or Enum.TextYAlignment.Center,Position=UDim2.fromOffset(10,
+multiline and 8 or 0),Size=UDim2.new(1,-20,1,multiline and-16 or 0),ZIndex=23})
+box.Focused:Connect(function()tween(stroke,TweenInfo.new(0.15),{Transparency=0.7
+})end)box.FocusLost:Connect(function()tween(stroke,TweenInfo.new(0.15),{
+Transparency=0.92})end)box:GetPropertyChangedSignal('Text'):Connect(function()
+local t=clip(box.Text,maxLen)if t~=box.Text then box.Text=t return end onChange(
+t)end)return box end local function clearView()top:ClearAllChildren()scroll:
+ClearAllChildren()foot:ClearAllChildren()end local function setPanelHeight(
+contentH,footer,instant)local chrome=52+(footer and 64 or 8)local h=math.min(
+chrome+contentH,400)scroll.Size=UDim2.new(1,0,1,-chrome)scroll.CanvasSize=UDim2.
+fromOffset(0,contentH)foot.Visible=footer editor:SetAttribute('RestW',300)editor
+:SetAttribute('RestH',h)if instant then editor.Size=UDim2.fromOffset(300,h)else
+tween(editor,smooth,{Size=UDim2.fromOffset(300,h)})end end panel.isOpen,panel.
+view=false,'list'local draft,openIndex,showAdd,refreshToken=nil,nil,false,nil
+local showStart=false local previews=setmetatable({},{__mode='k'})local listView
+,editView local function copySpec(spec)local pieces={}for _,p in spec.pieces do
+local c={}for k,v in p do c[k]=v end if p.buttons then c.buttons={}for _,b in p.
+buttons do c.buttons[#c.buttons+1]={label=b.label,cmd=b.cmd}end end pieces[#
+pieces+1]=c end return{id=spec.id,slot=spec.slot,pieces=pieces,seen={}}end
+local function newPiece(kind)if kind=='heading'or kind=='text'then return{type=
+kind,text=''}end if kind=='image'then return{type='image',src=''}end if kind==
+'buttons'then return{type='buttons',buttons={{label='',cmd=''}}}end if kind==
+'stat'then return{type='stat',stat='fps'}end return{type='divider'}end
+local function schedule()local token={}refreshToken=token task.delay(0.12,
+function()if refreshToken==token and draft then refresh(draft.id,draft,true)end
+end)end local function refreshNow()refreshToken=nil if draft then refresh(draft.
+id,draft,true)end end local function paintPreview(p)local st=previews[p]if not(
+st and st.ui and st.ui.pic.Parent)then return end st.ui.pic.Image=st.ready and
+st.asset or''st.ui.mark.Visible=not(st.ready and st.asset)st.ui.status.Text=st.
+status or''end local function queuePreview(p)local st=previews[p]or{}previews[p]
+=st local src,d=p.src,draft local token={}st.token=token st.ready=src~=''and src
+==st.loadedSrc st.asset=nil st.status=src==''and''or'Loading...'paintPreview(p)
+if src==''then return end task.delay(0.5,function()if st.token~=token or p.src~=
+src then return end resolveCached(src,function(ok,asset,iw,ih,note)if st.token~=
+token or p.src~=src then return end st.ready,st.asset,st.status=ok,ok and asset
+or nil,note if ok then st.loadedSrc=src p.iw,p.ih=iw,ih if d then d.seen[src]=
+true end if draft==d then refreshNow()end end paintPreview(p)end)end)end
+local function finishDraft()local d=draft draft,openIndex,showAdd,refreshToken=
+nil,nil,false,nil if not d then return nil,{}end local touched=srcsOf(store.
+find(d.id))for src in d.seen do touched[src]=true end for _,p in d.pieces do if
+p.type=='image'and type(p.src)=='string'and p.src~=''then touched[p.src]=true
+end end return d,touched end local function commit()local d,touched=finishDraft(
+)if not d then return end local raw={id=d.id,slot=d.slot,pieces={}}for _,p in d.
+pieces do local st=previews[p]if not(p.type=='image'and st and not st.ready)then
+raw.pieces[#raw.pieces+1]=p end end local spec=WG.sanitize({v=2,list={raw}},
+newId)[1]if spec then spec.slot=d.slot store.update(spec)refresh(d.id,spec,false
+)local m=mounted[d.id]if m then kit.saveCard(m.card)end else store.remove(d.id)
+unmount(d.id,false)end for src in touched do dropImageCache(src)end if pill.
+paintReset then pill.paintReset()end end local function deleteDraft()local d,
+touched=finishDraft()if not d then return end store.remove(d.id)unmount(d.id,
+false)for src in touched do dropImageCache(src)end if pill.paintReset then pill.
+paintReset()end end local function newWidget(pieces)if#store.list>=WG.MAX then
+return end local spec=copySpec({id=newId(),slot=WG.freeSlot(store.list),pieces=
+pieces or{}})spec.seen=nil store.list[#store.list+1]=spec if not mount(spec)then
+table.remove(store.list)return end panel.open('edit',spec.id)end local function
+pieceFields(p,y,summary)local function touch()if summary.Parent then summary.
+Text=WG.summaryOf(p)end schedule()end if p.type=='heading'then field(scroll,12,y
+,276,36,p.text,'Heading',false,40,function(t)p.text=t touch()end)return y+44
+elseif p.type=='text'then field(scroll,12,y,276,96,p.text,'Text',true,400,
+function(t)p.text=t touch()end)return y+104 elseif p.type=='image'then field(
+scroll,12,y,276,36,p.src,'Paste an image link or Roblox id',false,500,function(t
+)p.src=t p.iw,p.ih=nil,nil queuePreview(p)schedule()end)local box=
+createInstance('Frame',{Parent=scroll,Position=UDim2.fromOffset(12,y+44),Size=
+UDim2.fromOffset(276,110),BorderSizePixel=0,ZIndex=22,BackgroundColor3=Color3.
+new(1,1,1),BackgroundTransparency=0.955,ClipsDescendants=true})createInstance(
+'UICorner',{Parent=box,CornerRadius=UDim.new(0,12)})local pic=createInstance(
+'ImageLabel',{Parent=box,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
+fromScale(1,1),ScaleType=Enum.ScaleType.Fit,ZIndex=23})pic:SetAttribute(
+'NvNoTone',true)local mark=kit.icon(box,'image',24,126,43,SUBTLE)mark.ZIndex=23
+local st=previews[p]or{}previews[p]=st st.ui={pic=pic,mark=mark,status=kit.text(
+scroll,'',Enum.Font.GothamMedium,11,SUBTLE,14,y+160,272,14)}if p.src~=''and not
+st.asset then if st.ready then resolveCached(p.src,function(ok,asset,_,_,note)if
+ok then st.asset,st.status=asset,note paintPreview(p)end end)else queuePreview(p
+)end end paintPreview(p)return y+182 elseif p.type=='buttons'then local many=#p.
+buttons>1 for bi,b in p.buttons do field(scroll,12,y,84,34,b.label,'Label',false
+,14,function(t)b.label=t touch()end)field(scroll,102,y,many and 148 or 186,34,b.
+cmd,'Command',false,60,function(t)b.cmd=t touch()end)if many then roundButton(
+scroll,258,y+2,'clear',function()table.remove(p.buttons,bi)refreshNow()editView(
+)end)end y+=42 end if#p.buttons<3 then local add=kit.softButton(scroll,12,y,276,
+32,function()table.insert(p.buttons,{label='',cmd=''})refreshNow()editView()end,
+nil,12)centered(add,276,32,'add','Add button',C.TEXT,12)y+=40 end return y
+elseif p.type=='stat'then for n,s in WG.STATS do local col,row=(n-1)%3,(n-1)//3
+chip(scroll,12+col*94,y+row*40,88,s.icon,s.name,p.stat==s.key,function()if p.
+stat~=s.key then p.stat=s.key refreshNow()editView()end end)end return y+80 end
+return y end listView=function(instant)clearView()kit.text(top,'Widgets',Enum.
+Font.GothamBold,14,C.TEXT,18,16,120,18)kit.text(top,#store.list..' of '..WG.MAX,
+Enum.Font.GothamMedium,12,SUBTLE,130,16,110,18,Enum.TextXAlignment.Right)
+roundButton(top,254,10,'clear',function()panel.close()end)local y=4 if#store.
+list==0 then local e=kit.text(scroll,
+'No widgets yet. Make one and it shows up on Home.',Enum.Font.GothamMedium,12,
+SUBTLE,20,y,260,34)e.TextWrapped=true e.TextYAlignment=Enum.TextYAlignment.Top y
++=40 end for _,spec in store.list do local row=createInstance('TextButton',{
+Parent=scroll,Text='',AutoButtonColor=false,BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(12,y),Size=
+UDim2.fromOffset(276,52),ZIndex=21})row:SetAttribute('NoPress',true)
+createInstance('UICorner',{Parent=row,CornerRadius=UDim.new(0,12)})local first=
+spec.pieces[1]and WG.PIECES[spec.pieces[1].type]local tile=kit.softButton(row,6,
+8,36,36,function()panel.open('edit',spec.id)end,first and first.tint or nil,11)
+tile.ZIndex=22 kit.icon(tile,first and first.icon or'apps',16,10,10,first and
+first.ink or C.TEXT).ZIndex=23 kit.text(row,WG.nameOf(spec),Enum.Font.GothamBold
+,13,C.TEXT,52,9,190,16).ZIndex=22 kit.text(row,WG.outline(spec),Enum.Font.
+GothamMedium,11,SUBTLE,52,27,190,14).ZIndex=22 kit.icon(row,'chevronright',14,
+276-26,19,SUBTLE).ZIndex=22 row.MouseEnter:Connect(function()tween(row,TweenInfo
+.new(0.15),{BackgroundTransparency=0.95})end)row.MouseLeave:Connect(function()
+tween(row,TweenInfo.new(0.15),{BackgroundTransparency=1})end)row.Activated:
+Connect(function()panel.open('edit',spec.id)end)y+=56 end local full=#store.list
+>=WG.MAX local add=kit.softButton(scroll,12,y+4,276,40,function()if#store.list>=
+WG.MAX then return end showStart=not showStart listView()end,nil,20,full)local
+label=centered(add,276,40,showStart and'subtract'or'add',full and'Home is full'
+or'New widget',C.TEXT,13)if full then label.TextTransparency=0.5 end y+=52 if
+showStart and not full then for n,t in WG.TEMPLATES do local col,line=(n-1)%2,(n
+-1)//2 chip(scroll,12+col*140,y+line*40,136,t.icon,t.name,false,function()
+showStart=false newWidget(t.pieces)end)end y+=math.ceil(#WG.TEMPLATES/2)*40 end
+setPanelHeight(y+4,false,instant)end editView=function(instant)local d=draft if
+not d then return end local keep=scroll.CanvasPosition clearView()roundButton(
+top,12,10,'back',function()commit()panel.open('list')end)kit.text(top,
+'Edit widget',Enum.Font.GothamBold,14,C.TEXT,50,16,160,18)if#store.list<WG.MAX
+then roundButton(top,218,10,'copy',function()local id=d.id commit()local saved=
+store.find(id)if saved then newWidget(saved.pieces)else panel.open('list')end
+end)end roundButton(top,254,10,'clear',function()panel.close()end)local y,count=
+4,#d.pieces for i,p in d.pieces do local row=createInstance('TextButton',{Parent
+=scroll,Text='',AutoButtonColor=false,BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=openIndex==i and 0.95 or 1,BorderSizePixel=0,Position=
+UDim2.fromOffset(12,y),Size=UDim2.fromOffset(276,44),ZIndex=21})row:
 SetAttribute('NoPress',true)createInstance('UICorner',{Parent=row,CornerRadius=
-UDim.new(0,12)})local first=spec.pieces[1]and WG.PIECES[spec.pieces[1].type]
-local tile=kit.softButton(row,6,8,36,36,function()panel.open('edit',spec.id)end,
-first and first.tint or nil,11)tile.ZIndex=22 kit.icon(tile,first and first.icon
-or'apps',16,10,10,first and first.ink or C.TEXT).ZIndex=23 kit.text(row,WG.
-nameOf(spec),Enum.Font.GothamBold,13,C.TEXT,52,9,190,16).ZIndex=22 kit.text(row,
-WG.outline(spec),Enum.Font.GothamMedium,11,SUBTLE,52,27,190,14).ZIndex=22 kit.
-icon(row,'chevronright',14,276-26,19,SUBTLE).ZIndex=22 row.MouseEnter:Connect(
-function()tween(row,TweenInfo.new(0.15),{BackgroundTransparency=0.95})end)row.
+UDim.new(0,12)})local tile=kit.softButton(row,6,6,32,32,nil,WG.PIECES[p.type].
+tint,10)tile.ZIndex=22 kit.icon(tile,WG.PIECES[p.type].icon,16,8,8,WG.PIECES[p.
+type].ink).ZIndex=23 local summary=kit.text(row,WG.summaryOf(p),Enum.Font.
+GothamBold,13,C.TEXT,46,0,150,44)summary.ZIndex=22 if i>1 then roundButton(row,
+276-70,7,'chevronup',function()d.pieces[i],d.pieces[i-1]=d.pieces[i-1],d.pieces[
+i]if openIndex==i then openIndex=i-1 elseif openIndex==i-1 then openIndex=i end
+refreshNow()editView()end)end if i<count then roundButton(row,276-36,7,
+'chevrondown',function()d.pieces[i],d.pieces[i+1]=d.pieces[i+1],d.pieces[i]if
+openIndex==i then openIndex=i+1 elseif openIndex==i+1 then openIndex=i end
+refreshNow()editView()end)end if openIndex~=i then row.MouseEnter:Connect(
+function()tween(row,TweenInfo.new(0.15),{BackgroundTransparency=0.97})end)row.
 MouseLeave:Connect(function()tween(row,TweenInfo.new(0.15),{
-BackgroundTransparency=1})end)row.Activated:Connect(function()panel.open('edit',
-spec.id)end)y+=56 end local full=#store.list>=WG.MAX local add=kit.softButton(
-scroll,12,y+4,276,40,function()if#store.list>=WG.MAX then return end showStart=
-not showStart listView()end,nil,20,full)local label=centered(add,276,40,
-showStart and'subtract'or'add',full and'Home is full'or'New widget',C.TEXT,13)if
-full then label.TextTransparency=0.5 end y+=52 if showStart and not full then
-for n,t in WG.TEMPLATES do local col,line=(n-1)%2,(n-1)//2 chip(scroll,12+col*
-140,y+line*40,136,t.icon,t.name,false,function()showStart=false newWidget(t.
-pieces)end)end y+=math.ceil(#WG.TEMPLATES/2)*40 end setPanelHeight(y+4,false,
-instant)end editView=function(instant)local d=draft if not d then return end
-local keep=scroll.CanvasPosition clearView()roundButton(top,12,10,'back',
-function()commit()panel.open('list')end)kit.text(top,'Edit widget',Enum.Font.
-GothamBold,14,C.TEXT,50,16,160,18)if#store.list<WG.MAX then roundButton(top,218,
-10,'copy',function()local id=d.id commit()local saved=store.find(id)if saved
-then newWidget(saved.pieces)else panel.open('list')end end)end roundButton(top,
-254,10,'clear',function()panel.close()end)local y,count=4,#d.pieces for i,p in d
-.pieces do local row=createInstance('TextButton',{Parent=scroll,Text='',
-AutoButtonColor=false,BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=
-openIndex==i and 0.95 or 1,BorderSizePixel=0,Position=UDim2.fromOffset(12,y),
-Size=UDim2.fromOffset(276,44),ZIndex=21})row:SetAttribute('NoPress',true)
-createInstance('UICorner',{Parent=row,CornerRadius=UDim.new(0,12)})local tile=
-kit.softButton(row,6,6,32,32,nil,WG.PIECES[p.type].tint,10)tile.ZIndex=22 kit.
-icon(tile,WG.PIECES[p.type].icon,16,8,8,WG.PIECES[p.type].ink).ZIndex=23 local
-summary=kit.text(row,WG.summaryOf(p),Enum.Font.GothamBold,13,C.TEXT,46,0,150,44)
-summary.ZIndex=22 if i>1 then roundButton(row,276-70,7,'chevronup',function()d.
-pieces[i],d.pieces[i-1]=d.pieces[i-1],d.pieces[i]if openIndex==i then openIndex=
-i-1 elseif openIndex==i-1 then openIndex=i end refreshNow()editView()end)end if
-i<count then roundButton(row,276-36,7,'chevrondown',function()d.pieces[i],d.
-pieces[i+1]=d.pieces[i+1],d.pieces[i]if openIndex==i then openIndex=i+1 elseif
-openIndex==i+1 then openIndex=i end refreshNow()editView()end)end if openIndex~=
-i then row.MouseEnter:Connect(function()tween(row,TweenInfo.new(0.15),{
-BackgroundTransparency=0.97})end)row.MouseLeave:Connect(function()tween(row,
-TweenInfo.new(0.15),{BackgroundTransparency=1})end)end local function toggleOpen
-()openIndex=openIndex~=i and i or nil showAdd=false editView()end row.Activated:
-Connect(toggleOpen)tile.Activated:Connect(toggleOpen)y+=48 if openIndex==i then
-y=pieceFields(p,y,summary)local rm=kit.softButton(scroll,12,y,276,30,function()
-table.remove(d.pieces,i)openIndex=nil refreshNow()editView()end,nil,15)centered(
-rm,276,30,'delete','Remove piece',DANGER,12)y+=38 end end local full=count>=WG.
-MAX_PIECES local addBtn=kit.softButton(scroll,12,y+4,276,36,function()if count>=
-WG.MAX_PIECES then return end showAdd=not showAdd openIndex=nil editView()end,
-nil,18,full)local addLabel=centered(addBtn,276,36,'add',full and'8 pieces max'or
+BackgroundTransparency=1})end)end local function toggleOpen()openIndex=openIndex
+~=i and i or nil showAdd=false editView()end row.Activated:Connect(toggleOpen)
+tile.Activated:Connect(toggleOpen)y+=48 if openIndex==i then y=pieceFields(p,y,
+summary)local rm=kit.softButton(scroll,12,y,276,30,function()table.remove(d.
+pieces,i)openIndex=nil refreshNow()editView()end,nil,15)centered(rm,276,30,
+'delete','Remove piece',DANGER,12)y+=38 end end local full=count>=WG.MAX_PIECES
+local addBtn=kit.softButton(scroll,12,y+4,276,36,function()if count>=WG.
+MAX_PIECES then return end showAdd=not showAdd openIndex=nil editView()end,nil,
+18,full)local addLabel=centered(addBtn,276,36,'add',full and'8 pieces max'or
 'Add piece',C.TEXT,13)if full then addLabel.TextTransparency=0.5 end y+=48 if
 showAdd and not full then for n,kind in WG.PIECE_ORDER do local col,row=(n-1)%3,
 (n-1)//3 chip(scroll,12+col*94,y+row*40,88,WG.PIECES[kind].icon,WG.PIECES[kind].
@@ -9809,53 +9813,54 @@ pnl:SetAttribute('_nvDesignW',w)pnl:SetAttribute('_nvDesignH',h)createInstance(
 'UICorner',{Parent=pnl,CornerRadius=UDim.new(0,14)})local pStroke=
 createInstance('UIStroke',{Parent=pnl,Color=C.STROKE,Thickness=1,Transparency=
 0.45,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})pcall(function()pStroke.
-LineJoinMode=Enum.LineJoinMode.Round end)_G._nv_utilitySurface(pnl)_fixedPanels[
-#_fixedPanels+1]=pnl local pnlUIScale=createInstance('UIScale',{Parent=pnl})
-local function _computePanelScale()if pnl:GetAttribute('_nvPlaceHold')then
-return pnlUIScale.Scale end local forced=pnl:GetAttribute('_nvPlaceScale')if
-type(forced)=='number'and forced>0 then return forced end local vp2=workspace.
-CurrentCamera and workspace.CurrentCamera.ViewportSize local vp2X=tonumber(vp2
-and vp2.X)or 1280 local vp2Y=tonumber(vp2 and vp2.Y)or 720 local globalSc=
-tonumber(_G._getScale and _G._getScale())or 1 if globalSc<=0 then globalSc=1 end
-local SAFE_MARGIN=24 local maxFitScale=math.min((vp2X-SAFE_MARGIN)/math.max(w,
-pnl.Size.X.Offset),(vp2Y-SAFE_MARGIN)/(math.max(h,pnl.Size.Y.Offset)+(tonumber(
-pnl:GetAttribute('_nvDragPadBottom'))or 0)))maxFitScale=math.max(tonumber(
-maxFitScale)or 0.35,0.35)local userZoom=tonumber(pnl:GetAttribute('_nvUserZoom')
-)if userZoom and userZoom>0 then return math.min(userZoom,maxFitScale)end return
-math.min(globalSc,maxFitScale)end pnlUIScale.Scale=_computePanelScale()_G.
-_floatingPanelScales=_G._floatingPanelScales or{}_G._floatingPanelScales[#_G.
-_floatingPanelScales+1]={instance=pnlUIScale,recompute=_computePanelScale}pnl:
-GetPropertyChangedSignal('Visible'):Connect(function()if not pnl.Visible then
-return end if pnl:GetAttribute('_nvPlaceGo')then pnl:SetAttribute('_nvPlaceGo',
-nil)elseif _nvL.placeWindows and not pnl:GetAttribute('_nvDockBack')and not(_G.
-_nv_windows and(_G._nv_windows.placing or _G._nv_windows.restoring or(_G.
-_nv_windows.quiet or 0)>0))and type(_G._nv_askPlaceWindow)=='function'then pnl.
-Visible=false _G._nv_askPlaceWindow(pnl,function(rect)if not pnl.Parent or pnl.
-Visible then return end if not _G._nvPlaceRects then _G._nvPlaceRects=
-setmetatable({},{__mode='k'})end _G._nvPlaceRects[pnl]=rect pnl:SetAttribute(
-'_nvPlaceGo',true)pnl.Visible=true end)return end local placed=_G._nvPlaceRects
-and _G._nvPlaceRects[pnl]if placed then _G._nvPlaceRects[pnl]=nil end pnl:
-SetAttribute('_nvClosing',nil)if _G._nv_toneNow then pcall(_G._nv_toneNow,pnl)
-end pnl:SetAttribute('_nvCloseTok',(tonumber(pnl:GetAttribute('_nvCloseTok'))or
-0)+1)if _G._nv_frameFadeOf and _G._nv_frameFadeOf(pnl)>0.001 and _G.
-_nv_frameFade then _G._nv_frameFade(pnl,0)end local closeAx=pnl:GetAttribute(
-'_nvCloseAx')if typeof(closeAx)=='number'then pnl.AnchorPoint=Vector2.new(
-closeAx,tonumber(pnl:GetAttribute('_nvCloseAy'))or 0.5)pnl:SetAttribute(
-'_nvCloseAx',nil)pnl:SetAttribute('_nvCloseAy',nil)end local rest=
-_nvFloatCloseRest[pnl]if rest then pnl.Position=rest tween(pnl,TweenInfo.new(0),
-{Position=rest})_nvFloatCloseRest[pnl]=nil end pnl.BackgroundTransparency=1 if
-placed then pnl:SetAttribute('_nvPlaceScale',placed.scale)else pnl:SetAttribute(
-'_nvPlaceScale',nil)if pnl:GetAttribute('_nvStretched')then local dw=tonumber(
-pnl:GetAttribute('_nvDesignW'))local dh=tonumber(pnl:GetAttribute('_nvDesignH'))
-if dw and dh then pnl.Size=UDim2.fromOffset(dw,dh)end pnl:SetAttribute(
-'_nvStretched',nil)end end local targetScale=tonumber(_computePanelScale())or 1
-if targetScale<=0 then targetScale=1 end local docked=pnl:GetAttribute(
-'_nvDockBack')pnl:SetAttribute('_nvDockBack',nil)if not placed then tween(
-pnlUIScale,TweenInfo.new(0),{Scale=targetScale})if not docked and type(_G.
-_nv_placeFloatingPanel)=='function'then pcall(_G._nv_placeFloatingPanel,pnl)end
-end if docked and _G._nv_tabDock then _G._nv_tabDock.applySpot(pnl,targetScale)
-end local sh=pnl:FindFirstChild('DarkGlow')if sh then pcall(function()sh.
-Transparency=_G._nv_glowT(sh,0.45)end)end local surface=pnl:FindFirstChild(
+LineJoinMode=Enum.LineJoinMode.Round end)_G._nv_utilitySurface(pnl)if _G._nv_fx
+then pcall(_G._nv_fx.attach,pnl,28,{waves=false,line=false,strength=0.8,z=154})
+end _fixedPanels[#_fixedPanels+1]=pnl local pnlUIScale=createInstance('UIScale',
+{Parent=pnl})local function _computePanelScale()if pnl:GetAttribute(
+'_nvPlaceHold')then return pnlUIScale.Scale end local forced=pnl:GetAttribute(
+'_nvPlaceScale')if type(forced)=='number'and forced>0 then return forced end
+local vp2=workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize local
+vp2X=tonumber(vp2 and vp2.X)or 1280 local vp2Y=tonumber(vp2 and vp2.Y)or 720
+local globalSc=tonumber(_G._getScale and _G._getScale())or 1 if globalSc<=0 then
+globalSc=1 end local SAFE_MARGIN=24 local maxFitScale=math.min((vp2X-SAFE_MARGIN
+)/math.max(w,pnl.Size.X.Offset),(vp2Y-SAFE_MARGIN)/(math.max(h,pnl.Size.Y.Offset
+)+(tonumber(pnl:GetAttribute('_nvDragPadBottom'))or 0)))maxFitScale=math.max(
+tonumber(maxFitScale)or 0.35,0.35)local userZoom=tonumber(pnl:GetAttribute(
+'_nvUserZoom'))if userZoom and userZoom>0 then return math.min(userZoom,
+maxFitScale)end return math.min(globalSc,maxFitScale)end pnlUIScale.Scale=
+_computePanelScale()_G._floatingPanelScales=_G._floatingPanelScales or{}_G.
+_floatingPanelScales[#_G._floatingPanelScales+1]={instance=pnlUIScale,recompute=
+_computePanelScale}pnl:GetPropertyChangedSignal('Visible'):Connect(function()if
+not pnl.Visible then return end if pnl:GetAttribute('_nvPlaceGo')then pnl:
+SetAttribute('_nvPlaceGo',nil)elseif _nvL.placeWindows and not pnl:GetAttribute(
+'_nvDockBack')and not(_G._nv_windows and(_G._nv_windows.placing or _G.
+_nv_windows.restoring or(_G._nv_windows.quiet or 0)>0))and type(_G.
+_nv_askPlaceWindow)=='function'then pnl.Visible=false _G._nv_askPlaceWindow(pnl,
+function(rect)if not pnl.Parent or pnl.Visible then return end if not _G.
+_nvPlaceRects then _G._nvPlaceRects=setmetatable({},{__mode='k'})end _G.
+_nvPlaceRects[pnl]=rect pnl:SetAttribute('_nvPlaceGo',true)pnl.Visible=true end)
+return end local placed=_G._nvPlaceRects and _G._nvPlaceRects[pnl]if placed then
+_G._nvPlaceRects[pnl]=nil end pnl:SetAttribute('_nvClosing',nil)if _G.
+_nv_toneNow then pcall(_G._nv_toneNow,pnl)end pnl:SetAttribute('_nvCloseTok',(
+tonumber(pnl:GetAttribute('_nvCloseTok'))or 0)+1)if _G._nv_frameFadeOf and _G.
+_nv_frameFadeOf(pnl)>0.001 and _G._nv_frameFade then _G._nv_frameFade(pnl,0)end
+local closeAx=pnl:GetAttribute('_nvCloseAx')if typeof(closeAx)=='number'then pnl
+.AnchorPoint=Vector2.new(closeAx,tonumber(pnl:GetAttribute('_nvCloseAy'))or 0.5)
+pnl:SetAttribute('_nvCloseAx',nil)pnl:SetAttribute('_nvCloseAy',nil)end local
+rest=_nvFloatCloseRest[pnl]if rest then pnl.Position=rest tween(pnl,TweenInfo.
+new(0),{Position=rest})_nvFloatCloseRest[pnl]=nil end pnl.BackgroundTransparency
+=1 if placed then pnl:SetAttribute('_nvPlaceScale',placed.scale)else pnl:
+SetAttribute('_nvPlaceScale',nil)if pnl:GetAttribute('_nvStretched')then local
+dw=tonumber(pnl:GetAttribute('_nvDesignW'))local dh=tonumber(pnl:GetAttribute(
+'_nvDesignH'))if dw and dh then pnl.Size=UDim2.fromOffset(dw,dh)end pnl:
+SetAttribute('_nvStretched',nil)end end local targetScale=tonumber(
+_computePanelScale())or 1 if targetScale<=0 then targetScale=1 end local docked=
+pnl:GetAttribute('_nvDockBack')pnl:SetAttribute('_nvDockBack',nil)if not placed
+then tween(pnlUIScale,TweenInfo.new(0),{Scale=targetScale})if not docked and
+type(_G._nv_placeFloatingPanel)=='function'then pcall(_G._nv_placeFloatingPanel,
+pnl)end end if docked and _G._nv_tabDock then _G._nv_tabDock.applySpot(pnl,
+targetScale)end local sh=pnl:FindFirstChild('DarkGlow')if sh then pcall(function
+()sh.Transparency=_G._nv_glowT(sh,0.45)end)end local surface=pnl:FindFirstChild(
 'UtilitySurface')if surface then surface.Visible=true end local edge=pnl:
 FindFirstChildOfClass('UIStroke')or(surface and surface:FindFirstChildOfClass(
 'UIStroke'))if edge then edge.Enabled=true end if placed and type(_G.
@@ -31231,21 +31236,18 @@ applyPalette(v)end end},{cat='Appearance',group='Effects',kind='slider',label=
 function(v)return v..'%'end,get=function()return math.floor(_G._nv_fx.get().
 intensity*100+0.5)end,live=function(v)_G._nv_fx.setIntensity(v,true)end,set=
 function(v)_G._nv_fx.setIntensity(v)end},{cat='Appearance',group='Effects',kind=
-'text',label='Effect color 1',desc='Hex color for the first effect color',keys=
-'effects color hex visual vfx',boxW=96,placeholder='#9A70FF',get=function()
-return _G._nv_fx.get().hex[1]end,set=function(val)local h=_G._nv_fx.get().hex if
-not _G._nv_fx.setColors(val,h[2],h[3])and _nvL.notify then _nvL.notify('Effects'
-,'Invalid color. Use #RRGGBB.')end end},{cat='Appearance',group='Effects',kind=
-'text',label='Effect color 2',desc='Hex color for the second effect color',keys=
-'effects color hex visual vfx',boxW=96,placeholder='#54C6FF',get=function()
-return _G._nv_fx.get().hex[2]end,set=function(val)local h=_G._nv_fx.get().hex if
-not _G._nv_fx.setColors(h[1],val,h[3])and _nvL.notify then _nvL.notify('Effects'
-,'Invalid color. Use #RRGGBB.')end end},{cat='Appearance',group='Effects',kind=
-'text',label='Effect color 3',desc='Hex color for the third effect color',keys=
-'effects color hex visual vfx',boxW=96,placeholder='#FF6CBE',get=function()
-return _G._nv_fx.get().hex[3]end,set=function(val)local h=_G._nv_fx.get().hex if
-not _G._nv_fx.setColors(h[1],h[2],val)and _nvL.notify then _nvL.notify('Effects'
-,'Invalid color. Use #RRGGBB.')end end},{cat='Updates',group='Updates',kind=
+'fxColor',slot=1,label='Effect color 1',desc='Pick a color box',keys=
+'effects color hex visual vfx',get=function()return _G._nv_fx.get().hex[1]end,
+set=function(val)if type(val)=='table'then local h=_G._nv_fx.get().hex _G._nv_fx
+.setColors(val.hex,h[2],h[3])end end},{cat='Appearance',group='Effects',kind=
+'fxColor',slot=2,label='Effect color 2',desc='Pick a color box',keys=
+'effects color hex visual vfx',get=function()return _G._nv_fx.get().hex[2]end,
+set=function(val)if type(val)=='table'then local h=_G._nv_fx.get().hex _G._nv_fx
+.setColors(h[1],val.hex,h[3])end end},{cat='Appearance',group='Effects',kind=
+'fxColor',slot=3,label='Effect color 3',desc='Pick a color box',keys=
+'effects color hex visual vfx',get=function()return _G._nv_fx.get().hex[3]end,
+set=function(val)if type(val)=='table'then local h=_G._nv_fx.get().hex _G._nv_fx
+.setColors(h[1],h[2],val.hex)end end},{cat='Updates',group='Updates',kind=
 'button',label="What's new",desc='See what changed in each Yunk update',keys=
 'updates update log changelog whats new patch notes version',button='Open',run=
 function()if _G._nv_updates then _G._nv_updates.open()end end},{cat='Appearance'
@@ -31755,84 +31757,110 @@ FindFirstChildOfClass('UIGradient')paintAll[#paintAll+1]=function()local on=spec
 Enabled=not on end l.TextColor3=on and INK or C.TEXT end b.Activated:Connect(
 function()if spec.get()~=opt[1]then commit(spec,opt[1])end end)cx+=w+6 end build
 .live(row,function()for _,p in paintAll do p()end end)for _,p in paintAll do p()
-end return h end function kinds.text(parent,spec,x,y,W,compact)if spec.wide and
-not compact then local row=build.row(parent,spec,x,y,W,92,W-28,false)build.
-field(row,spec,14,50,W-28)return 92 end local h=compact and COMPACT_H or ROW_H
-local words=math.max(textService:GetTextSize(tr(spec.label),13,Enum.Font.
-GothamBold,Vector2.new(1e4,1e4)).X,compact and 0 or textService:GetTextSize(tr(
-spec.desc or''),11,Enum.Font.GothamMedium,Vector2.new(1e4,1e4)).X)local w=math.
-clamp(W-42-math.ceil(words),92,spec.boxW or 128)local lw=build.labelW(W-12-w)h=
-build.height(spec,lw,compact)local row=build.row(parent,spec,x,y,W,h,lw,false,
-compact,true)build.field(row,spec,W-12-w,(h-30)/2,w)return h end function kinds.
-prefix(parent,spec,x,y,W,compact)local lw=build.labelW(W-104)local h=build.
-height(spec,lw,compact)local row=build.row(parent,spec,x,y,W,h,lw,true,compact,
-true)local pill=build.tile(row,W-12-92,(h-28)/2,92,28,14)pill.ZIndex=22 local g=
-pill:FindFirstChildOfClass('UIGradient')local label=kit.text(pill,tostring(spec.
-get()or''),Enum.Font.GothamBold,13,C.TEXT,0,0,92,28,Enum.TextXAlignment.Center)
-label.ZIndex=23 local catcher=createInstance('TextBox',{Parent=row,Name=
-'PrefixCatcher',Text='',BackgroundTransparency=1,TextTransparency=1,
-BorderSizePixel=0,Size=UDim2.fromOffset(1,1),ClearTextOnFocus=true,ZIndex=1})
-local listening=false local function look()g.Enabled=not listening pill.
-BackgroundColor3=listening and WHITE or Color3.new(1,1,1)label.TextColor3=
-listening and INK or C.TEXT label.Text=listening and'Press a key'or tostring(
-spec.get()or'')end local function finish(value)if not listening then return end
-listening=false task.defer(function()_nvL.keybindListening=false end)if value
-then commit(spec,value)end pcall(look)end catcher:GetPropertyChangedSignal(
-'Text'):Connect(function()if not listening then return end local first=string.
-match((string.gsub(catcher.Text,'%s','')),utf8.charpattern)if not first then
-return end finish(first)catcher:ReleaseFocus()end)catcher.FocusLost:Connect(
-function()finish(nil)end)row.Activated:Connect(function()if _nvL.
-keybindListening then return end _nvL.keybindListening=true listening=true look(
-)catcher.Text=''catcher:CaptureFocus()end)build.live(row,look)return h end
-function kinds.theme(parent,spec,x,y,W)if type(_G._nv_themeSwatches)~='function'
-then return ROW_H end local custom=_G._nv_themeName=='Custom'and type(_G.
-_nv_themePicker)=='function'local row=build.row(parent,spec,x,y,W,94,W-28,false,
-false)local chips,refresh=_G._nv_themeSwatches(row,{x=14,y=50,size=30,gap=6,z=22
-,labelSize=11,maxWidth=W-28,onPick=function(name)if(name=='Custom')~=custom and
-build.rerender then task.defer(build.rerender)end end})build.live(row,refresh)
-local chipsH=chips and chips.Size.Y.Offset or 30 local h=50+chipsH+14 if custom
-then local _,sync=_G._nv_themePicker(row,{x=14,y=50+chipsH+12,w=W-28,line=28,
-rowH=30,labelW=70,z=22,onChange=refresh})build.live(row,sync)h=h+102 end row.
-Size=UDim2.new(row.Size.X.Scale,row.Size.X.Offset,0,h)return h end
-local function layoutsMissing(parent,spec,x,y,W)local row=build.row(parent,spec,
-x,y,W,ROW_H,W-28,false,true)for _,k in row:GetChildren()do if k:IsA('TextLabel')
-then k:Destroy()end end kit.text(row,'Layouts are unavailable',Enum.Font.
-GothamMedium,12,SUBTLE,14,0,W-28,ROW_H).ZIndex=22 return ROW_H end
-local function rerenderSoon()if build.rerender then task.defer(build.rerender)
-end end local function pillButton(row,x,y,w,text,onClick)local tile=build.tile(
-row,x,y,w,28,14)tile.ZIndex=22 local label=kit.text(tile,text,Enum.Font.
-GothamBold,12,C.TEXT,0,0,w,28,Enum.TextXAlignment.Center)label.ZIndex=23 local
-hit=createInstance('TextButton',{Parent=tile,Text='',AutoButtonColor=false,
-BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=24})
-hit.Activated:Connect(onClick)return label,tile end local function iconButton(
-row,x,y,name,lit,onClick)local tile=build.tile(row,x,y,28,28,14)tile.ZIndex=22
-kit.icon(tile,name,14,7,7,lit and C.TEXT or SUBTLE).ZIndex=23 local hit=
-createInstance('TextButton',{Parent=tile,Text='',AutoButtonColor=false,
-BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=24})
-hit.Activated:Connect(onClick)return tile end function kinds.tabs(parent,spec,x,
-y,W)local api=_G._nv_tabs if not api then return ROW_H end local order,hidden,
-start=api.state()local h=76+#order*34 local row=build.row(parent,spec,x,y,W,h,W-
-28,false,false,true)for n,idx in order do local ry=66+(n-1)*34 local off=hidden[
-idx]==true kit.text(row,api.name(idx),Enum.Font.GothamBold,12,off and SUBTLE or
-C.TEXT,14,ry,W-170,28).ZIndex=22 local bx=W-42 iconButton(row,bx,ry,'pin',start
-==idx,function()api.start(idx)end)bx-=32 if idx~=6 then iconButton(row,bx,ry,off
-and'eyeoff'or'eye',not off,function()api.hide(idx,not off)end)end bx-=32
-iconButton(row,bx,ry,'arrowdown',n<#order,function()api.move(idx,1)end)bx-=32
-iconButton(row,bx,ry,'arrowup',n>1,function()api.move(idx,-1)end)end return h
-end local panelTab=1 function kinds.panels(parent,spec,x,y,W)local tabs,api=_G.
-_nv_tabs,_G._nv_panels if not(tabs and api)then return ROW_H end local list=api.
-list(panelTab)local h=110+math.max(#list,1)*34 local row=build.row(parent,spec,x
-,y,W,h,W-28,false,false,true)local function step(by)local idx=panelTab repeat
-idx=(idx-1+by)%7+1 until idx~=6 panelTab=idx rerenderSoon()end iconButton(row,14
-,66,'back',true,function()step(-1)end)iconButton(row,W-42,66,'chevronright',true
-,function()step(1)end)kit.text(row,tabs.name(panelTab),Enum.Font.GothamBold,13,C
-.TEXT,46,66,W-92,28,Enum.TextXAlignment.Center).ZIndex=22 if#list==0 then kit.
-text(row,'This tab has no panels to hide',Enum.Font.GothamMedium,12,SUBTLE,14,
-100,W-28,28).ZIndex=22 end for n,p in list do local ry=100+(n-1)*34 local label=
-(string.gsub(p.name,'(%l)(%u)','%1 %2'))kit.text(row,label,Enum.Font.GothamBold,
-12,p.hidden and SUBTLE or C.TEXT,14,ry,W-70,28).ZIndex=22 iconButton(row,W-42,ry
-,p.hidden and'eyeoff'or'eye',not p.hidden,function()api.hide(panelTab,p.name,not
-p.hidden)end)end return h end function kinds.layoutSave(parent,spec,x,y,W)local
+end return h end function kinds.fxColor(parent,spec,x,y,W,compact)local SWATCHES
+={'#9A70FF','#7C4DFF','#54C6FF','#22D3EE','#2DD4BF','#39D98A','#A3E635',
+'#FFE066','#FFB020','#FF8A3D','#FF5A3D','#FF3D6E','#FF6CBE','#E879F9','#F472B6',
+'#FFFFFF','#C7C7D1','#8A8A96'}local function hexColor(hex)local h=tostring(hex):
+gsub('#','')return Color3.fromRGB(tonumber(h:sub(1,2),16)or 255,tonumber(h:sub(3
+,4),16)or 255,tonumber(h:sub(5,6),16)or 255)end local cell,gap=26,8 local cols=
+math.max(4,math.floor((W-28+gap)/(cell+gap)))local rows=math.ceil(#SWATCHES/cols
+)local top=(spec.desc and spec.desc~='')and 46 or 38 local h=top+rows*(cell+4)+2
+local row=build.row(parent,spec,x,y,W,h,W-28,false,false)local paintAll={}for i,
+hex in ipairs(SWATCHES)do local rr=math.floor((i-1)/cols)local cc=(i-1)%cols
+local sw=createInstance('TextButton',{Parent=row,Name='ColorBox',Text='',
+AutoButtonColor=false,BackgroundColor3=hexColor(hex),BorderSizePixel=0,Position=
+UDim2.fromOffset(14+cc*(cell+gap),top+rr*(cell+4)),Size=UDim2.fromOffset(cell,
+cell),ZIndex=22})createInstance('UICorner',{Parent=sw,CornerRadius=UDim.new(0,8)
+})local stroke=createInstance('UIStroke',{Parent=sw,ApplyStrokeMode=Enum.
+ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Thickness=2,Transparency=0.85})
+pcall(function()stroke.BorderStrokePosition=Enum.BorderStrokePosition.Inner end)
+local scale=createInstance('UIScale',{Parent=sw,Scale=1})sw.MouseEnter:Connect(
+function()tween(scale,TweenInfo.new(0.12),{Scale=1.12})end)sw.MouseLeave:
+Connect(function()tween(scale,TweenInfo.new(0.15),{Scale=1})end)local function
+paint()local cur=tostring(spec.get and spec.get()or''):upper()local on=cur==hex:
+upper()stroke.Transparency=on and 0.02 or 0.85 sw.BackgroundTransparency=on and
+0 or 0.05 end sw.Activated:Connect(function()if spec.get and spec.get()~=hex and
+spec.set then commit(spec,{index=spec.slot,hex=hex})end end)paintAll[#paintAll+1
+]=paint end build.live(row,function()for _,p in paintAll do p()end end)for _,p
+in paintAll do p()end return h end function kinds.text(parent,spec,x,y,W,compact
+)if spec.wide and not compact then local row=build.row(parent,spec,x,y,W,92,W-28
+,false)build.field(row,spec,14,50,W-28)return 92 end local h=compact and
+COMPACT_H or ROW_H local words=math.max(textService:GetTextSize(tr(spec.label),
+13,Enum.Font.GothamBold,Vector2.new(1e4,1e4)).X,compact and 0 or textService:
+GetTextSize(tr(spec.desc or''),11,Enum.Font.GothamMedium,Vector2.new(1e4,1e4)).X
+)local w=math.clamp(W-42-math.ceil(words),92,spec.boxW or 128)local lw=build.
+labelW(W-12-w)h=build.height(spec,lw,compact)local row=build.row(parent,spec,x,y
+,W,h,lw,false,compact,true)build.field(row,spec,W-12-w,(h-30)/2,w)return h end
+function kinds.prefix(parent,spec,x,y,W,compact)local lw=build.labelW(W-104)
+local h=build.height(spec,lw,compact)local row=build.row(parent,spec,x,y,W,h,lw,
+true,compact,true)local pill=build.tile(row,W-12-92,(h-28)/2,92,28,14)pill.
+ZIndex=22 local g=pill:FindFirstChildOfClass('UIGradient')local label=kit.text(
+pill,tostring(spec.get()or''),Enum.Font.GothamBold,13,C.TEXT,0,0,92,28,Enum.
+TextXAlignment.Center)label.ZIndex=23 local catcher=createInstance('TextBox',{
+Parent=row,Name='PrefixCatcher',Text='',BackgroundTransparency=1,
+TextTransparency=1,BorderSizePixel=0,Size=UDim2.fromOffset(1,1),ClearTextOnFocus
+=true,ZIndex=1})local listening=false local function look()g.Enabled=not
+listening pill.BackgroundColor3=listening and WHITE or Color3.new(1,1,1)label.
+TextColor3=listening and INK or C.TEXT label.Text=listening and'Press a key'or
+tostring(spec.get()or'')end local function finish(value)if not listening then
+return end listening=false task.defer(function()_nvL.keybindListening=false end)
+if value then commit(spec,value)end pcall(look)end catcher:
+GetPropertyChangedSignal('Text'):Connect(function()if not listening then return
+end local first=string.match((string.gsub(catcher.Text,'%s','')),utf8.
+charpattern)if not first then return end finish(first)catcher:ReleaseFocus()end)
+catcher.FocusLost:Connect(function()finish(nil)end)row.Activated:Connect(
+function()if _nvL.keybindListening then return end _nvL.keybindListening=true
+listening=true look()catcher.Text=''catcher:CaptureFocus()end)build.live(row,
+look)return h end function kinds.theme(parent,spec,x,y,W)if type(_G.
+_nv_themeSwatches)~='function'then return ROW_H end local custom=_G.
+_nv_themeName=='Custom'and type(_G._nv_themePicker)=='function'local row=build.
+row(parent,spec,x,y,W,94,W-28,false,false)local chips,refresh=_G.
+_nv_themeSwatches(row,{x=14,y=50,size=30,gap=6,z=22,labelSize=11,maxWidth=W-28,
+onPick=function(name)if(name=='Custom')~=custom and build.rerender then task.
+defer(build.rerender)end end})build.live(row,refresh)local chipsH=chips and
+chips.Size.Y.Offset or 30 local h=50+chipsH+14 if custom then local _,sync=_G.
+_nv_themePicker(row,{x=14,y=50+chipsH+12,w=W-28,line=28,rowH=30,labelW=70,z=22,
+onChange=refresh})build.live(row,sync)h=h+102 end row.Size=UDim2.new(row.Size.X.
+Scale,row.Size.X.Offset,0,h)return h end local function layoutsMissing(parent,
+spec,x,y,W)local row=build.row(parent,spec,x,y,W,ROW_H,W-28,false,true)for _,k
+in row:GetChildren()do if k:IsA('TextLabel')then k:Destroy()end end kit.text(row
+,'Layouts are unavailable',Enum.Font.GothamMedium,12,SUBTLE,14,0,W-28,ROW_H).
+ZIndex=22 return ROW_H end local function rerenderSoon()if build.rerender then
+task.defer(build.rerender)end end local function pillButton(row,x,y,w,text,
+onClick)local tile=build.tile(row,x,y,w,28,14)tile.ZIndex=22 local label=kit.
+text(tile,text,Enum.Font.GothamBold,12,C.TEXT,0,0,w,28,Enum.TextXAlignment.
+Center)label.ZIndex=23 local hit=createInstance('TextButton',{Parent=tile,Text=
+'',AutoButtonColor=false,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
+fromScale(1,1),ZIndex=24})hit.Activated:Connect(onClick)return label,tile end
+local function iconButton(row,x,y,name,lit,onClick)local tile=build.tile(row,x,y
+,28,28,14)tile.ZIndex=22 kit.icon(tile,name,14,7,7,lit and C.TEXT or SUBTLE).
+ZIndex=23 local hit=createInstance('TextButton',{Parent=tile,Text='',
+AutoButtonColor=false,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.
+fromScale(1,1),ZIndex=24})hit.Activated:Connect(onClick)return tile end function
+kinds.tabs(parent,spec,x,y,W)local api=_G._nv_tabs if not api then return ROW_H
+end local order,hidden,start=api.state()local h=76+#order*34 local row=build.
+row(parent,spec,x,y,W,h,W-28,false,false,true)for n,idx in order do local ry=66+
+(n-1)*34 local off=hidden[idx]==true kit.text(row,api.name(idx),Enum.Font.
+GothamBold,12,off and SUBTLE or C.TEXT,14,ry,W-170,28).ZIndex=22 local bx=W-42
+iconButton(row,bx,ry,'pin',start==idx,function()api.start(idx)end)bx-=32 if idx
+~=6 then iconButton(row,bx,ry,off and'eyeoff'or'eye',not off,function()api.hide(
+idx,not off)end)end bx-=32 iconButton(row,bx,ry,'arrowdown',n<#order,function()
+api.move(idx,1)end)bx-=32 iconButton(row,bx,ry,'arrowup',n>1,function()api.move(
+idx,-1)end)end return h end local panelTab=1 function kinds.panels(parent,spec,x
+,y,W)local tabs,api=_G._nv_tabs,_G._nv_panels if not(tabs and api)then return
+ROW_H end local list=api.list(panelTab)local h=110+math.max(#list,1)*34 local
+row=build.row(parent,spec,x,y,W,h,W-28,false,false,true)local function step(by)
+local idx=panelTab repeat idx=(idx-1+by)%7+1 until idx~=6 panelTab=idx
+rerenderSoon()end iconButton(row,14,66,'back',true,function()step(-1)end)
+iconButton(row,W-42,66,'chevronright',true,function()step(1)end)kit.text(row,
+tabs.name(panelTab),Enum.Font.GothamBold,13,C.TEXT,46,66,W-92,28,Enum.
+TextXAlignment.Center).ZIndex=22 if#list==0 then kit.text(row,
+'This tab has no panels to hide',Enum.Font.GothamMedium,12,SUBTLE,14,100,W-28,28
+).ZIndex=22 end for n,p in list do local ry=100+(n-1)*34 local label=(string.
+gsub(p.name,'(%l)(%u)','%1 %2'))kit.text(row,label,Enum.Font.GothamBold,12,p.
+hidden and SUBTLE or C.TEXT,14,ry,W-70,28).ZIndex=22 iconButton(row,W-42,ry,p.
+hidden and'eyeoff'or'eye',not p.hidden,function()api.hide(panelTab,p.name,not p.
+hidden)end)end return h end function kinds.layoutSave(parent,spec,x,y,W)local
 api=spec.api and spec.api()or _G._nv_layouts if not api then return
 layoutsMissing(parent,spec,x,y,W)end local row=createInstance('Frame',{Parent=
 parent,Name=spec.label,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2
