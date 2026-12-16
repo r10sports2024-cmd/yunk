@@ -2402,60 +2402,79 @@ ZIndex=3,Active=false})createInstance('UICorner',{Parent=aura,CornerRadius=UDim.
 new(0,radius)})createInstance('UIGradient',{Parent=aura,Rotation=90,Color=
 ColorSequence.new(ca,cb),Transparency=NumberSequence.new({NumberSequenceKeypoint
 .new(0,0.86),NumberSequenceKeypoint.new(0.42,0.96),NumberSequenceKeypoint.new(1,
-1)})})local sheen=createInstance('Frame',{Parent=card,Name='CardSheen',Size=
-UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0
-,BorderSizePixel=0,ZIndex=3,Active=false})createInstance('UICorner',{Parent=
-sheen,CornerRadius=UDim.new(0,radius)})local sheenGrad=createInstance(
-'UIGradient',{Parent=sheen,Rotation=35,Offset=Vector2.new(-0.75,0),Color=
-ColorSequence.new(Color3.new(1,1,1)),Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.36,1),
-NumberSequenceKeypoint.new(0.47,0.91),NumberSequenceKeypoint.new(0.53,0.91),
-NumberSequenceKeypoint.new(0.64,1),NumberSequenceKeypoint.new(1,1)})})local
-sheenTw=tweenService:Create(sheenGrad,TweenInfo.new(5+(counter%4)*0.7,Enum.
-EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Offset=Vector2.new(0.75,0)
-})pcall(function()sheenTw:Play()end)tweens[#tweens+1]=sheenTw local edge=
+1)})})local waveMask=createInstance('Frame',{Parent=card,Name='CardWaves',Size=
+UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants
+=true,ZIndex=3,Active=false})createInstance('UICorner',{Parent=waveMask,
+CornerRadius=UDim.new(0,radius)})local function waveBand(colorA,colorB,colorC,
+yFrac,heightScale,rotation,duration,peakAlpha)local band=createInstance('Frame',
+{Parent=waveMask,Name='CardWave',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2
+.fromScale(0.5,yFrac),Size=UDim2.new(1.55,0,heightScale,0),BackgroundColor3=
+Color3.new(1,1,1),BackgroundTransparency=0,BorderSizePixel=0,Rotation=rotation,
+ZIndex=3,Active=false})local grad=createInstance('UIGradient',{Parent=band,
+Rotation=0,Offset=Vector2.new(-0.3,0),Color=ColorSequence.new({
+ColorSequenceKeypoint.new(0,colorA),ColorSequenceKeypoint.new(0.5,colorB),
+ColorSequenceKeypoint.new(1,colorC)}),Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.2,0.82),
+NumberSequenceKeypoint.new(0.5,peakAlpha),NumberSequenceKeypoint.new(0.8,0.82),
+NumberSequenceKeypoint.new(1,1)})})local tw=tweenService:Create(grad,TweenInfo.
+new(duration,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Offset=
+Vector2.new(0.3,0)})pcall(function()tw:Play()end)tweens[#tweens+1]=tw local
+moveTw=tweenService:Create(band,TweenInfo.new(duration*1.2,Enum.EasingStyle.Sine
+,Enum.EasingDirection.InOut,-1,true),{Rotation=rotation+9,Position=UDim2.
+fromScale(0.5,yFrac-0.06)})pcall(function()moveTw:Play()end)tweens[#tweens+1]=
+moveTw return band end local cardH=tonumber(card.Size.Y.Offset)or 0 if cardH>=80
+then waveBand(ca,cb,cc,0.9,0.62,-10,8.5+(counter%3),0.62)waveBand(cb,cc,ca,1.04,
+0.42,9,10+(counter%4),0.72)end local sheen=createInstance('Frame',{Parent=card,
+Name='CardSheen',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=0,BorderSizePixel=0,ZIndex=3,Active=false})
+createInstance('UICorner',{Parent=sheen,CornerRadius=UDim.new(0,radius)})local
+sheenGrad=createInstance('UIGradient',{Parent=sheen,Rotation=35,Offset=Vector2.
+new(-0.75,0),Color=ColorSequence.new(Color3.new(1,1,1)),Transparency=
+NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(
+0.36,1),NumberSequenceKeypoint.new(0.47,0.91),NumberSequenceKeypoint.new(0.53,
+0.91),NumberSequenceKeypoint.new(0.64,1),NumberSequenceKeypoint.new(1,1)})})
+local sheenTw=tweenService:Create(sheenGrad,TweenInfo.new(5+(counter%4)*0.7,Enum
+.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Offset=Vector2.new(0.75,0
+)})pcall(function()sheenTw:Play()end)tweens[#tweens+1]=sheenTw local edge=
 createInstance('Frame',{Parent=card,Name='CardEdge',Size=UDim2.fromScale(1,1),
 BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3,Active=false})
 createInstance('UICorner',{Parent=edge,CornerRadius=UDim.new(0,radius)})local
 stroke=createInstance('UIStroke',{Parent=edge,ApplyStrokeMode=Enum.
-ApplyStrokeMode.Border,Thickness=1.2,Color=Color3.new(1,1,1),Transparency=0})
+ApplyStrokeMode.Border,Thickness=1.35,Color=Color3.new(1,1,1),Transparency=0})
 pcall(function()stroke.BorderStrokePosition=Enum.BorderStrokePosition.Inner end)
 local edgeGrad=createInstance('UIGradient',{Parent=stroke,Rotation=0,Color=
 ColorSequence.new({ColorSequenceKeypoint.new(0,ca),ColorSequenceKeypoint.new(
 0.33,cb),ColorSequenceKeypoint.new(0.66,cc),ColorSequenceKeypoint.new(1,ca)}),
-Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.5),
-NumberSequenceKeypoint.new(0.5,0.22),NumberSequenceKeypoint.new(1,0.5)})})local
+Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.42),
+NumberSequenceKeypoint.new(0.5,0.14),NumberSequenceKeypoint.new(1,0.42)})})local
 edgeTw=tweenService:Create(edgeGrad,TweenInfo.new(8+(counter%3)*1.5,Enum.
 EasingStyle.Linear,Enum.EasingDirection.InOut,-1,false),{Rotation=360})pcall(
 function()edgeTw:Play()end)tweens[#tweens+1]=edgeTw local height=tonumber(card.
 Size.Y.Offset)or 0 if height>=80 then local line=createInstance('Frame',{Parent=
 card,Name='CardTopLine',AnchorPoint=Vector2.new(0.5,0),Position=UDim2.fromScale(
 0.5,0),Size=UDim2.new(0.5,0,0,1),BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=0,BorderSizePixel=0,ZIndex=4,Active=false})local lineGrad
-=createInstance('UIGradient',{Parent=line,Rotation=0,Color=ColorSequence.new(cb,
+BackgroundTransparency=0,BorderSizePixel=0,ZIndex=4,Active=false})
+createInstance('UIGradient',{Parent=line,Rotation=0,Color=ColorSequence.new(cb,
 cc),Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),
-NumberSequenceKeypoint.new(0.5,0.22),NumberSequenceKeypoint.new(1,1)})})local
-lineTw=tweenService:Create(lineGrad,TweenInfo.new(10+(counter%3)*1.2,Enum.
-EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Offset=Vector2.new(0.25,0)
-})pcall(function()lineTw:Play()end)tweens[#tweens+1]=lineTw end stopOnDestroy(
-card,tweens)end return API end end function __DARKLUA_BUNDLE_MODULES.o():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.o if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.o=v end return v.c end end do
-local function __modImpl()return function(env)local C=env.C local _isMobile=env.
-_isMobile local _nvL=env._nvL local createInstance=env.createInstance local pill
-=env.pill local runService=env.runService local saveSettings=env.saveSettings
-local tween=env.tween local userInputService=env.userInputService local wrapSg=
-env.wrapSg local SUBTLE=Color3.fromRGB(150,150,156)local kit={SUBTLE=SUBTLE}
-local cardFx=__DARKLUA_BUNDLE_MODULES.o()({createInstance=createInstance})pill.
-kit=kit pill.decks,pill.deckRefresh={},{}_G._nv_kit,_G._nv_decks,_G.
-_nv_deckRefresh=kit,pill.decks,pill.deckRefresh _G._nv_deckMode=function()return
-pill.deckMode end _G._nv_stageGui=wrapSg local shade=createInstance('Frame',{
-Parent=wrapSg,Name='Shade',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.
-new(0,0,0),BackgroundTransparency=1,BorderSizePixel=0,Active=false,ZIndex=1})
-local shadeFade=createInstance('UIGradient',{Parent=shade,Rotation=90,
-Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.18),
-NumberSequenceKeypoint.new(0.16,0.48),NumberSequenceKeypoint.new(0.45,0.6),
-NumberSequenceKeypoint.new(1,0.2)})})pill.shade=shade local menuWall=
+NumberSequenceKeypoint.new(0.5,0.22),NumberSequenceKeypoint.new(1,1)})})end
+stopOnDestroy(card,tweens)end return API end end function
+__DARKLUA_BUNDLE_MODULES.o():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES
+.cache.o if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.o=v end
+return v.c end end do local function __modImpl()return function(env)local C=env.
+C local _isMobile=env._isMobile local _nvL=env._nvL local createInstance=env.
+createInstance local pill=env.pill local runService=env.runService local
+saveSettings=env.saveSettings local tween=env.tween local userInputService=env.
+userInputService local wrapSg=env.wrapSg local SUBTLE=Color3.fromRGB(150,150,156
+)local kit={SUBTLE=SUBTLE}local cardFx=__DARKLUA_BUNDLE_MODULES.o()({
+createInstance=createInstance})pill.kit=kit pill.decks,pill.deckRefresh={},{}_G.
+_nv_kit,_G._nv_decks,_G._nv_deckRefresh=kit,pill.decks,pill.deckRefresh _G.
+_nv_deckMode=function()return pill.deckMode end _G._nv_stageGui=wrapSg local
+shade=createInstance('Frame',{Parent=wrapSg,Name='Shade',Size=UDim2.fromScale(1,
+1),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=1,BorderSizePixel=0
+,Active=false,ZIndex=1})local shadeFade=createInstance('UIGradient',{Parent=
+shade,Rotation=90,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,
+0.18),NumberSequenceKeypoint.new(0.16,0.48),NumberSequenceKeypoint.new(0.45,0.6)
+,NumberSequenceKeypoint.new(1,0.2)})})pill.shade=shade local menuWall=
 createInstance('ImageLabel',{Parent=wrapSg,Name='MenuWallpaper',Size=UDim2.
 fromScale(1,1),Position=UDim2.fromScale(0,0),BackgroundTransparency=1,
 BorderSizePixel=0,Active=false,ZIndex=2,ScaleType=Enum.ScaleType.Crop,Image='',
