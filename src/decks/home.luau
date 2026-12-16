@@ -168,12 +168,14 @@ local wrapSg = env.wrapSg
   {"Cmds", "apps", Color3.fromRGB(13, 40, 51), Color3.fromRGB(64, 186, 255), function() _nvL.setActiveTab(2, true) end},
   {"Scripts", "code", Color3.fromRGB(38, 28, 62), Color3.fromRGB(168, 120, 255), function() _nvL.setActiveTab(5, true) end},
   {"Music", "note", Color3.fromRGB(14, 46, 40), Color3.fromRGB(56, 224, 186), function() _nvL.setActiveTab(4, true) end},
+  {"Bypass", "mic", Color3.fromRGB(52, 30, 12), Color3.fromRGB(255, 156, 64), function() kit.run("vcbypasser") end},
  }
- local tileW = math.floor((260 - 36 - 16) / 3)
+ local tileGap = 6
+ local tileW = math.floor((260 - 36 - tileGap * 3) / 4)
  for n, t in tiles do
-  local b = kit.softButton(quick, 18 + (n - 1) * (tileW + 8), 46, tileW, 109, t[5], t[3], 18)
-  kit.icon(b, t[2], 20, math.floor((tileW - 20) / 2), 16, t[4]).ZIndex = 22
-  local lbl = kit.text(b, t[1], Enum.Font.GothamBold, 11, C.TEXT, 0, 109 - 14 - 18, tileW, 16, Enum.TextXAlignment.Center)
+  local b = kit.softButton(quick, 18 + (n - 1) * (tileW + tileGap), 46, tileW, 109, t[5], t[3], 16)
+  kit.icon(b, t[2], 18, math.floor((tileW - 18) / 2), 16, t[4]).ZIndex = 22
+  local lbl = kit.text(b, t[1], Enum.Font.GothamBold, 10, C.TEXT, 0, 109 - 14 - 18, tileW, 16, Enum.TextXAlignment.Center)
   lbl.ZIndex = 22
  end
 
