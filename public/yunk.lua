@@ -10786,164 +10786,165 @@ TweenInfo.new(0.2),{ImageColor3=SUBTLE})end)cb.Activated:Connect(function()T.
 dismiss(o)end)o.close=cb end if actions then for i,act in actions do local x=W-
 14-30-(#actions-i)*36 local btn=createInstance('TextButton',{Parent=b,Name=
 'Action'..i,Text='',AutoButtonColor=false,Size=UDim2.fromOffset(30,30),Position=
-UDim2.fromOffset(x,math.floor((H-30)/2)),ZIndex=12})_G._nv_glass(btn,15,true)
-local icon=createInstance('ImageLabel',{Parent=btn,BackgroundTransparency=1,
-AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
-fromOffset(14,14),ImageColor3=SUBTLE,ScaleType=Enum.ScaleType.Fit,ZIndex=13})_G.
-_nv_lazyFluent(icon,act.icon)btn.MouseEnter:Connect(function()tween(icon,
-TweenInfo.new(0.15),{ImageColor3=C.TEXT})end)btn.MouseLeave:Connect(function()
-tween(icon,TweenInfo.new(0.2),{ImageColor3=SUBTLE})end)if _G._nv_pressable then
-pcall(_G._nv_pressable,btn,0.9)end btn.Activated:Connect(function()if o.gone
-then return end if type(act.onClick)=='function'then task.spawn(pcall,act.
-onClick)end T.dismiss(o)end)end end if false and spec.timed then local track=
-createInstance('Frame',{Parent=b,Name='Progress',BackgroundTransparency=1,
-BorderSizePixel=0,Position=UDim2.fromOffset(22,H-4),Size=UDim2.fromOffset(W-44,2
-),ZIndex=9})local fill=createInstance('Frame',{Parent=track,BackgroundColor3=
-Color3.new(1,1,1),BackgroundTransparency=0.8,BorderSizePixel=0,Size=UDim2.
-fromScale(1,1),ZIndex=9})createInstance('UICorner',{Parent=fill,CornerRadius=
-UDim.new(1,0)})o.bar=fill end return o end function T.layout()local y=T.base()
-for i,o in T.list do o.slot=y tween(o.frame,TweenInfo.new(0.5,Enum.EasingStyle.
-Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,0,1,-y),
-GroupTransparency=i>=T.MAX and 0.45 or 0})y=y+o.H+T.GAP end end function T.push(
-o)local at=1 if not o.pinned then while T.list[at]and T.list[at].pinned do at+=1
-end end table.insert(T.list,at,o)while#T.list>T.MAX do T.dismiss(T.list[#T.list]
-)end T.layout()tween(o.frame,TweenInfo.new(0.55,Enum.EasingStyle.Back,Enum.
-EasingDirection.Out),{Size=UDim2.fromOffset(o.W,o.H)})for _,c in o.corners do
-tween(c,TweenInfo.new(0.45,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{
-CornerRadius=UDim.new(0,20)})end task.delay(0.12,function()if o.gone then return
-end tween(o.body,TweenInfo.new(0.32,Enum.EasingStyle.Quint,Enum.EasingDirection.
-Out),{GroupTransparency=0})end)end function T.dismiss(o)if not o or o.gone then
-return end o.gone=true for i=#T.list,1,-1 do if T.list[i]==o then table.remove(T
-.list,i)end end if o.hit then pcall(function()o.hit.Active=false o.hit.Visible=
-false end)end if o.frame then pcall(function()o.frame.ZIndex=1 end)end T.layout(
-)local f=o.frame if not(f and f.Parent)then return end local y=(o.slot or T.
-base())-18 tween(o.body,TweenInfo.new(0.16,Enum.EasingStyle.Quad,Enum.
-EasingDirection.Out),{GroupTransparency=1})tween(f,TweenInfo.new(0.34,Enum.
-EasingStyle.Quint,Enum.EasingDirection.In),{Size=UDim2.fromOffset(math.min(o.W,
-120),28),Position=UDim2.new(0.5,0,1,-y)})tween(f,TweenInfo.new(0.28,Enum.
-EasingStyle.Quad,Enum.EasingDirection.In,0,false,0.08),{GroupTransparency=1})for
-_,c in o.corners do tween(c,TweenInfo.new(0.3,Enum.EasingStyle.Quint,Enum.
-EasingDirection.In),{CornerRadius=UDim.new(0,14)})end task.delay(0.42,function()
-_nvL.discard(f)end)end function T.run(o,duration)task.spawn(function()local left
-=duration while left>0 and not o.gone do local dt=task.wait()if not o.hovered
-then left=left-dt end if o.bar and o.bar.Parent then o.bar.Size=UDim2.fromScale(
-math.clamp(left/duration,0,1),1)end end T.dismiss(o)end)end end _G._nv_toast=
-_nvToast do local function wrapCopy(fn)if type(fn)~='function'then return fn end
-return function(value,...)local results=table.pack(fn(value,...))local started=
-os.clock()task.delay(0.12,function()if(_G._nv_lastCopyToast or 0)>=started then
-return end local shown=tostring(value or''):gsub('%s+',' ')if#shown>46 then
-shown=shown:sub(1,44)..'...'end pcall(_nvL.notify,'Copied',shown~=''and shown or
-'To your clipboard',{force=true,duration=2.5,icon='copy',skipSfx=true})end)
-return table.unpack(results,1,results.n)end end if type(setclipboard)==
-'function'then setclipboard=wrapCopy(setclipboard)end if type(toclipboard)==
-'function'then toclipboard=wrapCopy(toclipboard)end end _nvL.notify=function(
-title,text,duration,soundId,iconId)local forced=type(duration)=='table'and
-duration.force==true if not _nvL.notifEnabled and not forced then return end if
-_G._nvQuietNotify and not forced then return end if type(title)=='string'and(
-tostring(title)..' '..tostring(text)):lower():find('copied',1,true)then _G.
-_nv_lastCopyToast=os.clock()end _G._nv_notifySeq=(_G._nv_notifySeq or 0)+1 local
-panelAction=_G._nv_notifyAction local brief=panelAction and _G._nv_notifyBrief
-or nil if brief then local said=string.lower(tostring(text or''))if said==''or
-said:match('^enabled')or said:match('^turned on')or said=='on'then text=brief
-end end local opts={}if type(duration)=='table'then opts=duration duration=opts.
-duration soundId=opts.sound or opts.soundId iconId=opts.icon or opts.iconId
-elseif type(duration)=='number'and duration>60 and soundId==nil and iconId==nil
-then iconId=duration duration=nil end if not opts.skipSfx then sfx.notify()if _G
-._nv_haptic then _G._nv_haptic('notify')end end local requestedDuration=
-tonumber(duration)local customSound=(type(soundId)=='string'and soundId~='')and
-soundId or nil local numericSound=tonumber(soundId)local iconPx=tonumber(opts.
-iconSize)task.spawn(function()task.spawn(function()local sid=customSound if not
-sid then if opts.skipSfx then return end sid='rbxassetid://'..tostring(
-numericSound or 255881176)end local snd=createInstance('Sound',{Name=
-'YunkNotify',SoundId=sid,Volume=customSound and 1 or 0.6,RollOffMaxDistance=0})
-pcall(function()snd.Parent=game:GetService('SoundService')end)pcall(function()
-snd:Play()end)game:GetService('Debris'):AddItem(snd,customSound and 16 or 4)end)
-local T=_nvToast local rawTitle=tostring(title or'Yunk')local body=text~=nil and
-tostring(text)or''local image,fluent=T.icon(iconId)local tint,cat=T.pick((
-rawTitle:gsub('<[^>]+>','')),body)local o=T.build({title=rawTitle,text=body,
-image=image,fluent=fluent or cat,tint=tint,iconPx=iconPx,timed=true,actions=
-panelAction and{panelAction}or nil})T.push(o)local waitDuration=math.min(math.
-max((#body*0.1)+2.5,3),10)T.run(o,requestedDuration or waitDuration)end)end _nvL
-.xnotify=function(title,text,opts)if _G._nvQuietNotify then return end opts=
-type(opts)=='table'and opts or{}local persistKey=type(opts.persistKey)=='string'
-and opts.persistKey~=''and opts.persistKey or nil local persistFile=persistKey
-and('Yunk/xnotify_'..persistKey..'.txt')or nil local showMute=persistFile~=nil
-or opts.dontShowAgain==true if persistFile then local hidden=false pcall(
-function()if isfile and isfile(persistFile)then hidden=true end end)if hidden
-then return end for _,other in _nvToast.list do if other.persistKey==persistKey
-then return end end end if not _nvL.notifEnabled then return end if _G.
-_nv_haptic then _G._nv_haptic('notify')end sfx.notify()task.spawn(function()task
-.spawn(function()local snd=createInstance('Sound',{SoundId=
-'rbxassetid://255881176',Volume=0.6,RollOffMaxDistance=0})pcall(function()snd.
-Parent=game:GetService('SoundService')end)pcall(function()snd:Play()end)game:
-GetService('Debris'):AddItem(snd,4)end)local T=_nvToast local rawTitle=tostring(
-title or'Notice')local body=text~=nil and tostring(text)or''local tint,cat=T.
-pick((rawTitle:gsub('<[^>]+>','')),body)local o=T.build({title=rawTitle,text=
-body,fluent=cat,tint=tint,closable=opts.actions==nil,actions=opts.actions,footer
-=showMute and"Don't show this again"or nil})if opts.actions then o.onClick=
-function()end end o.persistKey=persistKey if type(opts.onClick)=='function'then
-o.onClick=function()if o.clicked then return end o.clicked=true pcall(opts.
-onClick)if type(opts.clickedText)=='string'and opts.clickedText~=''then local
-target=o.desc or o.title target.Text=opts.clickedText end task.delay(2.2,
-function()T.dismiss(o)end)end end if o.footer then local fb,muting=o.footer,
-false fb.MouseEnter:Connect(function()if o.gone or muting then return end tween(
-fb,TweenInfo.new(0.18),{TextColor3=C.TEXT})end)fb.MouseLeave:Connect(function()
-if o.gone or muting then return end tween(fb,TweenInfo.new(0.22),{TextColor3=T.
-SUBTLE})end)fb.Activated:Connect(function()if o.gone or muting then return end
-muting=true if persistFile then pcall(function()if makefolder and isfolder and
-not isfolder('Yunk')then makefolder('Yunk')end if writefile then writefile(
-persistFile,'1')end end)end fb.Text="Won't show this again"tween(fb,TweenInfo.
-new(0.28,Enum.EasingStyle.Quint),{TextColor3=C.TEXT})task.delay(1.85,function()T
-.dismiss(o)end)end)end T.push(o)end)end _G.xnotify=_nvL.xnotify _nvL.
-progressNotify=function(title,text,opts)opts=type(opts)=='table'and opts or{}
-local h={set=function()end,finish=function()end}if not _nvL.notifEnabled or _G.
-_nvQuietNotify then return h end if not opts.skipSfx then sfx.notify()if _G.
-_nv_haptic then _G._nv_haptic('notify')end end local T=_nvToast local o=T.build(
-{title=tostring(title or'Yunk'),text=tostring(text or''),spinner=true,bar=true,
-reserve=opts.reserve})o.pinned=true o.onClick=function()end o.frame.ZIndex=11 o.
-title.RichText=false local INDET=NumberSequence.new({NumberSequenceKeypoint.new(
-0,1),NumberSequenceKeypoint.new(0.3,1),NumberSequenceKeypoint.new(0.5,0.15),
-NumberSequenceKeypoint.new(0.7,1),NumberSequenceKeypoint.new(1,1)})local SOLID=
-NumberSequence.new(0)local reduce=_G._nv_micro and _G._nv_micro.reduced()or
-false local W,Z=2*math.pi/0.45,reduce and 1 or 0.72 local function spring(s,goal
-,dt)for _=1,2 do s.v+=(-W*W*(s.x-goal)-2*Z*W*s.v)*dt/2 s.x+=s.v*dt/2 end return
-s.x end local function outCubic(t)t=math.clamp(t,0,1)return 1-(1-t)^3 end local
-st={spin=90,wave=0,shown=0,frac=nil,mode=nil,done=false,tile={x=1,v=0},dot={x=0,
-v=0},glyph={x=0.5,v=0}}local lastCol local conn conn=game:GetService(
-'RunService').RenderStepped:Connect(function(dt)if not o.frame.Parent then conn:
-Disconnect()return end dt=math.min(dt,1/20)local col,base=T.accent()if col~=
-lastCol then lastCol=col o.ring.Color=col o.dot.BackgroundColor3=col if o.
-tileGlow then o.tileGlow.Color=col end o.tile.BackgroundColor3=base o.glyph.
-ImageColor3=base o.fill.BackgroundColor3=col if o.fillGlow then o.fillGlow.Color
-=col end end local e=st.at and os.clock()-st.at if not e then st.spin=(st.spin+
-dt*225)%360 o.sweep.Rotation=st.spin elseif not st.settled then local close=
-outCubic(e/0.34)st.spin=(st.spin+dt*225*(1-close))%360 o.sweep.Rotation=st.spin
-if close<1 then local kps={}for i,kp in o.sweepSeq.Keypoints do kps[i]=
-NumberSequenceKeypoint.new(kp.Time,kp.Value*(1-close))end o.sweep.Transparency=
-NumberSequence.new(kps)else o.sweep.Transparency=SOLID end o.tileScale.Scale=
-spring(st.tile,1,dt)o.dotScale.Scale=math.max(0,spring(st.dot,e>=0.16 and 1 or 0
-,dt))o.ring.Transparency=math.clamp((e-0.22)/0.14,0,1)o.glyphScale.Scale=spring(
-st.glyph,e>=0.3 and 1 or 0.5,dt)o.glyphGrad.Offset=Vector2.new(-0.6+1.2*
-outCubic((e-0.3)/0.3),0)if e>1.4 then st.settled=true end end local mode=st.frac
-and'fill'or'wave'if mode~=st.mode then st.mode=mode o.fillGrad.Transparency=mode
-=='fill'and SOLID or INDET o.fillGrad.Offset=Vector2.zero if o.fillGlow then o.
-fillGlow.Enabled=mode=='fill'end end if mode=='fill'then st.shown+=(st.frac-st.
-shown)*(1-math.exp(-dt*9))o.fill.Size=UDim2.fromScale(st.shown,1)else st.wave=(
-st.wave+dt/1.6)%1 o.fillGrad.Offset=Vector2.new(st.wave*2-1,0)o.fill.Size=UDim2.
-fromScale(1,1)end end)function h.set(newText,frac)if o.gone or st.done then
-return end if type(newText)=='string'and o.desc then o.desc.Text=newText end st.
-frac=type(frac)=='number'and math.clamp(frac,0,1)or nil end function h.finish(ok
-,newText)if o.gone or st.done then return end st.done=true if not ok then o.
-pinned=false T.dismiss(o)return end st.frac=1 st.at=os.clock()st.tile.v=reduce
-and 0 or 0.9 o.glyph.ImageTransparency=0 if _G._nv_haptic then _G._nv_haptic(
-'success')end local d=o.desc if type(newText)=='string'and d then tween(d,
-TweenInfo.new(0.12,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{
-TextTransparency=1})task.delay(0.12,function()if not d.Parent then return end d.
-Text=newText tween(d,TweenInfo.new(0.28,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),{TextTransparency=0})end)end local glow=o.tileGlow if glow
-then pcall(tween,glow,TweenInfo.new(0.3,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),{Transparency=0.74})task.delay(0.35,function()if glow.
-Parent then pcall(tween,glow,TweenInfo.new(1,Enum.EasingStyle.Sine,Enum.
+UDim2.fromOffset(x,math.floor((H-30)/2)),ZIndex=12})_G._nv_glass(btn,15,true)if
+_G._nv_fx then pcall(_G._nv_fx.attach,btn,15,{waves=false,line=false,strength=
+0.9})end local icon=createInstance('ImageLabel',{Parent=btn,
+BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.5),Size=UDim2.fromOffset(14,14),ImageColor3=SUBTLE,ScaleType=
+Enum.ScaleType.Fit,ZIndex=13})_G._nv_lazyFluent(icon,act.icon)btn.MouseEnter:
+Connect(function()tween(icon,TweenInfo.new(0.15),{ImageColor3=C.TEXT})end)btn.
+MouseLeave:Connect(function()tween(icon,TweenInfo.new(0.2),{ImageColor3=SUBTLE})
+end)if _G._nv_pressable then pcall(_G._nv_pressable,btn,0.9)end btn.Activated:
+Connect(function()if o.gone then return end if type(act.onClick)=='function'then
+task.spawn(pcall,act.onClick)end T.dismiss(o)end)end end if false and spec.timed
+then local track=createInstance('Frame',{Parent=b,Name='Progress',
+BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(22,H-4),
+Size=UDim2.fromOffset(W-44,2),ZIndex=9})local fill=createInstance('Frame',{
+Parent=track,BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0.8,
+BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=9})createInstance('UICorner',
+{Parent=fill,CornerRadius=UDim.new(1,0)})o.bar=fill end return o end function T.
+layout()local y=T.base()for i,o in T.list do o.slot=y tween(o.frame,TweenInfo.
+new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0.5
+,0,1,-y),GroupTransparency=i>=T.MAX and 0.45 or 0})y=y+o.H+T.GAP end end
+function T.push(o)local at=1 if not o.pinned then while T.list[at]and T.list[at]
+.pinned do at+=1 end end table.insert(T.list,at,o)while#T.list>T.MAX do T.
+dismiss(T.list[#T.list])end T.layout()tween(o.frame,TweenInfo.new(0.55,Enum.
+EasingStyle.Back,Enum.EasingDirection.Out),{Size=UDim2.fromOffset(o.W,o.H)})for
+_,c in o.corners do tween(c,TweenInfo.new(0.45,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out),{CornerRadius=UDim.new(0,20)})end task.delay(0.12,function(
+)if o.gone then return end tween(o.body,TweenInfo.new(0.32,Enum.EasingStyle.
+Quint,Enum.EasingDirection.Out),{GroupTransparency=0})end)end function T.dismiss
+(o)if not o or o.gone then return end o.gone=true for i=#T.list,1,-1 do if T.
+list[i]==o then table.remove(T.list,i)end end if o.hit then pcall(function()o.
+hit.Active=false o.hit.Visible=false end)end if o.frame then pcall(function()o.
+frame.ZIndex=1 end)end T.layout()local f=o.frame if not(f and f.Parent)then
+return end local y=(o.slot or T.base())-18 tween(o.body,TweenInfo.new(0.16,Enum.
+EasingStyle.Quad,Enum.EasingDirection.Out),{GroupTransparency=1})tween(f,
+TweenInfo.new(0.34,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{Size=UDim2.
+fromOffset(math.min(o.W,120),28),Position=UDim2.new(0.5,0,1,-y)})tween(f,
+TweenInfo.new(0.28,Enum.EasingStyle.Quad,Enum.EasingDirection.In,0,false,0.08),{
+GroupTransparency=1})for _,c in o.corners do tween(c,TweenInfo.new(0.3,Enum.
+EasingStyle.Quint,Enum.EasingDirection.In),{CornerRadius=UDim.new(0,14)})end
+task.delay(0.42,function()_nvL.discard(f)end)end function T.run(o,duration)task.
+spawn(function()local left=duration while left>0 and not o.gone do local dt=task
+.wait()if not o.hovered then left=left-dt end if o.bar and o.bar.Parent then o.
+bar.Size=UDim2.fromScale(math.clamp(left/duration,0,1),1)end end T.dismiss(o)end
+)end end _G._nv_toast=_nvToast do local function wrapCopy(fn)if type(fn)~=
+'function'then return fn end return function(value,...)local results=table.pack(
+fn(value,...))local started=os.clock()task.delay(0.12,function()if(_G.
+_nv_lastCopyToast or 0)>=started then return end local shown=tostring(value or''
+):gsub('%s+',' ')if#shown>46 then shown=shown:sub(1,44)..'...'end pcall(_nvL.
+notify,'Copied',shown~=''and shown or'To your clipboard',{force=true,duration=
+2.5,icon='copy',skipSfx=true})end)return table.unpack(results,1,results.n)end
+end if type(setclipboard)=='function'then setclipboard=wrapCopy(setclipboard)end
+if type(toclipboard)=='function'then toclipboard=wrapCopy(toclipboard)end end
+_nvL.notify=function(title,text,duration,soundId,iconId)local forced=type(
+duration)=='table'and duration.force==true if not _nvL.notifEnabled and not
+forced then return end if _G._nvQuietNotify and not forced then return end if
+type(title)=='string'and(tostring(title)..' '..tostring(text)):lower():find(
+'copied',1,true)then _G._nv_lastCopyToast=os.clock()end _G._nv_notifySeq=(_G.
+_nv_notifySeq or 0)+1 local panelAction=_G._nv_notifyAction local brief=
+panelAction and _G._nv_notifyBrief or nil if brief then local said=string.lower(
+tostring(text or''))if said==''or said:match('^enabled')or said:match(
+'^turned on')or said=='on'then text=brief end end local opts={}if type(duration)
+=='table'then opts=duration duration=opts.duration soundId=opts.sound or opts.
+soundId iconId=opts.icon or opts.iconId elseif type(duration)=='number'and
+duration>60 and soundId==nil and iconId==nil then iconId=duration duration=nil
+end if not opts.skipSfx then sfx.notify()if _G._nv_haptic then _G._nv_haptic(
+'notify')end end local requestedDuration=tonumber(duration)local customSound=(
+type(soundId)=='string'and soundId~='')and soundId or nil local numericSound=
+tonumber(soundId)local iconPx=tonumber(opts.iconSize)task.spawn(function()task.
+spawn(function()local sid=customSound if not sid then if opts.skipSfx then
+return end sid='rbxassetid://'..tostring(numericSound or 255881176)end local snd
+=createInstance('Sound',{Name='YunkNotify',SoundId=sid,Volume=customSound and 1
+or 0.6,RollOffMaxDistance=0})pcall(function()snd.Parent=game:GetService(
+'SoundService')end)pcall(function()snd:Play()end)game:GetService('Debris'):
+AddItem(snd,customSound and 16 or 4)end)local T=_nvToast local rawTitle=
+tostring(title or'Yunk')local body=text~=nil and tostring(text)or''local image,
+fluent=T.icon(iconId)local tint,cat=T.pick((rawTitle:gsub('<[^>]+>','')),body)
+local o=T.build({title=rawTitle,text=body,image=image,fluent=fluent or cat,tint=
+tint,iconPx=iconPx,timed=true,actions=panelAction and{panelAction}or nil})T.
+push(o)local waitDuration=math.min(math.max((#body*0.1)+2.5,3),10)T.run(o,
+requestedDuration or waitDuration)end)end _nvL.xnotify=function(title,text,opts)
+if _G._nvQuietNotify then return end opts=type(opts)=='table'and opts or{}local
+persistKey=type(opts.persistKey)=='string'and opts.persistKey~=''and opts.
+persistKey or nil local persistFile=persistKey and('Yunk/xnotify_'..persistKey..
+'.txt')or nil local showMute=persistFile~=nil or opts.dontShowAgain==true if
+persistFile then local hidden=false pcall(function()if isfile and isfile(
+persistFile)then hidden=true end end)if hidden then return end for _,other in
+_nvToast.list do if other.persistKey==persistKey then return end end end if not
+_nvL.notifEnabled then return end if _G._nv_haptic then _G._nv_haptic('notify')
+end sfx.notify()task.spawn(function()task.spawn(function()local snd=
+createInstance('Sound',{SoundId='rbxassetid://255881176',Volume=0.6,
+RollOffMaxDistance=0})pcall(function()snd.Parent=game:GetService('SoundService')
+end)pcall(function()snd:Play()end)game:GetService('Debris'):AddItem(snd,4)end)
+local T=_nvToast local rawTitle=tostring(title or'Notice')local body=text~=nil
+and tostring(text)or''local tint,cat=T.pick((rawTitle:gsub('<[^>]+>','')),body)
+local o=T.build({title=rawTitle,text=body,fluent=cat,tint=tint,closable=opts.
+actions==nil,actions=opts.actions,footer=showMute and"Don't show this again"or
+nil})if opts.actions then o.onClick=function()end end o.persistKey=persistKey if
+type(opts.onClick)=='function'then o.onClick=function()if o.clicked then return
+end o.clicked=true pcall(opts.onClick)if type(opts.clickedText)=='string'and
+opts.clickedText~=''then local target=o.desc or o.title target.Text=opts.
+clickedText end task.delay(2.2,function()T.dismiss(o)end)end end if o.footer
+then local fb,muting=o.footer,false fb.MouseEnter:Connect(function()if o.gone or
+muting then return end tween(fb,TweenInfo.new(0.18),{TextColor3=C.TEXT})end)fb.
+MouseLeave:Connect(function()if o.gone or muting then return end tween(fb,
+TweenInfo.new(0.22),{TextColor3=T.SUBTLE})end)fb.Activated:Connect(function()if
+o.gone or muting then return end muting=true if persistFile then pcall(function(
+)if makefolder and isfolder and not isfolder('Yunk')then makefolder('Yunk')end
+if writefile then writefile(persistFile,'1')end end)end fb.Text=
+"Won't show this again"tween(fb,TweenInfo.new(0.28,Enum.EasingStyle.Quint),{
+TextColor3=C.TEXT})task.delay(1.85,function()T.dismiss(o)end)end)end T.push(o)
+end)end _G.xnotify=_nvL.xnotify _nvL.progressNotify=function(title,text,opts)
+opts=type(opts)=='table'and opts or{}local h={set=function()end,finish=function(
+)end}if not _nvL.notifEnabled or _G._nvQuietNotify then return h end if not opts
+.skipSfx then sfx.notify()if _G._nv_haptic then _G._nv_haptic('notify')end end
+local T=_nvToast local o=T.build({title=tostring(title or'Yunk'),text=tostring(
+text or''),spinner=true,bar=true,reserve=opts.reserve})o.pinned=true o.onClick=
+function()end o.frame.ZIndex=11 o.title.RichText=false local INDET=
+NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(
+0.3,1),NumberSequenceKeypoint.new(0.5,0.15),NumberSequenceKeypoint.new(0.7,1),
+NumberSequenceKeypoint.new(1,1)})local SOLID=NumberSequence.new(0)local reduce=
+_G._nv_micro and _G._nv_micro.reduced()or false local W,Z=2*math.pi/0.45,reduce
+and 1 or 0.72 local function spring(s,goal,dt)for _=1,2 do s.v+=(-W*W*(s.x-goal)
+-2*Z*W*s.v)*dt/2 s.x+=s.v*dt/2 end return s.x end local function outCubic(t)t=
+math.clamp(t,0,1)return 1-(1-t)^3 end local st={spin=90,wave=0,shown=0,frac=nil,
+mode=nil,done=false,tile={x=1,v=0},dot={x=0,v=0},glyph={x=0.5,v=0}}local lastCol
+local conn conn=game:GetService('RunService').RenderStepped:Connect(function(dt)
+if not o.frame.Parent then conn:Disconnect()return end dt=math.min(dt,1/20)local
+col,base=T.accent()if col~=lastCol then lastCol=col o.ring.Color=col o.dot.
+BackgroundColor3=col if o.tileGlow then o.tileGlow.Color=col end o.tile.
+BackgroundColor3=base o.glyph.ImageColor3=base o.fill.BackgroundColor3=col if o.
+fillGlow then o.fillGlow.Color=col end end local e=st.at and os.clock()-st.at if
+not e then st.spin=(st.spin+dt*225)%360 o.sweep.Rotation=st.spin elseif not st.
+settled then local close=outCubic(e/0.34)st.spin=(st.spin+dt*225*(1-close))%360
+o.sweep.Rotation=st.spin if close<1 then local kps={}for i,kp in o.sweepSeq.
+Keypoints do kps[i]=NumberSequenceKeypoint.new(kp.Time,kp.Value*(1-close))end o.
+sweep.Transparency=NumberSequence.new(kps)else o.sweep.Transparency=SOLID end o.
+tileScale.Scale=spring(st.tile,1,dt)o.dotScale.Scale=math.max(0,spring(st.dot,e
+>=0.16 and 1 or 0,dt))o.ring.Transparency=math.clamp((e-0.22)/0.14,0,1)o.
+glyphScale.Scale=spring(st.glyph,e>=0.3 and 1 or 0.5,dt)o.glyphGrad.Offset=
+Vector2.new(-0.6+1.2*outCubic((e-0.3)/0.3),0)if e>1.4 then st.settled=true end
+end local mode=st.frac and'fill'or'wave'if mode~=st.mode then st.mode=mode o.
+fillGrad.Transparency=mode=='fill'and SOLID or INDET o.fillGrad.Offset=Vector2.
+zero if o.fillGlow then o.fillGlow.Enabled=mode=='fill'end end if mode=='fill'
+then st.shown+=(st.frac-st.shown)*(1-math.exp(-dt*9))o.fill.Size=UDim2.
+fromScale(st.shown,1)else st.wave=(st.wave+dt/1.6)%1 o.fillGrad.Offset=Vector2.
+new(st.wave*2-1,0)o.fill.Size=UDim2.fromScale(1,1)end end)function h.set(newText
+,frac)if o.gone or st.done then return end if type(newText)=='string'and o.desc
+then o.desc.Text=newText end st.frac=type(frac)=='number'and math.clamp(frac,0,1
+)or nil end function h.finish(ok,newText)if o.gone or st.done then return end st
+.done=true if not ok then o.pinned=false T.dismiss(o)return end st.frac=1 st.at=
+os.clock()st.tile.v=reduce and 0 or 0.9 o.glyph.ImageTransparency=0 if _G.
+_nv_haptic then _G._nv_haptic('success')end local d=o.desc if type(newText)==
+'string'and d then tween(d,TweenInfo.new(0.12,Enum.EasingStyle.Quad,Enum.
+EasingDirection.In),{TextTransparency=1})task.delay(0.12,function()if not d.
+Parent then return end d.Text=newText tween(d,TweenInfo.new(0.28,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out),{TextTransparency=0})end)end local
+glow=o.tileGlow if glow then pcall(tween,glow,TweenInfo.new(0.3,Enum.EasingStyle
+.Quint,Enum.EasingDirection.Out),{Transparency=0.74})task.delay(0.35,function()
+if glow.Parent then pcall(tween,glow,TweenInfo.new(1,Enum.EasingStyle.Sine,Enum.
 EasingDirection.InOut),{Transparency=0.82})end end)end task.delay(1.9,function()
 o.pinned=false T.dismiss(o)end)end T.push(o)return h end local _nvBootEv=
 createInstance('BindableEvent')_G._nvBoot={welcomeDone=false,firstRun=false,
@@ -36980,30 +36981,31 @@ game:GetService('CoreGui')end)end P.sg=sg local root=createInstance(
 ,-60,0,-44),BackgroundTransparency=1,BorderSizePixel=0,GroupTransparency=1,
 ZIndex=1,Parent=sg})P.root=root P.corner=createInstance('UICorner',{Parent=root,
 CornerRadius=UDim.new(0,28)})if _G._nv_glass then pcall(_G._nv_glass,root,28)end
-if _nvL.popRoots then _nvL.popRoots[root]=true end if _G._nv_applyUiOpacity then
-_G._nv_applyUiOpacity()end local surface=root:FindFirstChild('Surface')if
-surface then P.surfCorner=surface:FindFirstChildOfClass('UICorner')else root.
-BackgroundColor3=Color3.fromRGB(16,16,18)root.BackgroundTransparency=0 end P.
-shadow=root:FindFirstChild('DarkGlow')local sheen=createInstance('Frame',{Parent
-=root,Name='Sheen',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),
-BorderSizePixel=0,ZIndex=3,Visible=false})P.sheenCorner=createInstance(
-'UICorner',{Parent=sheen})local g=createInstance('UIGradient',{Parent=sheen,
-Rotation=18,Offset=Vector2.new(-1,0),Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.4,1),
-NumberSequenceKeypoint.new(0.5,0.86),NumberSequenceKeypoint.new(0.6,1),
-NumberSequenceKeypoint.new(1,1)})})P.sheen,P.sheenGrad=sheen,g local hit=
-createInstance('TextButton',{Parent=root,Name='Hit',Text='',AutoButtonColor=
-false,BackgroundTransparency=1,Size=UDim2.fromScale(1,1),ZIndex=3})P.hit=hit
-local bar=createInstance('Frame',{Parent=root,Name='Progress',
-BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0
-,0,HC-12),Size=UDim2.new(1,-56,0,2),ZIndex=5})local list=createInstance(
-'UIListLayout',{Parent=bar,FillDirection=Enum.FillDirection.Horizontal,Padding=
-UDim.new(0,4),SortOrder=Enum.SortOrder.LayoutOrder})local n=#slides for k=1,n do
-local seg=createInstance('Frame',{Parent=bar,LayoutOrder=k,Size=UDim2.new(1/n,-4
-*(n-1)/n,1,0),BorderSizePixel=0,BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=0.86,ZIndex=5})createInstance('UICorner',{Parent=seg,
-CornerRadius=UDim.new(1,0)})local fill=createInstance('Frame',{Parent=seg,Size=
-UDim2.fromScale(0,1),BorderSizePixel=0,BackgroundColor3=WHITE,
+if _G._nv_fx then pcall(_G._nv_fx.attach,root,28,{waves=false,line=false,
+strength=0.9})end if _nvL.popRoots then _nvL.popRoots[root]=true end if _G.
+_nv_applyUiOpacity then _G._nv_applyUiOpacity()end local surface=root:
+FindFirstChild('Surface')if surface then P.surfCorner=surface:
+FindFirstChildOfClass('UICorner')else root.BackgroundColor3=Color3.fromRGB(16,16
+,18)root.BackgroundTransparency=0 end P.shadow=root:FindFirstChild('DarkGlow')
+local sheen=createInstance('Frame',{Parent=root,Name='Sheen',Size=UDim2.
+fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,ZIndex=3,
+Visible=false})P.sheenCorner=createInstance('UICorner',{Parent=sheen})local g=
+createInstance('UIGradient',{Parent=sheen,Rotation=18,Offset=Vector2.new(-1,0),
+Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),
+NumberSequenceKeypoint.new(0.4,1),NumberSequenceKeypoint.new(0.5,0.86),
+NumberSequenceKeypoint.new(0.6,1),NumberSequenceKeypoint.new(1,1)})})P.sheen,P.
+sheenGrad=sheen,g local hit=createInstance('TextButton',{Parent=root,Name='Hit',
+Text='',AutoButtonColor=false,BackgroundTransparency=1,Size=UDim2.fromScale(1,1)
+,ZIndex=3})P.hit=hit local bar=createInstance('Frame',{Parent=root,Name=
+'Progress',BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0),Position=
+UDim2.new(0.5,0,0,HC-12),Size=UDim2.new(1,-56,0,2),ZIndex=5})local list=
+createInstance('UIListLayout',{Parent=bar,FillDirection=Enum.FillDirection.
+Horizontal,Padding=UDim.new(0,4),SortOrder=Enum.SortOrder.LayoutOrder})local n=#
+slides for k=1,n do local seg=createInstance('Frame',{Parent=bar,LayoutOrder=k,
+Size=UDim2.new(1/n,-4*(n-1)/n,1,0),BorderSizePixel=0,BackgroundColor3=Color3.
+new(1,1,1),BackgroundTransparency=0.86,ZIndex=5})createInstance('UICorner',{
+Parent=seg,CornerRadius=UDim.new(1,0)})local fill=createInstance('Frame',{Parent
+=seg,Size=UDim2.fromScale(0,1),BorderSizePixel=0,BackgroundColor3=WHITE,
 BackgroundTransparency=0.2,ZIndex=6})createInstance('UICorner',{Parent=fill,
 CornerRadius=UDim.new(1,0)})P.segs[k]={fill=fill,k=-1}end local row=
 createInstance('CanvasGroup',{Parent=root,Name='Row',BackgroundTransparency=1,
@@ -37097,25 +37099,28 @@ AbsoluteSize.X local key=w..','..h..','..y..','..vw if key==P.geo then return
 end P.geo=key P.root.Size=UDim2.fromOffset(w,h)P.root.Position=vw>0 and UDim2.
 fromOffset(math.floor((vw-w)/2),y)or UDim2.new(0.5,-w/2,0,y)local r=UDim.new(0,
 math.floor(math.min(h/2,28)+0.5))P.corner.CornerRadius=r P.sheenCorner.
-CornerRadius=r if P.surfCorner then P.surfCorner.CornerRadius=r end end function
-P.fades(dt)local goal=(P.state=='leaving'or P.tucked)and 0 or 1 local a=ease(P.a
-,goal,goal==1 and 9 or(P.tucked and 60 or 10),dt)local shown=goal==1 or a>0.01
-if P.root.Visible~=shown then P.root.Visible=shown end if goal==1 and a>0.995
-then a=1 end if a~=P.a then P.a=a P.root.GroupTransparency=1-a if P.shadow then
-pcall(function()P.shadow.Transparency=_G._nv_glowT(P.shadow,1-0.55*a)end)end end
-local rg=(P.open and P.h.x>HC+24)and 1 or 0 local ra=ease(P.rowA,rg,rg==1 and 12
-or 26,dt)if math.abs(ra-rg)<0.01 then ra=rg end if ra~=P.rowA then P.rowA=ra P.
-row.Visible=ra>0 P.row.GroupTransparency=1-ra end if P.sheenT then P.sheenT+=dt
-local k=P.sheenT/1.1 if k>=1 then P.sheenT=nil P.sheen.Visible=false elseif k>0
-then P.sheen.Visible=true local e=k<0.5 and 2*k*k or 1-(-2*k+2)^2/2 P.sheenGrad.
-Offset=Vector2.new(lerp(-1,1,e),0)end end end function P.stop()if P.conn then P.
-conn:Disconnect()P.conn=nil end if P.sg then pcall(function()P.sg:Destroy()end)P
-.sg=nil end P.state='done'end local function frame(dt)local now=os.clock()local
-bar=_G._nv_islandBar P.tucked=P.state=='live'and bar~=nil and bar.covers~=nil
-and bar.covers()if P.tucked then P.open,P.touchOpen,P.overAt=false,nil,nil else
-P.hoverStep(now)end P.timer(dt,now)P.shape(dt)P.fades(dt)if P.state=='leaving'
-and P.a<0.01 then P.stop()end end function P.start()local discordLast=gatedRun
-or copiedBefore()local tail=nil for _,s in SPEC do if s.key=='plus'and _G.
+CornerRadius=r for _,child in P.root:GetChildren()do local nm=child.Name if nm==
+'FxAura'or nm=='FxSheen'or nm=='FxEdge'or nm=='FxWaves'then local uc=child:
+FindFirstChildOfClass('UICorner')if uc then uc.CornerRadius=r end end end if P.
+surfCorner then P.surfCorner.CornerRadius=r end end function P.fades(dt)local
+goal=(P.state=='leaving'or P.tucked)and 0 or 1 local a=ease(P.a,goal,goal==1 and
+9 or(P.tucked and 60 or 10),dt)local shown=goal==1 or a>0.01 if P.root.Visible~=
+shown then P.root.Visible=shown end if goal==1 and a>0.995 then a=1 end if a~=P.
+a then P.a=a P.root.GroupTransparency=1-a if P.shadow then pcall(function()P.
+shadow.Transparency=_G._nv_glowT(P.shadow,1-0.55*a)end)end end local rg=(P.open
+and P.h.x>HC+24)and 1 or 0 local ra=ease(P.rowA,rg,rg==1 and 12 or 26,dt)if math
+.abs(ra-rg)<0.01 then ra=rg end if ra~=P.rowA then P.rowA=ra P.row.Visible=ra>0
+P.row.GroupTransparency=1-ra end if P.sheenT then P.sheenT+=dt local k=P.sheenT/
+1.1 if k>=1 then P.sheenT=nil P.sheen.Visible=false elseif k>0 then P.sheen.
+Visible=true local e=k<0.5 and 2*k*k or 1-(-2*k+2)^2/2 P.sheenGrad.Offset=
+Vector2.new(lerp(-1,1,e),0)end end end function P.stop()if P.conn then P.conn:
+Disconnect()P.conn=nil end if P.sg then pcall(function()P.sg:Destroy()end)P.sg=
+nil end P.state='done'end local function frame(dt)local now=os.clock()local bar=
+_G._nv_islandBar P.tucked=P.state=='live'and bar~=nil and bar.covers~=nil and
+bar.covers()if P.tucked then P.open,P.touchOpen,P.overAt=false,nil,nil else P.
+hoverStep(now)end P.timer(dt,now)P.shape(dt)P.fades(dt)if P.state=='leaving'and
+P.a<0.01 then P.stop()end end function P.start()local discordLast=gatedRun or
+copiedBefore()local tail=nil for _,s in SPEC do if s.key=='plus'and _G.
 _nv_plus_perms==true then continue end if s.key=='discord'and discordLast then
 tail=s else slides[#slides+1]=s end end if tail then slides[#slides+1]=tail end
 P.build()for _,s in slides do P.buildSlide(s)end P.buildRow()P.wire()P.state=
@@ -40381,12 +40386,33 @@ find('novoline',1,true)then return text end return(text:gsub(
 '[Nn][Oo][Vv][Oo][Ll][Ii][Nn][Ee]',function(m)if m==m:upper()then return'YUNK'
 end if m==m:lower()then return'yunk'end if m:sub(1,1)==m:sub(1,1):upper()then
 return'Yunk'end return'yunk'end))end local hooked=setmetatable({},{__mode='k'})
-local function fixLabel(obj)local ok,txt=pcall(function()return obj.Text end)if
-not ok or type(txt)~='string'then return end if not txt:lower():find('novoline',
-1,true)then return end local fixed=fixBrand(txt)if fixed~=txt then pcall(
-function()obj.Text=fixed end)end end local function watch(obj)if typeof(obj)~=
-'Instance'then return end local cls=obj.ClassName if cls~='TextLabel'and cls~=
-'TextButton'and cls~='TextBox'then return end if hooked[obj]then return end
+local fxStyled=setmetatable({},{__mode='k'})local function findBillboard(obj)
+local p=obj for _=1,10 do p=p.Parent if not p then return nil end if p:IsA(
+'BillboardGui')then return p end end return nil end local function
+styleBillboard(bg,tries)if not(bg and bg.Parent)or fxStyled[bg]then return end
+local has=false local best,bestArea,bestRadius=nil,0,nil for _,d in ipairs(bg:
+GetDescendants())do if d:IsA('TextLabel')then local ok,t=pcall(function()return
+d.Text end)if ok and type(t)=='string'and t:upper():find('YUNK',1,true)then has=
+true end end if d:IsA('GuiObject')and(d:IsA('Frame')or d:IsA('CanvasGroup')or d:
+IsA('ImageLabel'))then local uc=d:FindFirstChildOfClass('UICorner')if uc then
+local sz=d.AbsoluteSize local area=sz.X*sz.Y if area>100 and area>=bestArea then
+best,bestArea,bestRadius=d,area,uc.CornerRadius end end end end if not has then
+return end if not best then tries=(tries or 0)-1 if tries>0 then task.delay(0.35
+,function()styleBillboard(bg,tries)end)end return end fxStyled[bg]=true local
+radius=14 if typeof(bestRadius)=='UDim'then local h=best.AbsoluteSize.Y radius=
+bestRadius.Scale>0 and math.floor(h*bestRadius.Scale/2+0.5)or math.floor(
+bestRadius.Offset)if radius<=0 then radius=14 end end if _G._nv_fx then pcall(_G
+._nv_fx.attach,best,radius,{waves=false,line=false,strength=0.95,z=1})end end
+local function scheduleBillboard(bg)if not bg or fxStyled[bg]then return end
+task.delay(0.25,function()styleBillboard(bg,4)end)end local function fixLabel(
+obj)local ok,txt=pcall(function()return obj.Text end)if not ok or type(txt)~=
+'string'then return end local lower=txt:lower()if lower:find('novoline',1,true)
+then local fixed=fixBrand(txt)if fixed~=txt then pcall(function()obj.Text=fixed
+end)end txt=fixed end if txt:upper():find('YUNK',1,true)then local bg=
+findBillboard(obj)if bg then scheduleBillboard(bg)end end end local function
+watch(obj)if typeof(obj)~='Instance'then return end local cls=obj.ClassName if
+cls=='BillboardGui'then scheduleBillboard(obj)return end if cls~='TextLabel'and
+cls~='TextButton'and cls~='TextBox'then return end if hooked[obj]then return end
 hooked[obj]=true fixLabel(obj)pcall(function()obj:GetPropertyChangedSignal(
 'Text'):Connect(function()fixLabel(obj)end)end)end pcall(function()game.
 DescendantAdded:Connect(watch)end)end end)(...)

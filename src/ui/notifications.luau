@@ -452,6 +452,7 @@ do
 					ZIndex = 12,
 				})
 				_G._nv_glass(btn, 15, true)
+				if _G._nv_fx then pcall(_G._nv_fx.attach, btn, 15, { waves = false, line = false, strength = 0.9 }) end
 				local icon = createInstance("ImageLabel", {
 					Parent = btn,
 					BackgroundTransparency = 1,

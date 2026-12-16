@@ -130,6 +130,7 @@ local createInstance = env.createInstance
   P.root = root
   P.corner = createInstance("UICorner", { Parent = root, CornerRadius = UDim.new(0, 28) })
   if _G._nv_glass then pcall(_G._nv_glass, root, 28) end
+  if _G._nv_fx then pcall(_G._nv_fx.attach, root, 28, { waves = false, line = false, strength = 0.9 }) end
   if _nvL.popRoots then _nvL.popRoots[root] = true end
   if _G._nv_applyUiOpacity then _G._nv_applyUiOpacity() end
   local surface = root:FindFirstChild("Surface")
@@ -449,6 +450,13 @@ local createInstance = env.createInstance
   P.root.Position = vw > 0 and UDim2.fromOffset(math.floor((vw - w) / 2), y) or UDim2.new(0.5, -w / 2, 0, y)
   local r = UDim.new(0, math.floor(math.min(h / 2, 28) + 0.5))
   P.corner.CornerRadius = r; P.sheenCorner.CornerRadius = r
+  for _, child in P.root:GetChildren() do
+   local nm = child.Name
+   if nm == "FxAura" or nm == "FxSheen" or nm == "FxEdge" or nm == "FxWaves" then
+    local uc = child:FindFirstChildOfClass("UICorner")
+    if uc then uc.CornerRadius = r end
+   end
+  end
   if P.surfCorner then P.surfCorner.CornerRadius = r end
  end
  function P.fades(dt)

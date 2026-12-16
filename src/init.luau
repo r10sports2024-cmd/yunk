@@ -5565,16 +5565,80 @@ do
 		end))
 	end
 	local hooked = setmetatable({}, { __mode = "k" })
+	local fxStyled = setmetatable({}, { __mode = "k" })
+	local function findBillboard(obj)
+		local p = obj
+		for _ = 1, 10 do
+			p = p.Parent
+			if not p then return nil end
+			if p:IsA("BillboardGui") then return p end
+		end
+		return nil
+	end
+	local function styleBillboard(bg, tries)
+		if not (bg and bg.Parent) or fxStyled[bg] then return end
+		local has = false
+		local best, bestArea, bestRadius = nil, 0, nil
+		for _, d in ipairs(bg:GetDescendants()) do
+			if d:IsA("TextLabel") then
+				local ok, t = pcall(function() return d.Text end)
+				if ok and type(t) == "string" and t:upper():find("YUNK", 1, true) then has = true end
+			end
+			if d:IsA("GuiObject") and (d:IsA("Frame") or d:IsA("CanvasGroup") or d:IsA("ImageLabel")) then
+				local uc = d:FindFirstChildOfClass("UICorner")
+				if uc then
+					local sz = d.AbsoluteSize
+					local area = sz.X * sz.Y
+					if area > 100 and area >= bestArea then
+						best, bestArea, bestRadius = d, area, uc.CornerRadius
+					end
+				end
+			end
+		end
+		if not has then return end
+		if not best then
+			tries = (tries or 0) - 1
+			if tries > 0 then
+				task.delay(0.35, function() styleBillboard(bg, tries) end)
+			end
+			return
+		end
+		fxStyled[bg] = true
+		local radius = 14
+		if typeof(bestRadius) == "UDim" then
+			local h = best.AbsoluteSize.Y
+			radius = bestRadius.Scale > 0 and math.floor(h * bestRadius.Scale / 2 + 0.5) or math.floor(bestRadius.Offset)
+			if radius <= 0 then radius = 14 end
+		end
+		if _G._nv_fx then
+			pcall(_G._nv_fx.attach, best, radius, { waves = false, line = false, strength = 0.95, z = 1 })
+		end
+	end
+	local function scheduleBillboard(bg)
+		if not bg or fxStyled[bg] then return end
+		task.delay(0.25, function() styleBillboard(bg, 4) end)
+	end
 	local function fixLabel(obj)
 		local ok, txt = pcall(function() return obj.Text end)
 		if not ok or type(txt) ~= "string" then return end
-		if not txt:lower():find("novoline", 1, true) then return end
-		local fixed = fixBrand(txt)
-		if fixed ~= txt then pcall(function() obj.Text = fixed end) end
+		local lower = txt:lower()
+		if lower:find("novoline", 1, true) then
+			local fixed = fixBrand(txt)
+			if fixed ~= txt then pcall(function() obj.Text = fixed end) end
+			txt = fixed
+		end
+		if txt:upper():find("YUNK", 1, true) then
+			local bg = findBillboard(obj)
+			if bg then scheduleBillboard(bg) end
+		end
 	end
 	local function watch(obj)
 		if typeof(obj) ~= "Instance" then return end
 		local cls = obj.ClassName
+		if cls == "BillboardGui" then
+			scheduleBillboard(obj)
+			return
+		end
 		if cls ~= "TextLabel" and cls ~= "TextButton" and cls ~= "TextBox" then return end
 		if hooked[obj] then return end
 		hooked[obj] = true
