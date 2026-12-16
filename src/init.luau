@@ -1301,8 +1301,6 @@ end)
 do
     local qot = queue_on_teleport or queueonteleport
     if type(qot) == "function" then
-        local _s = {104,116,116,112,115,58,47,47,110,111,118,111,108,105,110,101,46,112,114,111}
-        local _u = "" for _,v in _s do _u = _u .. string.char(v) end
         qot([[
             do
                 local LOCK = "Yunk/.exec_lock"
@@ -1320,7 +1318,7 @@ do
             end)
             if ok and type(data) == "table" and data.autoExecEnabled == false then return end
             if not game:IsLoaded() then game.Loaded:Wait() end
-            loadstring(game:HttpGet("]] .. _u .. [["))()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/r10sports2024-cmd/yunk/main/public/yunk.lua"))()
         ]])
     end
 end
