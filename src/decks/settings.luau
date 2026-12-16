@@ -151,6 +151,45 @@ local tween = env.tween
    {cat = "Appearance", group = "Theme", kind = "button", label = "Replay intro", desc = "Watch the welcome tour again", keys = "intro welcome tour tutorial onboarding setup",
     button = "Replay",
     run = function() if _G._nv_replayIntro then _G._nv_replayIntro() end end},
+   flag("Appearance", "Effects", "Visual effects", "Animated waves, glow and neon borders on cards, dock and notifications", "effects vfx visual waves glow border animation neon cards",
+    function() return not _G._nv_fx or _G._nv_fx.get().enabled end,
+    function(v) if _G._nv_fx then _G._nv_fx.setEnabled(v) end end),
+   {cat = "Appearance", group = "Effects", kind = "chips", label = "Effect palette", desc = "Color preset for the visual effects", keys = "effects palette colors preset visual vfx",
+    options = function()
+     local opts = {}
+     for _, name in _G._nv_fx.presetNames() do opts[#opts + 1] = {name, name:sub(1, 1):upper() .. name:sub(2)} end
+     opts[#opts + 1] = {"custom", "Custom"}
+     return opts
+    end,
+    get = function() return _G._nv_fx.paletteName() end,
+    set = function(v) if v ~= "custom" then _G._nv_fx.applyPalette(v) end end},
+   {cat = "Appearance", group = "Effects", kind = "slider", label = "Effect brightness", desc = "How strong the glow and waves look", keys = "effects intensity brightness opacity strength visual vfx",
+    min = 0, max = 100,
+    fmt = function(v) return v .. "%" end,
+    get = function() return math.floor(_G._nv_fx.get().intensity * 100 + 0.5) end,
+    live = function(v) _G._nv_fx.setIntensity(v, true) end,
+    set = function(v) _G._nv_fx.setIntensity(v) end},
+   {cat = "Appearance", group = "Effects", kind = "text", label = "Effect color 1", desc = "Hex color for the first effect color", keys = "effects color hex visual vfx", boxW = 96,
+    placeholder = "#9A70FF",
+    get = function() return _G._nv_fx.get().hex[1] end,
+    set = function(val)
+     local h = _G._nv_fx.get().hex
+     if not _G._nv_fx.setColors(val, h[2], h[3]) and _nvL.notify then _nvL.notify("Effects", "Invalid color. Use #RRGGBB.") end
+    end},
+   {cat = "Appearance", group = "Effects", kind = "text", label = "Effect color 2", desc = "Hex color for the second effect color", keys = "effects color hex visual vfx", boxW = 96,
+    placeholder = "#54C6FF",
+    get = function() return _G._nv_fx.get().hex[2] end,
+    set = function(val)
+     local h = _G._nv_fx.get().hex
+     if not _G._nv_fx.setColors(h[1], val, h[3]) and _nvL.notify then _nvL.notify("Effects", "Invalid color. Use #RRGGBB.") end
+    end},
+   {cat = "Appearance", group = "Effects", kind = "text", label = "Effect color 3", desc = "Hex color for the third effect color", keys = "effects color hex visual vfx", boxW = 96,
+    placeholder = "#FF6CBE",
+    get = function() return _G._nv_fx.get().hex[3] end,
+    set = function(val)
+     local h = _G._nv_fx.get().hex
+     if not _G._nv_fx.setColors(h[1], h[2], val) and _nvL.notify then _nvL.notify("Effects", "Invalid color. Use #RRGGBB.") end
+    end},
    {cat = "Updates", group = "Updates", kind = "button", label = "What's new", desc = "See what changed in each Yunk update", keys = "updates update log changelog whats new patch notes version",
     button = "Open",
     run = function() if _G._nv_updates then _G._nv_updates.open() end end},
@@ -437,7 +476,7 @@ local tween = env.tween
   {"General", {"Commands", "Keybinds", "Alerts", "Session", "Windows", "Performance", "Sound"}},
   {"Configs", {"Configs", "Saved configs"}},
   {"Music", {"Source", "Spotify", "Apple Music", "Library"}},
-  {"Appearance", {"Theme", "Look", "Wallpaper", "Transparency", "Behavior", "Roblox UI", "Layouts", "Saved layouts"}},
+  {"Appearance", {"Effects", "Theme", "Look", "Wallpaper", "Transparency", "Behavior", "Roblox UI", "Layouts", "Saved layouts"}},
   {"Chat & Identity", {"Identity", "Nametags", "Chat protection", "Logging"}},
   {"Tools", {"Imports"}},
   {"Updates", {"Updates"}},
@@ -1046,7 +1085,12 @@ local tween = env.tween
  function kinds.chips(parent, spec, x, y, W, compact)
   local opts, widths, total = spec.options(), {}, 0
   for n, opt in opts do
-   widths[n] = textService:GetTextSize(opt[2], 12, Enum.Font.GothamBold, Vector2.new(200, 28)).X + 28
+   local w0 = textService:GetTextSize(opt[2], 12, Enum.Font.GothamBold, Vector2.new(200, 28)).X
+   local tOpt = _G._nv_i18n and _G._nv_i18n.t(opt[2]) or opt[2]
+   if tOpt ~= opt[2] then
+    w0 = math.max(w0, textService:GetTextSize(tOpt, 12, Enum.Font.GothamBold, Vector2.new(200, 28)).X)
+   end
+   widths[n] = w0 + 28
    total += widths[n] + (n > 1 and 6 or 0)
   end
   local inline = compact or total <= W - 14 - 12 - 150

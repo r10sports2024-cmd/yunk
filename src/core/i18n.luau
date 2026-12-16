@@ -963,6 +963,25 @@ local _nvL = env._nvL
 		["Your executor cannot copy text. Use one that supports setclipboard."] = "Seu executor não copia texto. Use um que suporte setclipboard.",
 		["Connected to Spotify"] = "Conectado ao Spotify",
 		["Open the Spotify connection panel"] = "Abrir o painel de conexão do Spotify",
+		-- visual effects settings
+		["Visual effects"] = "Efeitos visuais",
+		["Animated waves, glow and neon borders on cards, dock and notifications"] = "Ondas, brilho e bordas neon animadas nos cartões, dock e notificações",
+		["Effect palette"] = "Paleta dos efeitos",
+		["Color preset for the visual effects"] = "Cores predefinidas para os efeitos visuais",
+		["Ocean"] = "Oceano",
+		["Fire"] = "Fogo",
+		["Candy"] = "Doce",
+		["Custom"] = "Personalizada",
+		["Effect brightness"] = "Brilho dos efeitos",
+		["How strong the glow and waves look"] = "Quão fortes ficam o brilho e as ondas",
+		["Effect color 1"] = "Cor do efeito 1",
+		["Effect color 2"] = "Cor do efeito 2",
+		["Effect color 3"] = "Cor do efeito 3",
+		["Hex color for the first effect color"] = "Cor hexadecimal do primeiro efeito",
+		["Hex color for the second effect color"] = "Cor hexadecimal do segundo efeito",
+		["Hex color for the third effect color"] = "Cor hexadecimal do terceiro efeito",
+		["Invalid color. Use #RRGGBB."] = "Cor inválida. Use #RRGGBB.",
+		["Effects"] = "Efeitos",
 	}
 
 	local MONTHS = {

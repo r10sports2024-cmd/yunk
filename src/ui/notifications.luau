@@ -177,6 +177,7 @@ do
 			Parent = holder,
 		})
 		_G._nv_glass(f, 15)
+		if _G._nv_fx then pcall(_G._nv_fx.attach, f, 15, { waves = false, line = false, strength = 0.9 }) end
 		if _G._nv_themeToast then pcall(_G._nv_themeToast, f) end
 		o.frame = f
 		o.corners = {}

@@ -11,7 +11,6 @@ local userInputService = env.userInputService
 local wrapSg = env.wrapSg
  local SUBTLE = Color3.fromRGB(150, 150, 156)
  local kit = {SUBTLE = SUBTLE}
- local cardFx = require("./cardFx")({ createInstance = createInstance })
  pill.kit = kit
  pill.decks, pill.deckRefresh = {}, {}
  _G._nv_kit, _G._nv_decks, _G._nv_deckRefresh = kit, pill.decks, pill.deckRefresh
@@ -193,7 +192,7 @@ end
    local radius = h <= 60 and math.floor(h / 2) or 28
    _G._nv_glass(c, radius)
    if kit.makeDraggable and h > 48 then kit.makeDraggable(c) end
-   pcall(cardFx.attach, c, radius)
+   if _G._nv_fx then pcall(_G._nv_fx.attach, c, radius, { waves = h >= 80, line = h >= 80 }) end
   end
   if asFrame then pill.setFade(c, 1) end
   table.insert(deck, c)
@@ -961,6 +960,7 @@ end
   })
   island:SetAttribute("NvFade", true)
   _G._nv_glass(island, 18, true)
+  if _G._nv_fx then pcall(_G._nv_fx.attach, island, 18, { waves = false, line = false, strength = 0.9 }) end
   local btn = createInstance("TextButton", {
     Parent = island,
     Text = "",

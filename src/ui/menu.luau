@@ -69,6 +69,7 @@ pill.gradient:Destroy()
 pill.edge:Destroy()
 pill.edge = _G._nv_glass(_nvL.wrap, 26)
 pill.corner.CornerRadius = UDim.new(1, 0)
+if _G._nv_fx then pcall(_G._nv_fx.attach, _nvL.wrap, 26, { waves = false, line = false, strength = 0.9 }) end
 local _wrapUIScale = createInstance("UIScale", { Parent = _nvL.wrap })
 _G._currentScale = 1
 _G._getScale = function() return tonumber(_G._currentScale) or 1 end

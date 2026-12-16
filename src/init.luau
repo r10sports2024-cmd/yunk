@@ -82,6 +82,11 @@ local createInstance = function(className, properties)
 	return object
 end
 
+require("./ui/fx")({
+	createInstance = createInstance,
+	_nvL = _nvL,
+})
+
 do
 require("./ui/styles")({
 	_nvL = _nvL,
@@ -565,6 +570,11 @@ end
 _nvL.notifEnabled = true
 _nvL.welcomeEnabled = true
 _nvL.language = _nvL.language == "pt" and "pt" or "en"
+_nvL.fxEnabled = true
+_nvL.fxIntensity = 100
+_nvL.fxColorA = "#9A70FF"
+_nvL.fxColorB = "#54C6FF"
+_nvL.fxColorC = "#FF6CBE"
 _nvL.menuWallpaper = ""
 _nvL.menuWallpaperOpacity = 0.5
 _nvL.singleTabEnabled = false
@@ -644,6 +654,11 @@ local _nv_profileStore = _G._nv_profileStore or {
 		notifEnabled = true,
 		welcomeEnabled = true,
 		language = "en",
+		fxEnabled = true,
+		fxIntensity = 100,
+		fxColorA = "#9A70FF",
+		fxColorB = "#54C6FF",
+		fxColorC = "#FF6CBE",
 		singleTabEnabled = false,
 		autoHideNavbar = false,
 		placeWindows = false,
@@ -708,6 +723,11 @@ function _nv_profileStore:captureSettings()
 		notifEnabled = _nvL.notifEnabled,
 		welcomeEnabled = _nvL.welcomeEnabled,
 		language = _nvL.language == "pt" and "pt" or "en",
+		fxEnabled = _nvL.fxEnabled ~= false,
+		fxIntensity = tonumber(_nvL.fxIntensity) or 100,
+		fxColorA = tostring(_nvL.fxColorA or "#9A70FF"),
+		fxColorB = tostring(_nvL.fxColorB or "#54C6FF"),
+		fxColorC = tostring(_nvL.fxColorC or "#FF6CBE"),
 		singleTabEnabled = _nvL.singleTabEnabled,
 		autoHideNavbar = _nvL.autoHideNavbar,
 		placeWindows = _nvL.placeWindows,
@@ -782,6 +802,11 @@ function _nv_profileStore:applySettings(data)
 	if type(src.notifEnabled)     == "boolean" then _nvL.notifEnabled = src.notifEnabled end
 	if type(src.welcomeEnabled)   == "boolean" then _nvL.welcomeEnabled = src.welcomeEnabled end
 	if src.language == "pt" then _nvL.language = "pt" else _nvL.language = "en" end
+	if type(src.fxEnabled) == "boolean" then _nvL.fxEnabled = src.fxEnabled end
+	if type(src.fxIntensity) == "number" then _nvL.fxIntensity = math.clamp(src.fxIntensity, 0, 100) end
+	if type(src.fxColorA) == "string" then _nvL.fxColorA = src.fxColorA end
+	if type(src.fxColorB) == "string" then _nvL.fxColorB = src.fxColorB end
+	if type(src.fxColorC) == "string" then _nvL.fxColorC = src.fxColorC end
 	if type(src.singleTabEnabled) == "boolean" then _nvL.singleTabEnabled = src.singleTabEnabled end
 	if type(src.autoHideNavbar)   == "boolean" then _nvL.autoHideNavbar = src.autoHideNavbar end
 	if type(src.placeWindows)     == "boolean" then _nvL.placeWindows = src.placeWindows end
@@ -951,6 +976,7 @@ local sfx = {
 pcall(_nvL.loadSettings)
 _nvL.settingsLoaded = true
 if _G._nv_i18n then pcall(_G._nv_i18n.setLang, _nvL.language, true) end
+if _G._nv_fx then pcall(_G._nv_fx.readSettings) end
 pcall(function()
 	local saved
 	if type(isfile) == "function" and isfile("Yunk/theme.txt") and type(readfile) == "function" then
