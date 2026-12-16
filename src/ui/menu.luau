@@ -1113,15 +1113,7 @@ return require("./themeScene")({
 })
 end)()
 
-;
-(function()
-return require("./wavesFx")({
-	createInstance = createInstance,
-	pill = pill,
-	runService = runService,
-	wrapSg = wrapSg,
-})
-end)()
+
 
 ;
 (function()

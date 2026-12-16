@@ -2387,108 +2387,164 @@ _nv_fluentIcon and _G._nv_fluentIcon(key)==''then return nil end return key end
 end end function __DARKLUA_BUNDLE_MODULES.n():typeof(__modImpl())local v=
 __DARKLUA_BUNDLE_MODULES.cache.n if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.n=v end return v.c end end do local function
-__modImpl()return function(env)local C=env.C local _isMobile=env._isMobile local
-_nvL=env._nvL local createInstance=env.createInstance local pill=env.pill local
-runService=env.runService local saveSettings=env.saveSettings local tween=env.
-tween local userInputService=env.userInputService local wrapSg=env.wrapSg local
-SUBTLE=Color3.fromRGB(150,150,156)local kit={SUBTLE=SUBTLE}pill.kit=kit pill.
-decks,pill.deckRefresh={},{}_G._nv_kit,_G._nv_decks,_G._nv_deckRefresh=kit,pill.
-decks,pill.deckRefresh _G._nv_deckMode=function()return pill.deckMode end _G.
-_nv_stageGui=wrapSg local shade=createInstance('Frame',{Parent=wrapSg,Name=
-'Shade',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(0,0,0),
-BackgroundTransparency=1,BorderSizePixel=0,Active=false,ZIndex=1})local
-shadeFade=createInstance('UIGradient',{Parent=shade,Rotation=90,Transparency=
-NumberSequence.new({NumberSequenceKeypoint.new(0,0.18),NumberSequenceKeypoint.
-new(0.16,0.48),NumberSequenceKeypoint.new(0.45,0.6),NumberSequenceKeypoint.new(1
-,0.2)})})pill.shade=shade local menuWall=createInstance('ImageLabel',{Parent=
-wrapSg,Name='MenuWallpaper',Size=UDim2.fromScale(1,1),Position=UDim2.fromScale(0
-,0),BackgroundTransparency=1,BorderSizePixel=0,Active=false,ZIndex=2,ScaleType=
-Enum.ScaleType.Crop,Image='',ImageTransparency=1})pill.menuWall=menuWall local
-menuWallDim=createInstance('Frame',{Parent=menuWall,Name='Dim',Size=UDim2.
-fromScale(1,1),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=1,
-BorderSizePixel=0,ZIndex=3})pill.menuWallDim=menuWallDim pill.resolveWallpaper=
-function(value)value=tostring(value or''):match('^%s*(.-)%s*$')if value==''then
-return''end if value:match('^%d+$')then return'rbxassetid://'..value end if
-value:match('^rbxassetid://')or value:match('^rbxthumb://')or value:match(
-'^rbxasset://')then return value end if value:match('^https?://')then local ok,
-asset=false,nil pcall(function()if isfolder and not isfolder('Yunk')and
-makefolder then makefolder('Yunk')end local ext=value:lower():match('%.(%a+)$')
-or'png'ext=(ext=='jpg'or ext=='jpeg'or ext=='png'or ext=='webp')and ext or'png'
-local h=5381 for i=1,#value do h=(h*33+value:byte(i))%4294967296 end local file=
-'Yunk/wallpaper_'..string.format('%08x',h)..'.'..ext if not(isfile and isfile(
-file))then local body=_nvL._nvHttpGet and _nvL._nvHttpGet(value,{minLen=64,
-retries=2,retryDelay=0.6})if type(body)~='string'or#body<64 then pcall(function(
-)if type(game.HttpGet)=='function'then body=game:HttpGet(value)end end)end if
-type(body)=='string'and#body>64 and writefile then writefile(file,body)end end
-if isfile and isfile(file)and getcustomasset then ok,asset=pcall(getcustomasset,
-file)end end)if ok and type(asset)=='string'and asset~=''then return asset end
-return nil end return value end pill.paintMenuWall=function()local on=menuWall.
-Image~=''and pill.expanded local opa=math.clamp(_nvL.menuWallpaperOpacity,0,1)
-local info=TweenInfo.new(pill.expanded and 0.4 or 0.3,Enum.EasingStyle.Quad,Enum
-.EasingDirection.Out)tween(menuWall,info,{ImageTransparency=on and opa or 1})
-tween(menuWallDim,info,{BackgroundTransparency=1})end _G._nv_setMenuWallpaper=
-function(value,skipSave)_nvL.menuWallpaper=tostring(value or'')task.spawn(
-function()local asset=pill.resolveWallpaper(_nvL.menuWallpaper)if asset==nil
-then if _nvL.notify then pcall(_nvL.notify,'Wallpaper',
-'Could not load that image. Check the id or link.',4)end return end if menuWall.
-Image~=asset then menuWall.Image=asset end pill.paintMenuWall()end)if not
-skipSave and type(saveSettings)=='function'then pcall(saveSettings)end end _G.
-_nv_clearMenuWallpaper=function()_nvL.menuWallpaper=''menuWall.Image=''pill.
-paintMenuWall()if type(saveSettings)=='function'then pcall(saveSettings)end end
-_G._nv_setMenuWallpaperOpacity=function(n,skipSave)_nvL.menuWallpaperOpacity=
-math.clamp(tonumber(n)or 0.5,0,1)pill.paintMenuWall()if not skipSave and type(
-saveSettings)=='function'then pcall(saveSettings)end end _G._nv_getMenuWallpaper
-=function()return _nvL.menuWallpaper,_nvL.menuWallpaperOpacity end if _nvL.
-menuWallpaper~=''then task.defer(_G._nv_setMenuWallpaper,_nvL.menuWallpaper,true
-)end local MARGIN,TOP,BOTTOM=40,34,90 local corners={}for key,anchor in{tl=
-Vector2.new(0,0),tr=Vector2.new(1,0),bl=Vector2.new(0,1),br=Vector2.new(1,1)}do
-local f=key=='bl'and pill.deck or createInstance('Frame',{Parent=wrapSg})f.Name=
-'Corner_'..key f.AnchorPoint=anchor f.Size=UDim2.fromOffset(1000,600)f.
-BackgroundTransparency=1 f.BorderSizePixel=0 f.ZIndex=12 local scale=f:
-FindFirstChildOfClass('UIScale')or createInstance('UIScale',{Parent=f})corners[
-key]={frame=f,scale=scale,anchor=anchor}end pill.corners=corners local FULL_W,
-FULL_H=1040+2*MARGIN+160,TOP+72+24+(360+14+118)+BOTTOM pill.onScale=function(s)
-local cam=workspace.CurrentCamera local vp=cam and cam.ViewportSize or Vector2.
-new(1280,720)s=math.max(0.1,math.min(s,vp.X/FULL_W,vp.Y/FULL_H))for key,c in
-corners do c.scale.Scale=s local right,bottom=c.anchor.X==1,c.anchor.Y==1 c.
-frame.Position=UDim2.new(c.anchor.X,(right and-MARGIN or MARGIN)*s,c.anchor.Y,(
-bottom and-BOTTOM or TOP)*s)end end pill.onScale(_G._getScale())function kit.
-text(parent,value,font,size,color,x,y,w,h,align)local l=createInstance(
-'TextLabel',{Parent=parent,BackgroundTransparency=1,BorderSizePixel=0,Font=font,
-TextSize=size,TextColor3=color,Text=value,Position=UDim2.fromOffset(x,y),Size=
-UDim2.fromOffset(w,h),ZIndex=20,TextXAlignment=align or Enum.TextXAlignment.Left
-,TextTruncate=Enum.TextTruncate.AtEnd})return l end function kit.icon(parent,
-name,size,x,y,color)local i=createInstance('ImageLabel',{Parent=parent,
-BackgroundTransparency=1,Size=UDim2.fromOffset(size,size),Position=UDim2.
-fromOffset(x,y),ImageColor3=color or SUBTLE,ScaleType=Enum.ScaleType.Fit,ZIndex=
-21})_G._nv_lazyFluent(i,name)return i end function kit.card(deck,name,corner,x,y
-,w,h,bare,asFrame)local c=createInstance((bare or asFrame)and'Frame'or
-'CanvasGroup',{Parent=corners[corner].frame})c:SetAttribute('NvFade',true)if
-asFrame then c.ClipsDescendants=true end local right,bottom=corner=='tr'or
-corner=='br',corner=='bl'or corner=='br'c.Name=name c.AnchorPoint=corners[corner
-].anchor c.Size=UDim2.fromOffset(w,h)c:SetAttribute('RestXS',right and 1 or 0)c:
-SetAttribute('RestX',right and-x or x)c:SetAttribute('RestYS',bottom and 1 or 0)
-c:SetAttribute('RestY',bottom and-y or y)c.Position=pill.restOf(c)c.Visible=
-false c.ZIndex=14 c:SetAttribute('RestW',w)c:SetAttribute('RestH',h)c:
-SetAttribute('Bare',bare and true or false)c.BackgroundTransparency=1 c.
-BorderSizePixel=0 if not asFrame then pill.setFade(c,1)end if not bare then _G.
-_nv_glass(c,h<=60 and math.floor(h/2)or 28)if kit.makeDraggable and h>48 then
-kit.makeDraggable(c)end end if asFrame then pill.setFade(c,1)end table.insert(
-deck,c)return c end local LAYOUT_FILE='Yunk/layout.json'local hs=game:
-GetService('HttpService')local saved={}pcall(function()if isfile and isfile(
-LAYOUT_FILE)then saved=hs:JSONDecode(readfile(LAYOUT_FILE))or{}end end)
-local function cardKey(c)local wid=c:GetAttribute('WidgetId')if type(wid)==
-'string'then return'w/'..wid end for idx,deck in pill.decks do for n,other in
-deck do if other==c then return tostring(idx)..'/'..n..'/'..c.Name end end end
-return end local function saveLayout()pcall(function()if isfolder and not
-isfolder('Yunk')then makefolder('Yunk')end writefile(LAYOUT_FILE,hs:JSONEncode(
-saved))end)end local function remember(c)local key=cardKey(c)if not key then
-return end saved[key]={c:GetAttribute('DragDX')or 0,c:GetAttribute('DragDY')or 0
-,c:GetAttribute('Zoom')or 1,c:GetAttribute('RestW'),c:GetAttribute('RestH'),c:
-GetAttribute('LayoutRev')}saveLayout()end kit.saveCard=remember local prepared={
-}pill.prepareCard=function(c)local key=cardKey(c)or''local off=saved[key]local
-rev=c:GetAttribute('LayoutRev')if type(off)=='table'and rev and off[6]~=rev then
-saved[key]=nil saveLayout()off=nil end if type(off)=='table'then c:SetAttribute(
+__modImpl()return function(env)local createInstance=env.createInstance local
+tweenService=game:GetService('TweenService')local VIOLET=Color3.fromRGB(154,112,
+255)local CYAN=Color3.fromRGB(84,198,255)local PINK=Color3.fromRGB(255,108,190)
+local PALETTE={VIOLET,CYAN,PINK}local counter=0 local API={}local function
+stopOnDestroy(card,tweens)card.Destroying:Connect(function()for _,tw in tweens
+do pcall(function()tw:Cancel()end)end end)end function API.attach(card,radius)if
+typeof(card)~='Instance'then return end counter+=1 local idx=(counter-1)%#
+PALETTE+1 local ca=PALETTE[idx]local cb=PALETTE[idx%#PALETTE+1]local cc=PALETTE[
+(idx+1)%#PALETTE+1]radius=tonumber(radius)or 28 local tweens={}local aura=
+createInstance('Frame',{Parent=card,Name='CardAura',Size=UDim2.fromScale(1,1),
+BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0,BorderSizePixel=0,
+ZIndex=3,Active=false})createInstance('UICorner',{Parent=aura,CornerRadius=UDim.
+new(0,radius)})createInstance('UIGradient',{Parent=aura,Rotation=90,Color=
+ColorSequence.new(ca,cb),Transparency=NumberSequence.new({NumberSequenceKeypoint
+.new(0,0.86),NumberSequenceKeypoint.new(0.42,0.96),NumberSequenceKeypoint.new(1,
+1)})})local sheen=createInstance('Frame',{Parent=card,Name='CardSheen',Size=
+UDim2.fromScale(1,1),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0
+,BorderSizePixel=0,ZIndex=3,Active=false})createInstance('UICorner',{Parent=
+sheen,CornerRadius=UDim.new(0,radius)})local sheenGrad=createInstance(
+'UIGradient',{Parent=sheen,Rotation=35,Offset=Vector2.new(-0.75,0),Color=
+ColorSequence.new(Color3.new(1,1,1)),Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.36,1),
+NumberSequenceKeypoint.new(0.47,0.91),NumberSequenceKeypoint.new(0.53,0.91),
+NumberSequenceKeypoint.new(0.64,1),NumberSequenceKeypoint.new(1,1)})})local
+sheenTw=tweenService:Create(sheenGrad,TweenInfo.new(5+(counter%4)*0.7,Enum.
+EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Offset=Vector2.new(0.75,0)
+})pcall(function()sheenTw:Play()end)tweens[#tweens+1]=sheenTw local edge=
+createInstance('Frame',{Parent=card,Name='CardEdge',Size=UDim2.fromScale(1,1),
+BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3,Active=false})
+createInstance('UICorner',{Parent=edge,CornerRadius=UDim.new(0,radius)})local
+stroke=createInstance('UIStroke',{Parent=edge,ApplyStrokeMode=Enum.
+ApplyStrokeMode.Border,Thickness=1.2,Color=Color3.new(1,1,1),Transparency=0})
+pcall(function()stroke.BorderStrokePosition=Enum.BorderStrokePosition.Inner end)
+local edgeGrad=createInstance('UIGradient',{Parent=stroke,Rotation=0,Color=
+ColorSequence.new({ColorSequenceKeypoint.new(0,ca),ColorSequenceKeypoint.new(
+0.33,cb),ColorSequenceKeypoint.new(0.66,cc),ColorSequenceKeypoint.new(1,ca)}),
+Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.5),
+NumberSequenceKeypoint.new(0.5,0.22),NumberSequenceKeypoint.new(1,0.5)})})local
+edgeTw=tweenService:Create(edgeGrad,TweenInfo.new(8+(counter%3)*1.5,Enum.
+EasingStyle.Linear,Enum.EasingDirection.InOut,-1,false),{Rotation=360})pcall(
+function()edgeTw:Play()end)tweens[#tweens+1]=edgeTw local height=tonumber(card.
+Size.Y.Offset)or 0 if height>=80 then local line=createInstance('Frame',{Parent=
+card,Name='CardTopLine',AnchorPoint=Vector2.new(0.5,0),Position=UDim2.fromScale(
+0.5,0),Size=UDim2.new(0.5,0,0,1),BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=0,BorderSizePixel=0,ZIndex=4,Active=false})local lineGrad
+=createInstance('UIGradient',{Parent=line,Rotation=0,Color=ColorSequence.new(cb,
+cc),Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),
+NumberSequenceKeypoint.new(0.5,0.22),NumberSequenceKeypoint.new(1,1)})})local
+lineTw=tweenService:Create(lineGrad,TweenInfo.new(10+(counter%3)*1.2,Enum.
+EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Offset=Vector2.new(0.25,0)
+})pcall(function()lineTw:Play()end)tweens[#tweens+1]=lineTw end stopOnDestroy(
+card,tweens)end return API end end function __DARKLUA_BUNDLE_MODULES.o():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.o if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.o=v end return v.c end end do
+local function __modImpl()return function(env)local C=env.C local _isMobile=env.
+_isMobile local _nvL=env._nvL local createInstance=env.createInstance local pill
+=env.pill local runService=env.runService local saveSettings=env.saveSettings
+local tween=env.tween local userInputService=env.userInputService local wrapSg=
+env.wrapSg local SUBTLE=Color3.fromRGB(150,150,156)local kit={SUBTLE=SUBTLE}
+local cardFx=__DARKLUA_BUNDLE_MODULES.o()({createInstance=createInstance})pill.
+kit=kit pill.decks,pill.deckRefresh={},{}_G._nv_kit,_G._nv_decks,_G.
+_nv_deckRefresh=kit,pill.decks,pill.deckRefresh _G._nv_deckMode=function()return
+pill.deckMode end _G._nv_stageGui=wrapSg local shade=createInstance('Frame',{
+Parent=wrapSg,Name='Shade',Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.
+new(0,0,0),BackgroundTransparency=1,BorderSizePixel=0,Active=false,ZIndex=1})
+local shadeFade=createInstance('UIGradient',{Parent=shade,Rotation=90,
+Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.18),
+NumberSequenceKeypoint.new(0.16,0.48),NumberSequenceKeypoint.new(0.45,0.6),
+NumberSequenceKeypoint.new(1,0.2)})})pill.shade=shade local menuWall=
+createInstance('ImageLabel',{Parent=wrapSg,Name='MenuWallpaper',Size=UDim2.
+fromScale(1,1),Position=UDim2.fromScale(0,0),BackgroundTransparency=1,
+BorderSizePixel=0,Active=false,ZIndex=2,ScaleType=Enum.ScaleType.Crop,Image='',
+ImageTransparency=1})pill.menuWall=menuWall local menuWallDim=createInstance(
+'Frame',{Parent=menuWall,Name='Dim',Size=UDim2.fromScale(1,1),BackgroundColor3=
+Color3.new(0,0,0),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3})pill.
+menuWallDim=menuWallDim pill.resolveWallpaper=function(value)value=tostring(
+value or''):match('^%s*(.-)%s*$')if value==''then return''end if value:match(
+'^%d+$')then return'rbxassetid://'..value end if value:match('^rbxassetid://')or
+value:match('^rbxthumb://')or value:match('^rbxasset://')then return value end
+if value:match('^https?://')then local ok,asset=false,nil pcall(function()if
+isfolder and not isfolder('Yunk')and makefolder then makefolder('Yunk')end local
+ext=value:lower():match('%.(%a+)$')or'png'ext=(ext=='jpg'or ext=='jpeg'or ext==
+'png'or ext=='webp')and ext or'png'local h=5381 for i=1,#value do h=(h*33+value:
+byte(i))%4294967296 end local file='Yunk/wallpaper_'..string.format('%08x',h)..
+'.'..ext if not(isfile and isfile(file))then local body=_nvL._nvHttpGet and _nvL
+._nvHttpGet(value,{minLen=64,retries=2,retryDelay=0.6})if type(body)~='string'or
+#body<64 then pcall(function()if type(game.HttpGet)=='function'then body=game:
+HttpGet(value)end end)end if type(body)=='string'and#body>64 and writefile then
+writefile(file,body)end end if isfile and isfile(file)and getcustomasset then ok
+,asset=pcall(getcustomasset,file)end end)if ok and type(asset)=='string'and
+asset~=''then return asset end return nil end return value end pill.
+paintMenuWall=function()local on=menuWall.Image~=''and pill.expanded local opa=
+math.clamp(_nvL.menuWallpaperOpacity,0,1)local info=TweenInfo.new(pill.expanded
+and 0.4 or 0.3,Enum.EasingStyle.Quad,Enum.EasingDirection.Out)tween(menuWall,
+info,{ImageTransparency=on and opa or 1})tween(menuWallDim,info,{
+BackgroundTransparency=1})end _G._nv_setMenuWallpaper=function(value,skipSave)
+_nvL.menuWallpaper=tostring(value or'')task.spawn(function()local asset=pill.
+resolveWallpaper(_nvL.menuWallpaper)if asset==nil then if _nvL.notify then
+pcall(_nvL.notify,'Wallpaper','Could not load that image. Check the id or link.'
+,4)end return end if menuWall.Image~=asset then menuWall.Image=asset end pill.
+paintMenuWall()end)if not skipSave and type(saveSettings)=='function'then pcall(
+saveSettings)end end _G._nv_clearMenuWallpaper=function()_nvL.menuWallpaper=''
+menuWall.Image=''pill.paintMenuWall()if type(saveSettings)=='function'then
+pcall(saveSettings)end end _G._nv_setMenuWallpaperOpacity=function(n,skipSave)
+_nvL.menuWallpaperOpacity=math.clamp(tonumber(n)or 0.5,0,1)pill.paintMenuWall()
+if not skipSave and type(saveSettings)=='function'then pcall(saveSettings)end
+end _G._nv_getMenuWallpaper=function()return _nvL.menuWallpaper,_nvL.
+menuWallpaperOpacity end if _nvL.menuWallpaper~=''then task.defer(_G.
+_nv_setMenuWallpaper,_nvL.menuWallpaper,true)end local MARGIN,TOP,BOTTOM=40,34,
+90 local corners={}for key,anchor in{tl=Vector2.new(0,0),tr=Vector2.new(1,0),bl=
+Vector2.new(0,1),br=Vector2.new(1,1)}do local f=key=='bl'and pill.deck or
+createInstance('Frame',{Parent=wrapSg})f.Name='Corner_'..key f.AnchorPoint=
+anchor f.Size=UDim2.fromOffset(1000,600)f.BackgroundTransparency=1 f.
+BorderSizePixel=0 f.ZIndex=12 local scale=f:FindFirstChildOfClass('UIScale')or
+createInstance('UIScale',{Parent=f})corners[key]={frame=f,scale=scale,anchor=
+anchor}end pill.corners=corners local FULL_W,FULL_H=1040+2*MARGIN+160,TOP+72+24+
+(360+14+118)+BOTTOM pill.onScale=function(s)local cam=workspace.CurrentCamera
+local vp=cam and cam.ViewportSize or Vector2.new(1280,720)s=math.max(0.1,math.
+min(s,vp.X/FULL_W,vp.Y/FULL_H))for key,c in corners do c.scale.Scale=s local
+right,bottom=c.anchor.X==1,c.anchor.Y==1 c.frame.Position=UDim2.new(c.anchor.X,(
+right and-MARGIN or MARGIN)*s,c.anchor.Y,(bottom and-BOTTOM or TOP)*s)end end
+pill.onScale(_G._getScale())function kit.text(parent,value,font,size,color,x,y,w
+,h,align)local l=createInstance('TextLabel',{Parent=parent,
+BackgroundTransparency=1,BorderSizePixel=0,Font=font,TextSize=size,TextColor3=
+color,Text=value,Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),
+ZIndex=20,TextXAlignment=align or Enum.TextXAlignment.Left,TextTruncate=Enum.
+TextTruncate.AtEnd})return l end function kit.icon(parent,name,size,x,y,color)
+local i=createInstance('ImageLabel',{Parent=parent,BackgroundTransparency=1,Size
+=UDim2.fromOffset(size,size),Position=UDim2.fromOffset(x,y),ImageColor3=color or
+SUBTLE,ScaleType=Enum.ScaleType.Fit,ZIndex=21})_G._nv_lazyFluent(i,name)return i
+end function kit.card(deck,name,corner,x,y,w,h,bare,asFrame)local c=
+createInstance((bare or asFrame)and'Frame'or'CanvasGroup',{Parent=corners[corner
+].frame})c:SetAttribute('NvFade',true)if asFrame then c.ClipsDescendants=true
+end local right,bottom=corner=='tr'or corner=='br',corner=='bl'or corner=='br'c.
+Name=name c.AnchorPoint=corners[corner].anchor c.Size=UDim2.fromOffset(w,h)c:
+SetAttribute('RestXS',right and 1 or 0)c:SetAttribute('RestX',right and-x or x)c
+:SetAttribute('RestYS',bottom and 1 or 0)c:SetAttribute('RestY',bottom and-y or
+y)c.Position=pill.restOf(c)c.Visible=false c.ZIndex=14 c:SetAttribute('RestW',w)
+c:SetAttribute('RestH',h)c:SetAttribute('Bare',bare and true or false)c.
+BackgroundTransparency=1 c.BorderSizePixel=0 if not asFrame then pill.setFade(c,
+1)end if not bare then local radius=h<=60 and math.floor(h/2)or 28 _G._nv_glass(
+c,radius)if kit.makeDraggable and h>48 then kit.makeDraggable(c)end pcall(cardFx
+.attach,c,radius)end if asFrame then pill.setFade(c,1)end table.insert(deck,c)
+return c end local LAYOUT_FILE='Yunk/layout.json'local hs=game:GetService(
+'HttpService')local saved={}pcall(function()if isfile and isfile(LAYOUT_FILE)
+then saved=hs:JSONDecode(readfile(LAYOUT_FILE))or{}end end)local function
+cardKey(c)local wid=c:GetAttribute('WidgetId')if type(wid)=='string'then return
+'w/'..wid end for idx,deck in pill.decks do for n,other in deck do if other==c
+then return tostring(idx)..'/'..n..'/'..c.Name end end end return end
+local function saveLayout()pcall(function()if isfolder and not isfolder('Yunk')
+then makefolder('Yunk')end writefile(LAYOUT_FILE,hs:JSONEncode(saved))end)end
+local function remember(c)local key=cardKey(c)if not key then return end saved[
+key]={c:GetAttribute('DragDX')or 0,c:GetAttribute('DragDY')or 0,c:GetAttribute(
+'Zoom')or 1,c:GetAttribute('RestW'),c:GetAttribute('RestH'),c:GetAttribute(
+'LayoutRev')}saveLayout()end kit.saveCard=remember local prepared={}pill.
+prepareCard=function(c)local key=cardKey(c)or''local off=saved[key]local rev=c:
+GetAttribute('LayoutRev')if type(off)=='table'and rev and off[6]~=rev then saved
+[key]=nil saveLayout()off=nil end if type(off)=='table'then c:SetAttribute(
 'DragDX',tonumber(off[1])or 0)c:SetAttribute('DragDY',tonumber(off[2])or 0)if
 tonumber(off[4])and tonumber(off[5])then local z=math.clamp(tonumber(off[3])or 1
 ,1,2)kit.applySize(c,tonumber(off[4])*z,tonumber(off[5])*z)end end for _,d in c:
@@ -2890,9 +2946,9 @@ _nv_pressable and not b:GetAttribute('NoPress')then pcall(_G._nv_pressable,b,
 pcall(kit.onRecent)end end function kit.run(text,remember)if remember then kit.
 remember(text)end task.spawn(function()local t=0 while not _G._nv_execCmd and t<
 8 do task.wait(0.1)t+=0.1 end if _G._nv_execCmd then pcall(_G._nv_execCmd,text,
-false)end end)end end end function __DARKLUA_BUNDLE_MODULES.o():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.o if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.o=v end return v.c end end do
+false)end end)end end end function __DARKLUA_BUNDLE_MODULES.p():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.p if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.p=v end return v.c end end do
 local function __modImpl()return{'commands/antilag.luau','commands/body.luau',
 'commands/character.luau','commands/exploit.luau','commands/extras.luau',
 'commands/finalize.luau','commands/fun.luau','commands/misc.luau',
@@ -2922,9 +2978,9 @@ local function __modImpl()return{'commands/antilag.luau','commands/body.luau',
 'panels/touchFling.luau','panels/ugc.luau','panels/vcBypass.luau',
 'panels/zip.luau','tabs/commands.luau','tabs/home.luau','tabs/music.luau',
 'tabs/playerlist.luau','tabs/plus.luau','tabs/scripts.luau','tabs/settings.luau'
-,'tabs/settingsWallpaper.luau','ui/assistant.luau','ui/commandIcons.luau',
-'ui/deckShell.luau','ui/dynamicIsland.luau','ui/fades.luau',
-'ui/floatingPanel.luau','ui/gameDetection.luau','ui/glass.luau',
+,'tabs/settingsWallpaper.luau','ui/assistant.luau','ui/cardFx.luau',
+'ui/commandIcons.luau','ui/deckShell.luau','ui/dynamicIsland.luau',
+'ui/fades.luau','ui/floatingPanel.luau','ui/gameDetection.luau','ui/glass.luau',
 'ui/glassSlider.luau','ui/haptics.luau','ui/hideRobloxUi.luau','ui/icons.luau',
 'ui/inlineMusic.luau','ui/intro.luau','ui/islandBar.luau','ui/islandCards.luau',
 'ui/islandKinds/alert.luau','ui/islandKinds/autoexec.luau',
@@ -2938,10 +2994,10 @@ local function __modImpl()return{'commands/antilag.luau','commands/body.luau',
 'ui/placeWindowPrompt.luau','ui/popKit.luau','ui/promo.luau','ui/robloxUi.luau',
 'ui/selectDropdown.luau','ui/slider.luau','ui/styles.luau','ui/suggested.luau',
 'ui/tabDock.luau','ui/teamDropdown.luau','ui/themePresets.luau','ui/themes.luau'
-,'ui/themeScene.luau','ui/updateLog.luau','ui/wavesFx.luau','ui/widgets.luau',
-'ui/windows.luau'}end function __DARKLUA_BUNDLE_MODULES.p():typeof(__modImpl())
-local v=__DARKLUA_BUNDLE_MODULES.cache.p if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.p=v end return v.c end end do local function
+,'ui/themeScene.luau','ui/updateLog.luau','ui/widgets.luau','ui/windows.luau'}
+end function __DARKLUA_BUNDLE_MODULES.q():typeof(__modImpl())local v=
+__DARKLUA_BUNDLE_MODULES.cache.q if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.q=v end return v.c end end do local function
 __modImpl()return function()local http=game:GetService('HttpService')local FILE=
 'Yunk/assistant.json'local PLUGINS='Yunk/plugins'local MADE='Yunk/AI'local CHATS
 ='Yunk/assistant_chats.json'local PLACES={'ReplicatedStorage','ReplicatedFirst',
@@ -3073,7 +3129,7 @@ nil,'Could not read the reply',true end return data end local function fetch(url
 'function'then return nil end local ok,res=pcall(req,{Url=url,Method='GET'})if
 ok and type(res)=='table'and res.StatusCode==200 and type(res.Body)=='string'
 then return res.Body end return nil,ok and type(res)=='table'and tostring(res.
-StatusCode)or'no reply'end function A.files()return __DARKLUA_BUNDLE_MODULES.p()
+StatusCode)or'no reply'end function A.files()return __DARKLUA_BUNDLE_MODULES.q()
 end local function lines(path)if not table.find(A.files(),path)then return nil,
 'No such file. Use a path from the source file list.'end local body,status=A.
 blobs[path],nil if not body then body,status=fetch(REPO..'/-/raw/main/src/'..
@@ -3598,9 +3654,9 @@ end,clear=A.fresh,chats=A.list,open=A.open,fresh=A.fresh,run=A.run,ask=A.ask,
 present=A.present,ready=A.ready,missing=A.missing,label=A.label,get=A.get,set=A.
 set,check=A.check,brief=A.brief,providers=function()return{{'off','Off'},{
 'openrouter','OpenRouter'},{'openai','OpenAI'},{'anthropic','Anthropic'},{
-'custom','Custom'}}end}end end function __DARKLUA_BUNDLE_MODULES.q():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.q if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.q=v end return v.c end end do
+'custom','Custom'}}end}end end function __DARKLUA_BUNDLE_MODULES.r():typeof(
+__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.r if not v then v={c=
+__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.r=v end return v.c end end do
 local function __modImpl()return function(env)local createInstance=env.
 createInstance local pill=env.pill local runService=env.runService local tween=
 env.tween local wrapSg=env.wrapSg local WHITE=Color3.new(1,1,1)local LEAF,SHADE,
@@ -3792,93 +3848,7 @@ scene()V.island(scene)local on=pill.expanded==true and scene~=nil if not on and
 not V.root then return end V.build()if scene then V.apply(scene)end V.want=on
 and 1 or 0 if V.conn or(not on and V.k==0)then return end V.root.Visible=true V.
 conn=runService.RenderStepped:Connect(V.step)end pill.paintScene=V.paint _G.
-_nv_themeScene=V.paint end end function __DARKLUA_BUNDLE_MODULES.r():typeof(
-__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.r if not v then v={c=
-__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.r=v end return v.c end end do
-local function __modImpl()return function(env)local createInstance=env.
-createInstance local pill=env.pill local runService=env.runService local wrapSg=
-env.wrapSg if not(wrapSg and pill and createInstance and runService)then return
-end local tweenService=game:GetService('TweenService')local VIOLET=Color3.
-fromRGB(154,112,255)local CYAN=Color3.fromRGB(84,198,255)local PINK=Color3.
-fromRGB(255,108,190)local PALETTE={VIOLET,CYAN,PINK}local canvas=createInstance(
-'CanvasGroup',{Parent=wrapSg,Name='YunkWavesFx',Size=UDim2.fromScale(1,1),
-Position=UDim2.fromScale(0,0),BackgroundTransparency=1,BorderSizePixel=0,
-GroupTransparency=1,Visible=false,ZIndex=4})pcall(function()canvas.Interactable=
-false end)local ribbons={}local function ribbon(colorA,colorB,colorC,yFrac,
-height,rotation,speed,phase,transparency)local f=createInstance('Frame',{Parent=
-canvas,Name='Aurora',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,
-yFrac,0),Size=UDim2.new(1.45,0,0,height),BackgroundColor3=Color3.new(1,1,1),
-BackgroundTransparency=transparency,BorderSizePixel=0,Rotation=rotation,ZIndex=1
-})createInstance('UICorner',{Parent=f,CornerRadius=UDim.new(1,0)})local g=
-createInstance('UIGradient',{Parent=f,Rotation=0,Color=ColorSequence.new({
-ColorSequenceKeypoint.new(0,colorA),ColorSequenceKeypoint.new(0.5,colorB),
-ColorSequenceKeypoint.new(1,colorC)}),Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.22,0.72),
-NumberSequenceKeypoint.new(0.5,0.35),NumberSequenceKeypoint.new(0.78,0.72),
-NumberSequenceKeypoint.new(1,1)})})ribbons[#ribbons+1]={f=f,g=g,yFrac=yFrac,
-rotation=rotation,speed=speed,phase=phase}end ribbon(VIOLET,CYAN,PINK,0.8,190,-
-10,0.34,0,0.34)ribbon(CYAN,VIOLET,PINK,0.7,150,8,0.26,2.1,0.42)ribbon(PINK,
-VIOLET,CYAN,0.92,170,-4,0.42,4,0.4)local WAVE_COLS=28 local waves={}
-local function makeWave(color,baseFrac,ampFrac,cycles,speed,phase,thickness,
-transparency)local cols={}for i=0,WAVE_COLS-1 do local x=i/(WAVE_COLS-1)local c=
-createInstance('Frame',{Parent=canvas,Name='Wave',AnchorPoint=Vector2.new(0,0.5)
-,Position=UDim2.new(x,0,1,0),Size=UDim2.new(1/WAVE_COLS,2,0,thickness),
-BackgroundColor3=color,BackgroundTransparency=transparency,BorderSizePixel=0,
-ZIndex=3})cols[#cols+1]={f=c,x=x}end waves[#waves+1]={cols=cols,baseFrac=
-baseFrac,ampFrac=ampFrac,cycles=cycles,speed=speed,phase=phase,transparency=
-transparency}end makeWave(VIOLET,0.085,0.045,1.15,1.15,0,2,0.42)makeWave(CYAN,
-0.065,0.032,1.65,0.85,1.7,1.6,0.52)makeWave(PINK,0.115,0.024,2.25,1.45,3.4,1.4,
-0.64)local dots={}for i=1,18 do local size=2+math.random()*3.5 local color=
-PALETTE[math.random(1,#PALETTE)]local f=createInstance('Frame',{Parent=canvas,
-Name='Dust',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(math.
-random(),math.random()),Size=UDim2.fromOffset(size,size),BackgroundColor3=color,
-BackgroundTransparency=0.3+math.random()*0.5,BorderSizePixel=0,ZIndex=2})
-createInstance('UICorner',{Parent=f,CornerRadius=UDim.new(1,0)})dots[#dots+1]={f
-=f,x=math.random(),y=math.random(),speed=0.014+math.random()*0.032,sway=0.008+
-math.random()*0.02,phase=math.random()*6.28,base=0.3+math.random()*0.45}end
-local function burst()for k=1,2 do local ring=createInstance('Frame',{Parent=
-canvas,Name='OpenRing',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
-fromScale(0.5,0.52),Size=UDim2.fromOffset(80,80),BackgroundTransparency=1,
-BorderSizePixel=0,ZIndex=6})createInstance('UICorner',{Parent=ring,CornerRadius=
-UDim.new(1,0)})local stroke=createInstance('UIStroke',{Parent=ring,Color=k==1
-and VIOLET or CYAN,Thickness=k==1 and 2 or 1.5,Transparency=0.25,ApplyStrokeMode
-=Enum.ApplyStrokeMode.Border})task.delay((k-1)*0.11,function()if not ring.Parent
-then return end pcall(function()tweenService:Create(ring,TweenInfo.new(0.95,Enum
-.EasingStyle.Quint,Enum.EasingDirection.Out),{Size=UDim2.fromOffset(620,620)}):
-Play()tweenService:Create(stroke,TweenInfo.new(0.95,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),{Transparency=1,Thickness=0}):Play()end)task.delay(1,
-function()pcall(function()ring:Destroy()end)end)end)end for _=1,22 do local size
-=3+math.random()*4 local dot=createInstance('Frame',{Parent=canvas,Name=
-'OpenSpark',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.52),
-Size=UDim2.fromOffset(size,size),BackgroundColor3=PALETTE[math.random(1,#PALETTE
-)],BackgroundTransparency=0.08,BorderSizePixel=0,ZIndex=7})createInstance(
-'UICorner',{Parent=dot,CornerRadius=UDim.new(1,0)})local ang=math.random()*math.
-pi*2 local dist=110+math.random()*300 local dx=math.cos(ang)*dist local dy=math.
-sin(ang)*dist*0.62+30 local dur=0.65+math.random()*0.55 pcall(function()
-tweenService:Create(dot,TweenInfo.new(dur,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),{Position=UDim2.new(0.5,dx,0.52,dy),BackgroundTransparency=
-1,Size=UDim2.fromOffset(1,1)}):Play()end)task.delay(dur+0.06,function()pcall(
-function()dot:Destroy()end)end)end end local alpha=0 local wasOpen=false local
-clock=0 local acc=0 local burstArmed=false local conn conn=runService.
-RenderStepped:Connect(function(dt)if canvas.Parent==nil then if conn then conn:
-Disconnect()conn=nil end return end local open=pill.expanded==true if open and
-not wasOpen then burstArmed=true end wasOpen=open local target=open and 1 or 0
-alpha+=(target-alpha)*(1-math.exp(-dt*(open and 7 or 9)))if math.abs(alpha-
-target)<0.005 then alpha=target end canvas.Visible=alpha>0.01 if not canvas.
-Visible then return end canvas.GroupTransparency=1-alpha if burstArmed and alpha
->0.35 then burstArmed=false burst()end acc+=dt if acc<1/30 then return end local
-step=acc clock+=step acc=0 local t=clock for _,rb in ribbons do local s=math.
-sin(t*rb.speed+rb.phase)local c=math.cos(t*rb.speed*0.7+rb.phase)rb.f.Rotation=
-rb.rotation+s*7 rb.f.Position=UDim2.new(0.5+c*0.05,0,rb.yFrac+s*0.035,0)pcall(
-function()rb.g.Offset=Vector2.new(s*0.22,0)end)end local size=canvas.
-AbsoluteSize local vh=math.max(size.Y,1)for _,w in waves do for _,col in w.cols
-do local y=(w.baseFrac+math.sin(col.x*w.cycles*math.pi*2+t*w.speed+w.phase)*w.
-ampFrac+math.sin(col.x*w.cycles*3.1+t*w.speed*0.6+w.phase)*w.ampFrac*0.28)*vh
-col.f.Position=UDim2.new(col.x,0,1,-y)end end for _,d in dots do d.y-=d.speed*
-step if d.y<-0.04 then d.y=1.04 d.x=math.random()end local x=d.x+math.sin(t*0.5+
-d.phase)*d.sway d.f.Position=UDim2.fromScale(x,d.y)d.f.BackgroundTransparency=
-math.clamp(d.base+math.sin(t*1.8+d.phase)*0.25,0.05,0.95)end end)_G._nv_wavesFx=
-{burst=burst,canvas=canvas}end end function __DARKLUA_BUNDLE_MODULES.s():typeof(
+_nv_themeScene=V.paint end end function __DARKLUA_BUNDLE_MODULES.s():typeof(
 __modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.s if not v then v={c=
 __modImpl()}__DARKLUA_BUNDLE_MODULES.cache.s=v end return v.c end end do
 local function __modImpl()return function(env)local C=env.C local _nvL=env._nvL
@@ -5707,78 +5677,76 @@ and pill.expanded then _G._nv_collapsePill()else _nvL.setActiveTab(i,true)end
 end)_nvL.navIcons[i]={button=item,img=img,wide=14+20+6+textW+16,select=function(
 on,instant)selected=on paint(instant)end,reset=function()hovered=false focused=
 false paint(true)end}paint(true)x+=pill.dock.w+pill.dock.gap end end pill.
-paintNavigation(true);(function()return __DARKLUA_BUNDLE_MODULES.o()({C=C,
+paintNavigation(true);(function()return __DARKLUA_BUNDLE_MODULES.p()({C=C,
 _isMobile=_isMobile,_nvL=_nvL,createInstance=createInstance,pill=pill,runService
 =runService,saveSettings=saveSettings,tween=tween,userInputService=
 userInputService,wrapSg=wrapSg})end)();(function()return
-__DARKLUA_BUNDLE_MODULES.q()()end)();(function()return __DARKLUA_BUNDLE_MODULES.
-r()({createInstance=createInstance,pill=pill,runService=runService,tween=tween,
-wrapSg=wrapSg})end)();(function()return __DARKLUA_BUNDLE_MODULES.s()({
-createInstance=createInstance,pill=pill,runService=runService,wrapSg=wrapSg})end
-)();(function()return __DARKLUA_BUNDLE_MODULES.t()({C=C,_nvL=_nvL,createInstance
-=createInstance,pill=pill,players=players,wrapSg=wrapSg})end)()xpcall(function()
-return __DARKLUA_BUNDLE_MODULES.u()({C=C,_nvL=_nvL,createInstance=createInstance
-,pill=pill,players=players,runService=runService,tween=tween,userInputService=
-userInputService,wrapSg=wrapSg})end,function(err)warn('Yunk widgets: '..
-tostring(err))end)do local queued,opened,busy={},{},{}local function warmPanel(
-idx)if _tabBuilt[idx]or not builders[idx]then return end if not contentFrames[
-idx]or not contentFrames[idx].Parent then _nv_createTabFrame(idx,false)end
-_nv_ensureTabBuilt(idx)local cf=contentFrames[idx]if cf and _nvL.activeIndex~=
-idx then cf.Visible=false end end _G._nv_buildTab=function(idx)if type(idx)~=
-'number'or idx<=1 then return true end if busy[idx]then return false end opened[
-idx]=true busy[idx]=true local job=queued[idx]queued[idx]=nil if job then local
-ok,err=pcall(job)if not ok then warn('Yunk: tab '..tostring(idx)..
-' failed to load: '..tostring(err))end end pcall(warmPanel,idx)busy[idx]=false
-if(job or pill.deckMode~=idx)and pill.expanded and _nvL.activeIndex==idx and
-pill.showDeck then pcall(pill.showDeck,true)end return true end _G._nv_queueTab=
-function(idx,job)if type(job)~='function'then return end if type(idx)~='number'
-or idx<=1 or opened[idx]then local ok,err=pcall(job)if not ok then warn(
-'Yunk: tab '..tostring(idx)..' failed to load: '..tostring(err))end if type(idx)
-=='number'and idx>1 and _nvL.activeIndex==idx and pill.showDeck then pcall(pill.
-showDeck,true)end return end queued[idx]=job end task.spawn(function()while not
-_G._nv_homeReady and _nvL.wrap and _nvL.wrap.Parent do task.wait(0.05)end for
-idx=2,#ICONS do if not(_nvL.wrap and _nvL.wrap.Parent)then break end if not
-opened[idx]then local spins=0 while not builders[idx]and not opened[idx]and _nvL
-.wrap.Parent and spins<400 do spins+=1 task.wait(0.05)end if _nvL.wrap and _nvL.
-wrap.Parent and not opened[idx]then _G._nv_buildTab(idx)end end task.wait()end
-end)end(function()return __DARKLUA_BUNDLE_MODULES.v()({C=C,_nvClear=_nvClear,
-_nvL=_nvL,createInstance=createInstance,pill=pill,players=players,tween=tween,
-tweenService=tweenService,userInputService=userInputService,wrapSg=wrapSg})end)(
-)_G._nvNavTabSoundId='rbxassetid://1180994874'_G._nvOpenSoundId=
-'rbxassetid://255881176'_G._nv_playOpenSound=function(closing)local snd=
-createInstance('Sound',{Name=closing and'NV_Close'or'NV_Open',SoundId=_G.
-_nvOpenSoundId,Volume=0.8,PlaybackSpeed=closing and 0.7 or 0.9,Parent=game:
-GetService('SoundService')})pcall(function()snd:Play()end)game:GetService(
-'Debris'):AddItem(snd,3)end _G._nvEnsureNavTabSound=function(play)if not play
-then return end local snd=_G._nvNavTabSound if not(snd and snd.Parent)then snd=
-createInstance('Sound',{Name='NV_NavTab',Volume=0.8,SoundId=_G._nvNavTabSoundId,
-Parent=game:GetService('SoundService')})_G._nvNavTabSound=snd end snd.
-TimePosition=0 pcall(function()snd:Play()end)end _G._nvCmdClickSoundUrl=
-'https://pomf2.lain.la/f/fw30ngxi.mp3'task.spawn(function()pcall(function()local
-file='Yunk/sfx_forward.mp3'if not isfile(file)then if not isfolder('Yunk')then
-makefolder('Yunk')end local body=_nvL._nvHttpGet and _nvL._nvHttpGet(_G.
-_nvCmdClickSoundUrl,{minLen=1024,retries=2,retryDelay=0.6})if type(body)~=
-'string'or#body<1024 then return end writefile(file,body)end _G._nvCmdClickSound
-=createInstance('Sound',{Name='NV_CmdClick',Volume=0.015,SoundId=getcustomasset(
-file),Parent=game:GetService('SoundService')})end)end)_G._nvPlayCmdClick=
-function()local snd=_G._nvCmdClickSound if not(snd and snd.Parent)then return
-end snd.TimePosition=0 pcall(function()snd:Play()end)end pill.tabsChanged=
-function()saveSettings()if _G._nv_settingsRefresh then task.defer(_G.
-_nv_settingsRefresh)end end _G._nv_tabs={state=function()return _nvL.tabOrder,
-_nvL.tabHidden,_nvL.startTab end,name=function(idx)return ICONS[idx]and(ICONS[
-idx].name=='Playerlist'and'Players'or ICONS[idx].name)or''end,move=function(idx,
-by)local at=table.find(_nvL.tabOrder,idx)local to=at and at+by if not to or to<1
-or to>#_nvL.tabOrder then return end _nvL.tabOrder[at],_nvL.tabOrder[to]=_nvL.
-tabOrder[to],_nvL.tabOrder[at]pill.paintNavigation(false)pill.tabsChanged()end,
-hide=function(idx,on)if idx==6 or not ICONS[idx]then return end _nvL.tabHidden[
-idx]=on and true or nil if on and _nvL.startTab==idx then _nvL.startTab=0 end if
-on and _nvL.activeIndex==idx then _nvL.setActiveTab(6,true)else pill.
-paintNavigation(false)end pill.tabsChanged()end,open=function(idx)if not ICONS[
-idx]then return end if not _nvL.wrap.Visible and _G._nv_setWrapVisible then _G.
-_nv_setWrapVisible(true)end _nvL.setActiveTab(idx,true)end,start=function(idx)
-_nvL.startTab=(_nvL.startTab==idx or _nvL.tabHidden[idx])and 0 or idx pill.
-tabsChanged()end}_nvL.cardHiddenList=function()local list={}for key in _nvL.
-cardHidden do list[#list+1]=key end table.sort(list)return list end _G.
+__DARKLUA_BUNDLE_MODULES.r()()end)();(function()return __DARKLUA_BUNDLE_MODULES.
+s()({createInstance=createInstance,pill=pill,runService=runService,tween=tween,
+wrapSg=wrapSg})end)();(function()return __DARKLUA_BUNDLE_MODULES.t()({C=C,_nvL=
+_nvL,createInstance=createInstance,pill=pill,players=players,wrapSg=wrapSg})end
+)()xpcall(function()return __DARKLUA_BUNDLE_MODULES.u()({C=C,_nvL=_nvL,
+createInstance=createInstance,pill=pill,players=players,runService=runService,
+tween=tween,userInputService=userInputService,wrapSg=wrapSg})end,function(err)
+warn('Yunk widgets: '..tostring(err))end)do local queued,opened,busy={},{},{}
+local function warmPanel(idx)if _tabBuilt[idx]or not builders[idx]then return
+end if not contentFrames[idx]or not contentFrames[idx].Parent then
+_nv_createTabFrame(idx,false)end _nv_ensureTabBuilt(idx)local cf=contentFrames[
+idx]if cf and _nvL.activeIndex~=idx then cf.Visible=false end end _G.
+_nv_buildTab=function(idx)if type(idx)~='number'or idx<=1 then return true end
+if busy[idx]then return false end opened[idx]=true busy[idx]=true local job=
+queued[idx]queued[idx]=nil if job then local ok,err=pcall(job)if not ok then
+warn('Yunk: tab '..tostring(idx)..' failed to load: '..tostring(err))end end
+pcall(warmPanel,idx)busy[idx]=false if(job or pill.deckMode~=idx)and pill.
+expanded and _nvL.activeIndex==idx and pill.showDeck then pcall(pill.showDeck,
+true)end return true end _G._nv_queueTab=function(idx,job)if type(job)~=
+'function'then return end if type(idx)~='number'or idx<=1 or opened[idx]then
+local ok,err=pcall(job)if not ok then warn('Yunk: tab '..tostring(idx)..
+' failed to load: '..tostring(err))end if type(idx)=='number'and idx>1 and _nvL.
+activeIndex==idx and pill.showDeck then pcall(pill.showDeck,true)end return end
+queued[idx]=job end task.spawn(function()while not _G._nv_homeReady and _nvL.
+wrap and _nvL.wrap.Parent do task.wait(0.05)end for idx=2,#ICONS do if not(_nvL.
+wrap and _nvL.wrap.Parent)then break end if not opened[idx]then local spins=0
+while not builders[idx]and not opened[idx]and _nvL.wrap.Parent and spins<400 do
+spins+=1 task.wait(0.05)end if _nvL.wrap and _nvL.wrap.Parent and not opened[idx
+]then _G._nv_buildTab(idx)end end task.wait()end end)end(function()return
+__DARKLUA_BUNDLE_MODULES.v()({C=C,_nvClear=_nvClear,_nvL=_nvL,createInstance=
+createInstance,pill=pill,players=players,tween=tween,tweenService=tweenService,
+userInputService=userInputService,wrapSg=wrapSg})end)()_G._nvNavTabSoundId=
+'rbxassetid://1180994874'_G._nvOpenSoundId='rbxassetid://255881176'_G.
+_nv_playOpenSound=function(closing)local snd=createInstance('Sound',{Name=
+closing and'NV_Close'or'NV_Open',SoundId=_G._nvOpenSoundId,Volume=0.8,
+PlaybackSpeed=closing and 0.7 or 0.9,Parent=game:GetService('SoundService')})
+pcall(function()snd:Play()end)game:GetService('Debris'):AddItem(snd,3)end _G.
+_nvEnsureNavTabSound=function(play)if not play then return end local snd=_G.
+_nvNavTabSound if not(snd and snd.Parent)then snd=createInstance('Sound',{Name=
+'NV_NavTab',Volume=0.8,SoundId=_G._nvNavTabSoundId,Parent=game:GetService(
+'SoundService')})_G._nvNavTabSound=snd end snd.TimePosition=0 pcall(function()
+snd:Play()end)end _G._nvCmdClickSoundUrl='https://pomf2.lain.la/f/fw30ngxi.mp3'
+task.spawn(function()pcall(function()local file='Yunk/sfx_forward.mp3'if not
+isfile(file)then if not isfolder('Yunk')then makefolder('Yunk')end local body=
+_nvL._nvHttpGet and _nvL._nvHttpGet(_G._nvCmdClickSoundUrl,{minLen=1024,retries=
+2,retryDelay=0.6})if type(body)~='string'or#body<1024 then return end writefile(
+file,body)end _G._nvCmdClickSound=createInstance('Sound',{Name='NV_CmdClick',
+Volume=0.015,SoundId=getcustomasset(file),Parent=game:GetService('SoundService')
+})end)end)_G._nvPlayCmdClick=function()local snd=_G._nvCmdClickSound if not(snd
+and snd.Parent)then return end snd.TimePosition=0 pcall(function()snd:Play()end)
+end pill.tabsChanged=function()saveSettings()if _G._nv_settingsRefresh then task
+.defer(_G._nv_settingsRefresh)end end _G._nv_tabs={state=function()return _nvL.
+tabOrder,_nvL.tabHidden,_nvL.startTab end,name=function(idx)return ICONS[idx]and
+(ICONS[idx].name=='Playerlist'and'Players'or ICONS[idx].name)or''end,move=
+function(idx,by)local at=table.find(_nvL.tabOrder,idx)local to=at and at+by if
+not to or to<1 or to>#_nvL.tabOrder then return end _nvL.tabOrder[at],_nvL.
+tabOrder[to]=_nvL.tabOrder[to],_nvL.tabOrder[at]pill.paintNavigation(false)pill.
+tabsChanged()end,hide=function(idx,on)if idx==6 or not ICONS[idx]then return end
+_nvL.tabHidden[idx]=on and true or nil if on and _nvL.startTab==idx then _nvL.
+startTab=0 end if on and _nvL.activeIndex==idx then _nvL.setActiveTab(6,true)
+else pill.paintNavigation(false)end pill.tabsChanged()end,open=function(idx)if
+not ICONS[idx]then return end if not _nvL.wrap.Visible and _G._nv_setWrapVisible
+then _G._nv_setWrapVisible(true)end _nvL.setActiveTab(idx,true)end,start=
+function(idx)_nvL.startTab=(_nvL.startTab==idx or _nvL.tabHidden[idx])and 0 or
+idx pill.tabsChanged()end}_nvL.cardHiddenList=function()local list={}for key in
+_nvL.cardHidden do list[#list+1]=key end table.sort(list)return list end _G.
 _nv_panels={list=function(idx)local out={}if idx==6 or not ICONS[idx]then return
 out end if idx~=1 and _G._nv_buildTab then pcall(_G._nv_buildTab,idx)end for _,c
 in(pill.decks and pill.decks[idx])or{}do if typeof(c)=='Instance'and c.Name~=

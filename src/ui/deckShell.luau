@@ -11,6 +11,7 @@ local userInputService = env.userInputService
 local wrapSg = env.wrapSg
  local SUBTLE = Color3.fromRGB(150, 150, 156)
  local kit = {SUBTLE = SUBTLE}
+ local cardFx = require("./cardFx")({ createInstance = createInstance })
  pill.kit = kit
  pill.decks, pill.deckRefresh = {}, {}
  _G._nv_kit, _G._nv_decks, _G._nv_deckRefresh = kit, pill.decks, pill.deckRefresh
@@ -189,8 +190,10 @@ end
   c.BackgroundTransparency = 1; c.BorderSizePixel = 0
   if not asFrame then pill.setFade(c, 1) end
   if not bare then
-   _G._nv_glass(c, h <= 60 and math.floor(h / 2) or 28)
+   local radius = h <= 60 and math.floor(h / 2) or 28
+   _G._nv_glass(c, radius)
    if kit.makeDraggable and h > 48 then kit.makeDraggable(c) end
+   pcall(cardFx.attach, c, radius)
   end
   if asFrame then pill.setFade(c, 1) end
   table.insert(deck, c)
