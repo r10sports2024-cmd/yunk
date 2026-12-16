@@ -292,7 +292,12 @@ local wrapSg = env.wrapSg
  end
  local refreshList
  for n, cat in CATS do
-  local w = textService:GetTextSize(cat[2], 12, Enum.Font.GothamBold, Vector2.new(200, 30)).X + 24
+  local catLabel = cat[2]
+  local catTranslated = (_G._nv_i18n and _G._nv_i18n.t(catLabel)) or catLabel
+  local w = math.max(
+   textService:GetTextSize(catLabel, 12, Enum.Font.GothamBold, Vector2.new(300, 30)).X,
+   textService:GetTextSize(catTranslated, 12, Enum.Font.GothamBold, Vector2.new(300, 30)).X
+  ) + 24
   local b = kit.softButton(catBar, 0, 0, w, 28, function() category = cat[1]; paintCats(true); refreshList() end, nil, 14, true)
   b.LayoutOrder = n
   local paper = createInstance("Frame", {

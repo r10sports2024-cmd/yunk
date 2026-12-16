@@ -83,14 +83,14 @@ applying=false local DICT={['Home']='In\u{ed}cio',['Commands']='Comandos',[
 'Os comandos que voc\u{ea} executa aparecem aqui',['Nothing yet']='Nada ainda',[
 'Nothing matches that']='Nada corresponde a isso',['Type a command']=
 'Digite um comando',['Run a command']='Executar um comando',['Quick toggles']=
-'Atalhos r\u{e1}pidos',['Toggles']='Interruptores',['Recent']='Recentes',[
-'Favorites']='Favoritos',['Custom']='Personalizado',['Fly around freely']=
-'Voe livremente',['Walk through walls']='Atravesse paredes',[
-'See everyone through walls']='Veja todos atrav\u{e9}s das paredes',['Float']=
-'Flutuar',['Hover where you stand']='Fique flutuando onde est\u{e1}',[
-'Infinite jump']='Pulo infinito',['Jump again in mid air']=
-'Pule novamente no ar',['Jump']='Pulo',['Try again']='Tentar novamente',[
-'Loading your music']='Carregando sua m\u{fa}sica',['Getting your music ready']=
+'Atalhos r\u{e1}pidos',['Toggles']='Chaves',['Recent']='Recentes',['Favorites']=
+'Favoritos',['Custom']='Personalizado',['Fly around freely']='Voe livremente',[
+'Walk through walls']='Atravesse paredes',['See everyone through walls']=
+'Veja todos atrav\u{e9}s das paredes',['Float']='Flutuar',[
+'Hover where you stand']='Fique flutuando onde est\u{e1}',['Infinite jump']=
+'Pulo infinito',['Jump again in mid air']='Pule novamente no ar',['Jump']='Pulo'
+,['Try again']='Tentar novamente',['Loading your music']=
+'Carregando sua m\u{fa}sica',['Getting your music ready']=
 'Preparando sua m\u{fa}sica',['Getting the player ready']='Preparando o player',
 ['Loading songs']='Carregando m\u{fa}sicas',['Loading your Liked Songs']=
 'Carregando suas m\u{fa}sicas curtidas',['Loading your playlists']=
@@ -375,15 +375,411 @@ applying=false local DICT={['Home']='In\u{ed}cio',['Commands']='Comandos',[
 'Slate and Onyx emotes']='Emotes Slate e Onyx',['Imports']=
 'Importa\u{e7}\u{f5}es',['Tools']='Ferramentas',['Chat log']='Registro do chat',
 ['Join log']='Registro de entradas',['Auto-exec on teleport']=
-'Auto-executar ao teleportar',['Reset to defaults']='Voltar ao padr\u{e3}o'}
-local MONTHS={january='janeiro',february='fevereiro',march='mar\u{e7}o',april=
-'abril',may='maio',june='junho',july='julho',august='agosto',september=
-'setembro',october='outubro',november='novembro',december='dezembro'}local
-WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu='Qui',Fri='Sex',Sat='S\u{e1}b',Sun=
-'Dom'}local function translate(text)if type(text)~='string'or text==''then
-return text end if lang~='pt'then return text end local hit=DICT[text]if hit
-then return hit end local name=text:match('^Welcome back, (.+)$')if name then
-return'Bem-vindo de volta, '..name end local welcome=text:match(
+'Auto-executar ao teleportar',['Reset to defaults']='Voltar ao padr\u{e3}o',[
+'Add a plugin file from your workspace']=
+'Adicione um arquivo de plugin do seu workspace',[
+'Anchor all your character parts (client)']=
+'Ancora todas as partes do seu personagem (cliente)',[
+'Attach a light to yourself']='Prende uma luz em voc\u{ea}',[
+'Auto-grab tools dropped into workspace']=
+'Pega automaticamente ferramentas jogadas no workspace',[
+'Block TeleportService from moving you']=
+'Bloqueia o TeleportService de te mover',['Briefly void yourself then snap back'
+]='Fica invis\u{ed}vel por um instante e volta',['Bypass Adonis admin detection'
+]='Ignora a detec\u{e7}\u{e3}o de admin do Adonis',[
+'Bypass forced first person and zoom limits']=
+'Ignora primeira pessoa for\u{e7}ada e limites de zoom',[
+'Click a player to fling them (SkidFling)']=
+'Clique em um jogador para arremess\u{e1}-lo (SkidFling)',[
+'Click on a timer at your mouse position']=
+'Clique em um timer na posi\u{e7}\u{e3}o do mouse',['Client-side anti-kick hook'
+]='Anti-kick no lado do cliente',['Copy Discord invite']=
+'Copia o convite do Discord',['Copy a join link for your current server']=
+'Copia um link de entrada para este servidor',[
+"Copy a player's UserID to clipboard"]=
+'Copia o UserID de um jogador para a \u{e1}rea de transfer\u{ea}ncia',[
+"Copy a player's user id"]='Copia o ID de usu\u{e1}rio de um jogador',[
+"Copy a player's username to clipboard"]=
+'Copia o nome de usu\u{e1}rio de um jogador para a \u{e1}rea de transfer\u{ea}ncia'
+,['Copy current xyz and cframe']='Copia xyz e cframe atuais',[
+'Copy player username']='Copia o nome do jogador',[
+"Copy target player's animation"]='Copia a anima\u{e7}\u{e3}o do jogador alvo',[
+"Copy this game's place id"]='Copia o place id deste jogo',[
+'Creepy looped walk/run anim']=
+'Anima\u{e7}\u{e3}o de andar/correr assustadora em loop',[
+'Delete a named waypoint']='Apaga um waypoint com nome',[
+'Delete all saved waypoints']='Apaga todos os waypoints salvos',[
+'Delete every saved Yunk profile']='Apaga todos os perfis salvos do Yunk',[
+'Disable ESP']='Desliga o ESP',['Disable FTP']='Desliga o FTP',[
+'Disable RakNet desync']='Desliga o desync do RakNet',['Disable X-ray']=
+'Desliga o raio-X',['Disable active toggles and restore default settings']=
+'Desliga os toggles ativos e restaura os padr\u{f5}es',['Disable aimbot']=
+'Desliga o aimbot',['Disable airwalk']='Desliga o airwalk',[
+'Disable all ProximityPrompts']='Desliga todos os ProximityPrompts',[
+'Disable all post-processing effects']=
+'Desliga todos os efeitos de p\u{f3}s-processamento',['Disable anti-AFK']=
+'Desliga o anti-AFK',['Disable anti-kick']='Desliga o anti-kick',[
+'Disable antisit']='Desliga o antisit',['Disable character animations']=
+'Desliga as anima\u{e7}\u{f5}es do personagem',['Disable clickfling']=
+'Desliga o clickfling',['Disable fakelag']='Desliga o fakelag',[
+'Disable global shadows']='Desliga as sombras globais',['Disable hamster ball']=
+'Desliga a bola de hamster',['Disable hoverinventory']=
+'Desliga o hoverinventory',['Disable infinite jump']='Desliga o pulo infinito',[
+'Disable instant proximity prompts']=
+'Desliga os prompts de proximidade instant\u{e2}neos',['Disable invisibility']=
+'Desliga a invisibilidade',['Disable keybind execution']=
+'Desliga a execu\u{e7}\u{e3}o por atalhos',['Disable noclip']='Desliga o noclip'
+,['Disable nojumpcooldown']='Desliga o nojumpcooldown',[
+"Disable others' collision"]='Desliga a colis\u{e3}o com outros jogadores',[
+'Disable purchase prompt popups']='Desliga os popups de compra',['Disable radar'
+]='Desliga o radar',['Disable rewind']='Desliga o rewind',['Disable shaders']=
+'Desliga os shaders',['Disable stationary walk']='Desliga o stationary walk',[
+'Disable superfly mode']='Desliga o modo superfly',['Disable touchfling']=
+'Desliga o touchfling',['Disable wall top teleport']=
+'Desliga o teleporte para o topo de paredes',[
+'Drive the seat you are sitting on']=
+'Dirige o assento em que voc\u{ea} est\u{e1} sentado',[
+'Drop all tools from your backpack']='Solta todas as ferramentas da mochila',[
+'Drop hats as physical objects']=
+'Solta os chap\u{e9}us como objetos f\u{ed}sicos',[
+'Enable X-ray (see through walls)']=
+'Liga o raio-X (ver atrav\u{e9}s das paredes)',['Enable all ProximityPrompts']=
+'Ativa todos os ProximityPrompts',['Enable character animations']=
+'Ativa as anima\u{e7}\u{f5}es do personagem',['Enable global shadows']=
+'Ativa as sombras globais',['Enable keybind execution']=
+'Ativa a execu\u{e7}\u{e3}o por atalhos',[
+'Enable shift-lock (if game has it off)']=
+'Ativa o shift-lock (se o jogo estiver sem)',[
+'Enlarge player hitboxes on your screen']=
+'Aumenta as hitboxes dos jogadores na sua tela',['Enter free camera']=
+'Entra na c\u{e2}mera livre',['Equip click-to-teleport tool']=
+'Equipa a ferramenta de clique para teleportar',[
+'Equip every tool from backpack']='Equipa todas as ferramentas da mochila',[
+'Equip jerk tool']='Equipa a ferramenta de empurr\u{e3}o',['Exit free camera']=
+'Sai da c\u{e2}mera livre',['Extend equipped tool size for reach']=
+'Aumenta o tamanho da ferramenta equipada para alcance',['Fall over']=
+'Cai no ch\u{e3}o',['Find groups of friends in the server']=
+'Encontra grupos de amigos no servidor',['Fire all ClickDetectors in workspace']
+='Aciona todos os ClickDetectors do workspace',['Fire all proximity prompts']=
+'Aciona todos os prompts de proximidade',['Fire proximity prompts matching name'
+]='Aciona prompts de proximidade com o nome informado',[
+'Fire proximity prompts the moment you hold them']=
+'Aciona prompts de proximidade assim que voc\u{ea} os segura',[
+'Float in zero-gravity swim']='Flutua em nata\u{e7}\u{e3}o de gravidade zero',[
+'Fly while spinning like a helicopter']='Voa girando como um helic\u{f3}ptero',[
+'Fly your hat while body is parked under map']=
+'Voa com o chap\u{e9}u enquanto o corpo fica embaixo do mapa',[
+'Focus camera on a named part/model']=
+'Foca a c\u{e2}mera em uma parte/modelo com nome',['Follow player silently']=
+'Segue um jogador silenciosamente',['Freeze yourself in place']=
+'Congela voc\u{ea} no lugar',['Full-speed walk anims while moving slower']=
+'Anima\u{e7}\u{f5}es de andar em velocidade total enquanto anda devagar',[
+'Generate an item']='Gera um item',[
+'Get a tool that drops a waypoint where you click']=
+'Pega uma ferramenta que marca um waypoint onde voc\u{ea} clica',[
+'Give client building tools. Does not replicate.']=
+'D\u{e1} ferramentas de constru\u{e7}\u{e3}o no cliente. N\u{e3}o replica.',[
+'Glide to a player']='Desliza at\u{e9} um jogador',[
+'Go back to the previous song']='Volta para a m\u{fa}sica anterior',[
+'Go back to your own avatar']='Volta para o seu pr\u{f3}prio avatar',[
+'Grab dropped tools from workspace']='Pega ferramentas ca\u{ed}das do workspace'
+,["Hide a player's character"]='Esconde o personagem de um jogador',[
+"Hide the game's own interface"]='Esconde a interface do pr\u{f3}prio jogo',[
+'Hold Ctrl and click to teleport there']=
+'Segure Ctrl e clique para teleportar at\u{e9} o local',[
+'Hop to a random server']='Troca para um servidor aleat\u{f3}rio',[
+'Improved RemoteSpy']='RemoteSpy melhorado',['Inspect player avatar']=
+'Inspeciona o avatar de um jogador',['Join server by Job ID']=
+'Entra no servidor pelo Job ID',['Jump again every time you land']=
+'Pula de novo sempre que aterrissa',['Keep fog removed']=
+'Mant\u{e9}m a n\u{e9}voa removida',['Keep hiding player on respawn']=
+'Continua escondendo o jogador ao renascer',[
+'Keep post-processing effects disabled']=
+'Mant\u{e9}m os efeitos de p\u{f3}s-processamento desligados',[
+'Kill your character']='Mata seu personagem',[
+[[Launch into the air spinning like a firework then explode and reset]] ]=
+'Sobe girando como um foguete, explode e renasce',[
+'Let your character turn again']='Deixa seu personagem girar novamente',[
+'Lie down']='Deita no ch\u{e3}o',['Lie under player']='Deita embaixo do jogador'
+,["Listen to player's voice chat"]='Ouve o chat de voz do jogador',[
+'Load Dex Explorer']='Carrega o Dex Explorer',['Load Infinite Yield']=
+'Carrega o Infinite Yield',['Load RemoteSpy']='Carrega o RemoteSpy',[
+'Load the themes in Yunk/themes again']='Recarrega os temas em Yunk/themes',[
+'Lock lighting brightness']='Trava o brilho da ilumina\u{e7}\u{e3}o',[
+'Lock lighting exposure value']=
+'Trava o valor de exposi\u{e7}\u{e3}o da ilumina\u{e7}\u{e3}o',[
+'Lock the camera to first person']='Trava a c\u{e2}mera em primeira pessoa',[
+'Loop fling a player']='Arremessa um jogador em loop',['Loop jump power/height']
+='Alterna loop de for\u{e7}a/altura do pulo',['Loop walkspeed']=
+'Alterna loop de walkspeed',['Lower graphics for more FPS, undo with unantilag']
+='Reduz os gr\u{e1}ficos para mais FPS, desfa\u{e7}a com unantilag',[
+'Make player invisible']='Deixa o jogador invis\u{ed}vel',[
+'Make your character sit']='Faz seu personagem sentar',[
+'Maximize all light ranges']='Maximiza o alcance de todas as luzes',[
+'Move freecam to player']='Move a freecam at\u{e9} o jogador',[
+'Mute a player in your chat']='Silencia um jogador no seu chat',[
+'Mute all voice chat']='Silencia todo o chat de voz',['Mute player voice chat']=
+'Silencia o chat de voz do jogador',[
+'Nil your character (server-side invisible)']=
+'Anula seu personagem (invis\u{ed}vel no servidor)',['Open Aimbot panel']=
+'Abre o painel do Aimbot',['Open Animation Bundles menu']=
+'Abre o menu de pacotes de anima\u{e7}\u{e3}o',['Open ESP panel']=
+'Abre o painel do ESP',['Open FE chat editor']='Abre o editor de chat FE',[
+'Open RakNet desync panel']='Abre o painel de desync do RakNet',[
+'Open Superfly panel (mouse/touch flight)']=
+'Abre o painel do Superfly (voo com mouse/toque)',[
+'Open TouchFling panel (fling + no-clip toggles)']=
+'Abre o painel do TouchFling (arremessar + noclip)',['Open UGC emote menu']=
+'Abre o menu de emotes UGC',['Open VC bypasser panel']=
+'Abre o painel do bypass de voz',['Open Zip panel; teleport forward']=
+'Abre o painel Zip; teleporta para frente',[
+'Open asseat panel, make people eat your ass.']=
+'Abre o painel asseat, faz pessoas comerem seu traseiro.',[
+[[Open asseat2 panel - weld method. Do not use on shitty executors.]] ]=
+'Abre o painel asseat2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Open automate rule builder']='Abre o construtor de regras do automate',[
+'Open bang control panel']='Abre o painel de controle bang',[
+[[Open bang2 panel - weld method. Do not use on shitty executors.]] ]=
+'Abre o painel bang2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Open dev console']='Abre o console de desenvolvedor',[
+'Open facebang control panel']='Abre o painel de controle facebang',[
+[[Open facebang2 panel - weld method. Do not use on shitty executors.]] ]=
+'Abre o painel facebang2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',
+['Open fakelag panel']='Abre o painel do fakelag',['Open friends online panel']=
+'Abre o painel de amigos online',['Open infinite baseplate panel']=
+'Abre o painel da baseplate infinita',['Open infjump panel']=
+'Abre o painel do pulo infinito',['Open invisible panel']=
+'Abre o painel de invisibilidade',['Open radar panel']='Abre o painel do radar',
+['Open reanim animations panel']=
+'Abre o painel de anima\u{e7}\u{f5}es de reanim',[
+'Open rewind panel (hold key to rewind position)']=
+'Abre o painel do rewind (segure a tecla para voltar a posi\u{e7}\u{e3}o)',[
+'Open shaders panel']='Abre o painel de shaders',['Open the music player panel']
+='Abre o painel do player de m\u{fa}sica',['Open the plugin manager']=
+'Abre o gerenciador de plugins',['Open timestop panel / freeze all players']=
+'Abre o painel do timestop / congela todos os jogadores',[
+'Open voice chat booster']='Abre o amplificador de chat de voz',[
+'Open your saved assistant chats']='Abre suas conversas salvas com o assistente'
+,['Orbit around player']='Orbita ao redor do jogador',[
+'Pack a folder from Yunk/themes into a .nvtheme file']=
+'Empacota uma pasta de Yunk/themes em um arquivo .nvtheme',[
+'Pathfind to xyz or CFrame']='Navega at\u{e9} xyz ou CFrame',[
+'Pause the song that is playing']='Pausa a m\u{fa}sica que est\u{e1} tocando',[
+'Persistent notification (click X to dismiss)']=
+'Notifica\u{e7}\u{e3}o persistente (clique no X para fechar)',[
+'Play Hot Backflip once']='Toca Hot Backflip uma vez',[
+'Play animation by name or ID']='Toca uma anima\u{e7}\u{e3}o pelo nome ou ID',[
+'Play spasm animation']='Toca a anima\u{e7}\u{e3}o de espasmo',[
+'Play your animations at normal speed']=
+'Toca suas anima\u{e7}\u{f5}es na velocidade normal',[
+'Play your animations faster or slower']=
+'Toca suas anima\u{e7}\u{f5}es mais r\u{e1}pido ou devagar',['Prevent AFK kick']
+='Impede o kick por AFK',['Prevent being sat in a seat']=
+'Impede que te sentem em um assento',['Prevent your character from sitting']=
+'Impede seu personagem de sentar',[
+'Put you back on the ground when you fall into the void']=
+'Te devolve ao ch\u{e3}o quando voc\u{ea} cai no vazio',[
+"Re-enable others' collision"]='Reativa a colis\u{e3}o com outros jogadores',[
+'Re-enable sitting']='Reativa o ato de sentar',['Re-enable teleportation']=
+'Reativa o teleporte',['Rejoin this server']='Reentra neste servidor',[
+'Reload every plugin file']='Recarrega todos os arquivos de plugin',[
+'Remove a plugin']='Remove um plugin',['Remove all baseplates']=
+'Remove todas as baseplates',['Remove all clothing']='Remove todas as roupas',[
+'Remove all fog from the game']='Remove toda a n\u{e9}voa do jogo',[
+'Remove all in-world lights']='Remove todas as luzes do mundo',[
+'Remove all textures/decals from workspace parts']=
+'Remove todas as texturas/decalques das partes do workspace',[
+'Remove all worn accessories']='Remove todos os acess\u{f3}rios usados',[
+'Remove attach weld']='Remove a solda de anexo',['Remove gravity (float)']=
+'Remove a gravidade (flutuar)',['Remove jump cooldown in games']=
+'Remove o cooldown de pulo nos jogos',['Remove the float platform']=
+'Remove a plataforma flutuante',['Remove the teleport tool']=
+'Remove a ferramenta de teleporte',['Remove your accessories']=
+'Remove seus acess\u{f3}rios',['Remove your attached light']=
+'Remove sua luz presa',['Replace the skybox with an image ID or link']=
+'Substitui o skybox por um ID ou link de imagem',[
+'Reset camera to your character']='Reseta a c\u{e2}mera para o seu personagem',[
+'Reset voice chat listener']='Reseta o ouvinte do chat de voz',[
+'Respawn and return to the same spot']='Renasce e volta para o mesmo lugar',[
+"Respawn at the game's spawn again"]='Renasce no spawn do jogo novamente',[
+'Respawn where you are standing now']='Renasce onde voc\u{ea} est\u{e1} agora',[
+'Respawn your character']='Renasce seu personagem',[
+"Restore a player's character"]='Restaura o personagem de um jogador',[
+'Restore camera from InvisiCam']='Restaura a c\u{e2}mera do InvisiCam',[
+'Restore collision']='Restaura a colis\u{e3}o',['Restore default gravity']=
+'Restaura a gravidade padr\u{e3}o',['Restore fog']='Restaura a n\u{e9}voa',[
+'Restore graphics after antilag']=
+'Restaura os gr\u{e1}ficos ap\u{f3}s o antilag',['Restore nilled character']=
+'Restaura o personagem anulado',['Restore original lighting']=
+'Restaura a ilumina\u{e7}\u{e3}o original',['Restore original materials']=
+'Restaura os materiais originais',['Restore player hitboxes']=
+'Restaura as hitboxes dos jogadores',['Restore player visibility']=
+'Restaura a visibilidade dos jogadores',['Restore removed accessories']=
+'Restaura os acess\u{f3}rios removidos',['Restore removed lights']=
+'Restaura as luzes removidas',['Restore textures removed by untexturebp']=
+'Restaura texturas removidas pelo untexturebp',['Restore the original skybox']=
+'Restaura o skybox original',['Restore tool to original size']=
+'Restaura a ferramenta ao tamanho original',['Restore walk animation']=
+'Restaura a anima\u{e7}\u{e3}o de andar',['Restore walk/run animation']=
+'Restaura a anima\u{e7}\u{e3}o de andar/correr',['Resume the paused song']=
+'Continua a m\u{fa}sica pausada',['Revoke friendship']='Desfaz a amizade',[
+"Ride on player's back"]='Monta nas costas do jogador',[
+[[Ride on player's back - weld method. Do not use on shitty executors.]] ]=
+'Monta nas costas do jogador - m\u{e9}todo solda. N\u{e3}o use em executors ruins.'
+,['Run VC bypasser v2']='Roda o bypass de voz v2',[
+'Save current position as a named waypoint']=
+'Salva a posi\u{e7}\u{e3}o atual como um waypoint com nome',[
+'Save/load/list/delete profiles']='Salva/carrega/lista/apaga perfis',[
+'See through walls (InvisiCam mode)']=
+'V\u{ea} atrav\u{e9}s das paredes (modo InvisiCam)',[
+'See your saved waypoints and go to them']=
+'Mostra seus waypoints salvos e vai at\u{e9} eles',['Send friend request']=
+'Envia pedido de amizade',['Serverhop to server with FEWEST players']=
+'Troca para o servidor com MENOS jogadores',[
+'Serverhop to server with MOST players']=
+'Troca para o servidor com MAIS jogadores',[
+'Set all ProximityPrompt MaxActivationDistance to huge']=
+[[Define a MaxActivationDistance de todos os ProximityPrompts para enorme]],[
+'Set all parts to Plastic (FPS boost)']=
+'Muda todas as partes para Pl\u{e1}stico (mais FPS)',['Set field of view']=
+'Define o campo de vis\u{e3}o',['Set fly speed (default 1)']=
+'Define a velocidade de voo (padr\u{e3}o 1)',['Set freecam nav speed']=
+'Define a velocidade de navega\u{e7}\u{e3}o da freecam',[
+'Set humanoid hip height']='Define a altura do quadril do humanoid',[
+'Set jump power']='Define a for\u{e7}a do pulo',['Set lighting brightness']=
+'Define o brilho da ilumina\u{e7}\u{e3}o',['Set lighting exposure/gamma']=
+'Define a exposi\u{e7}\u{e3}o/gama da ilumina\u{e7}\u{e3}o',['Set lighting time'
+]='Define o hor\u{e1}rio da ilumina\u{e7}\u{e3}o',['Set master volume (0-10)']=
+'Define o volume master (0-10)',['Set max camera zoom distance']=
+'Define a dist\u{e2}ncia m\u{e1}xima de zoom da c\u{e2}mera',[
+'Set the steepest slope you can walk up']=
+'Define a inclina\u{e7}\u{e3}o m\u{e1}xima que voc\u{ea} consegue subir',[
+'Set time to day']='Define o hor\u{e1}rio para dia',['Set time to night']=
+'Define o hor\u{e1}rio para noite',['Set tweengoto speed in studs per second']=
+'Define a velocidade do tweengoto em studs por segundo',['Set walk speed']=
+'Define a velocidade de caminhada',['Set workspace gravity']=
+'Define a gravidade do workspace',["Show a player's account age"]=
+'Mostra a idade da conta de um jogador',["Show a player's inventory on hover"]=
+'Mostra o invent\u{e1}rio do jogador ao passar o mouse',[
+'Show current framerate']='Mostra a taxa de quadros atual',['Show server info']=
+'Mostra informa\u{e7}\u{f5}es do servidor',["Show the game's interface again"]=
+'Mostra a interface do jogo novamente',['Show your current ping']=
+'Mostra seu ping atual',['Show your current position']=
+'Mostra sua posi\u{e7}\u{e3}o atual',['Sit and ice-slide with WASD']=
+'Senta e desliza no gelo com WASD',["Sit on a player's shoulder"]=
+'Senta no ombro de um jogador',[
+[[Sit on a player's shoulder - weld method. Do not use on shitty executors.]] ]=
+'Senta no ombro de um jogador - m\u{e9}todo solda. N\u{e3}o use em executors ruins.'
+,["Sit on player's head"]='Senta na cabe\u{e7}a do jogador',[
+[[Sit on player's head - weld method. Do not use on shitty executors.]] ]=
+'Senta na cabe\u{e7}a do jogador - m\u{e9}todo solda. N\u{e3}o use em executors ruins.'
+,['Skip to the next song']='Pula para a pr\u{f3}xima m\u{fa}sica',[
+'Spawn a platform beneath you (Q=down, E=up)']=
+'Cria uma plataforma embaixo de voc\u{ea} (Q=descer, E=subir)',[
+'Spawn platform under you']='Cria uma plataforma embaixo de voc\u{ea}',[
+'Spectate player camera']='Especta a c\u{e2}mera do jogador',[
+'Spin fling yourself']='Se arremessa girando',['Spin your character']=
+'Gira seu personagem',[
+[[Stand on head - weld method, jump to stop. Do not use on shitty executors.]] ]
+=
+'Fica de cabe\u{e7}a para baixo - m\u{e9}todo solda, pule para parar. N\u{e3}o use em executors ruins.'
+,["Stand on someone's head (jump to stop)"]=
+'Fica na cabe\u{e7}a de algu\u{e9}m (pule para parar)',['Stare at a player']=
+'Encara um jogador',['Stare at the closest player']=
+'Encara o jogador mais pr\u{f3}ximo',[
+'Start a fresh conversation with the assistant']=
+'Inicia uma nova conversa com o assistente',['Start acting like an NPC']=
+'Come\u{e7}a a agir como um NPC',['Start flying; optional speed']=
+'Come\u{e7}a a voar; velocidade opcional',['Stop acting like an NPC']=
+'Para de agir como um NPC',['Stop annoying']='Para de incomodar',[
+'Stop antivoid']='Para o antivoid',['Stop asseat']='Para o asseat',[
+'Stop asseat2 - weld method. Do not use on shitty executors.']=
+'Para o asseat2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Stop auto-grabbing tools']='Para de pegar ferramentas automaticamente',[
+'Stop autoclick']='Para o autoclick',['Stop autojump']='Para o autojump',[
+[[Stop backpack2 - weld method. Do not use on shitty executors.]] ]=
+'Para o backpack2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Stop bang2 - weld method. Do not use on shitty executors.']=
+'Para o bang2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Stop boosting voice chat volume']='Para de aumentar o volume do chat de voz',[
+'Stop carpet']='Para o carpet',['Stop click teleport']=
+'Para o teleporte por clique',['Stop current pathfinding route']=
+'Para a rota de pathfinding atual',['Stop drifting']='Para de derrapar',[
+'Stop driving the seat']='Para de dirigir o assento',['Stop facebang']=
+'Para o facebang',[
+[[Stop facebang2 - weld method. Do not use on shitty executors.]] ]=
+'Para o facebang2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Stop flinging']='Para de arremessar',['Stop flying']='Para de voar',[
+'Stop following player']='Para de seguir o jogador',[
+'Stop hatfly and restore your character']=
+'Para o hatfly e restaura seu personagem',[
+[[Stop headsit2 - weld method. Do not use on shitty executors.]] ]=
+'Para o headsit2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Stop headsitting']='Para de sentar na cabe\u{e7}a',['Stop headstand']=
+'Para a parada de cabe\u{e7}a',[
+[[Stop headstand2 - weld method. Do not use on shitty executors.]] ]=
+'Para o headstand2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Stop helicopter fly + anim']='Para o voo helic\u{f3}ptero + anima\u{e7}\u{e3}o'
+,['Stop loop deleting player']='Para o loop de deletar o jogador',[
+'Stop loop disabling effects']='Para o loop de desligar efeitos',[
+'Stop loop flinging']='Para o loop de arremessar',['Stop looping animation']=
+'Para a anima\u{e7}\u{e3}o em loop',['Stop looping jump power']=
+'Para o loop de for\u{e7}a do pulo',['Stop looping walkspeed']=
+'Para o loop de walkspeed',['Stop orbiting']='Para de orbitar',[
+'Stop riding back']='Para de montar nas costas',[
+[[Stop shouldersit2 - weld method. Do not use on shitty executors.]] ]=
+'Para o shouldersit2 - m\u{e9}todo solda. N\u{e3}o use em executors ruins.',[
+'Stop sitting on shoulder']='Para de sentar no ombro',['Stop spasm']=
+'Para o espasmo',['Stop spectating']='Para de espectar',['Stop spinning']=
+'Para de girar',['Stop stalking']='Para de perseguir',['Stop staring']=
+'Para de encarar',['Stop staring at closest']=
+'Para de encarar o mais pr\u{f3}ximo',['Stop suck']='Para o suck',[
+'Stop swimming']='Para de nadar',['Stop unlock camera']=
+'Para de desbloquear a c\u{e2}mera',['Stop walking to player']=
+'Para de andar at\u{e9} o jogador',[
+'Stop your character turning with the camera']=
+'Para seu personagem de girar com a c\u{e2}mera',['Suck a player']=
+'Suga um jogador (suck)',['Switch your team (client-side)']=
+'Troca de time (no cliente)',['Teleport around a player']=
+'Teleporta ao redor de um jogador',['Teleport to a saved waypoint']=
+'Teleporta para um waypoint salvo',['Teleport to mouse (F key)']=
+'Teleporta para o mouse (tecla F)',['Teleport to player']=
+'Teleporta at\u{e9} o jogador',['Toggle a command on/off the auto-run list']=
+'Alterna um comando na lista de execu\u{e7}\u{e3}o autom\u{e1}tica',[
+'Toggle float on/off']='Alterna flutuar ligado/desligado',['Toggle fly on/off']=
+'Alterna voar ligado/desligado',['Toggle god mode for Natural Disaster Survival'
+]='Alterna modo deus para Natural Disaster Survival',['Toggle noclip on/off']=
+'Alterna noclip ligado/desligado',['Toggle wall top teleport']=
+'Alterna o teleporte para o topo de paredes',['Turn 3D rendering back on']=
+'Liga a renderiza\u{e7}\u{e3}o 3D novamente',[
+'Turn 3D rendering off to save FPS']=
+'Desliga a renderiza\u{e7}\u{e3}o 3D para economizar FPS',[
+'Turn into a hamster ball']='Vira uma bola de hamster',[
+'Unanchor your character']='Desancora seu personagem',['Unequip all held tools']
+='Desequipa todas as ferramentas na m\u{e3}o',['Unfreeze all players']=
+'Descongela todos os jogadores',['Unfreeze yourself']='Descongela voc\u{ea}',[
+'Unlock looped brightness']='Destrava o brilho em loop',['Unlock looped gamma']=
+'Destrava o gama em loop',['Unlock the camera from first person']=
+'Destrava a c\u{e2}mera da primeira pessoa',['Unmute a player in your chat']=
+'Desmuta um jogador no seu chat',['Unmute all voice chat']=
+'Desmuta todo o chat de voz',['Unmute player voice chat']=
+'Desmuta o chat de voz do jogador',['Walk on air (Space to go up)']=
+'Anda no ar (Espa\u{e7}o para subir)',['Walk through walls']='Atravessa paredes'
+,['Walk toward player']='Anda at\u{e9} o jogador',['Walk with sit animation']=
+'Anda com a anima\u{e7}\u{e3}o de sentar',['Wear a hat/accessory by asset ID']=
+'Veste um chap\u{e9}u/acess\u{f3}rio pelo ID do asset',[
+"Wear any player's avatar"]='Veste o avatar de qualquer jogador',[
+'Weld yourself to a player']='Solda voc\u{ea} a um jogador',[
+'Whisper to a player in chat']='Sussurra para um jogador no chat',[
+'repeat last command']='repete o \u{fa}ltimo comando',['No description']=
+'Sem descri\u{e7}\u{e3}o'}local MONTHS={january='janeiro',february='fevereiro',
+march='mar\u{e7}o',april='abril',may='maio',june='junho',july='julho',august=
+'agosto',september='setembro',october='outubro',november='novembro',december=
+'dezembro'}local WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu='Qui',Fri='Sex',Sat
+='S\u{e1}b',Sun='Dom'}local function translate(text)if type(text)~='string'or
+text==''then return text end if lang~='pt'then return text end local hit=DICT[
+text]if hit then return hit end local name=text:match('^Welcome back, (.+)$')if
+name then return'Bem-vindo de volta, '..name end local welcome=text:match(
 '^Welcome, (.+)$')if welcome then return'Bem-vindo, '..welcome end local place=
 text:match('^Place (%d+)$')if place then return'Lugar '..place end local by=text
 :match('^By (.+)$')if by then return'Por '..by end local month,year=text:match(
@@ -4284,17 +4680,20 @@ lift then return end local down=false b.MouseButton1Down:Connect(function()down=
 true tween(lift,CHIP_DOWN,{BackgroundTransparency=0.88})end)b.MouseButton1Up:
 Connect(function()if not down then return end down=false tween(lift,CHIP_UP,{
 BackgroundTransparency=0.95})end)b.MouseLeave:Connect(function()down=false end)
-end local refreshList for n,cat in CATS do local w=textService:GetTextSize(cat[2
-],12,Enum.Font.GothamBold,Vector2.new(200,30)).X+24 local b=kit.softButton(
-catBar,0,0,w,28,function()category=cat[1]paintCats(true)refreshList()end,nil,14,
-true)b.LayoutOrder=n local paper=createInstance('Frame',{Parent=b,Name='Paper',
-Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(242,242,244),
-BackgroundTransparency=1,BorderSizePixel=0,ZIndex=21})createInstance('UICorner',
-{Parent=paper,CornerRadius=UDim.new(0,14)})pressGlow(b)local l=kit.text(b,cat[2]
-,Enum.Font.GothamBold,12,C.TEXT,0,0,w,28,Enum.TextXAlignment.Center)l.ZIndex=22
-catButtons[cat[1] ]={button=b,label=l,paper=paper}end paintCats(false)
-local function query()return(box.Text:match('^%s*(%S*)')or''):lower()end local P
-={path='Yunk/pinned_cmds.json'}P.set=type(_G._nv_pinnedCmds)=='table'and _G.
+end local refreshList for n,cat in CATS do local catLabel=cat[2]local
+catTranslated=(_G._nv_i18n and _G._nv_i18n.t(catLabel))or catLabel local w=math.
+max(textService:GetTextSize(catLabel,12,Enum.Font.GothamBold,Vector2.new(300,30)
+).X,textService:GetTextSize(catTranslated,12,Enum.Font.GothamBold,Vector2.new(
+300,30)).X)+24 local b=kit.softButton(catBar,0,0,w,28,function()category=cat[1]
+paintCats(true)refreshList()end,nil,14,true)b.LayoutOrder=n local paper=
+createInstance('Frame',{Parent=b,Name='Paper',Size=UDim2.fromScale(1,1),
+BackgroundColor3=Color3.fromRGB(242,242,244),BackgroundTransparency=1,
+BorderSizePixel=0,ZIndex=21})createInstance('UICorner',{Parent=paper,
+CornerRadius=UDim.new(0,14)})pressGlow(b)local l=kit.text(b,cat[2],Enum.Font.
+GothamBold,12,C.TEXT,0,0,w,28,Enum.TextXAlignment.Center)l.ZIndex=22 catButtons[
+cat[1] ]={button=b,label=l,paper=paper}end paintCats(false)local function query(
+)return(box.Text:match('^%s*(%S*)')or''):lower()end local P={path=
+'Yunk/pinned_cmds.json'}P.set=type(_G._nv_pinnedCmds)=='table'and _G.
 _nv_pinnedCmds or{}_G._nv_pinnedCmds=P.set function P.load()pcall(function()if
 not(isfile and isfile(P.path))then return end local hs=game:GetService(
 'HttpService')local ok,data=pcall(hs.JSONDecode,hs,readfile(P.path))if ok and
