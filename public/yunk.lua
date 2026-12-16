@@ -257,14 +257,132 @@ applying=false local DICT={['Home']='In\u{ed}cio',['Commands']='Comandos',[
 'Pick a song from your library']='Escolha uma m\u{fa}sica',['Run']='Executar',[
 'Loaded']='Carregado',['Link copied']='Link copiado',['Copied to clipboard']=
 'Copiado para a \u{e1}rea de transfer\u{ea}ncia',['Saved to your library']=
-'Salvo na sua biblioteca'}local MONTHS={january='janeiro',february='fevereiro',
-march='mar\u{e7}o',april='abril',may='maio',june='junho',july='julho',august=
-'agosto',september='setembro',october='outubro',november='novembro',december=
-'dezembro'}local WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu='Qui',Fri='Sex',Sat
-='S\u{e1}b',Sun='Dom'}local function translate(text)if type(text)~='string'or
-text==''then return text end if lang~='pt'then return text end local hit=DICT[
-text]if hit then return hit end local name=text:match('^Welcome back, (.+)$')if
-name then return'Bem-vindo de volta, '..name end local welcome=text:match(
+'Salvo na sua biblioteca',['Switch the interface between Portuguese and English'
+]='Alterna a interface entre Portugu\u{ea}s e Ingl\u{ea}s',['Chat & Identity']=
+'Chat e Identidade',['Load Yunk again after a teleport']=
+'Carregar o Yunk novamente ap\u{f3}s um teleporte',[
+'Saves windows open such as reanim, vcb, across sessions.']=
+'Salva janelas abertas como reanim e vcb entre sess\u{f5}es.',['Low graphics']=
+'Gr\u{e1}ficos baixos',['Trade visuals for FPS, undone when off']=
+'Troca visual por FPS, desfeito ao desligar',[
+'Lower FPS while the game is unfocused']=
+'Reduz o FPS quando o jogo est\u{e1} desfocado',['Type a command from anywhere']
+='Digite um comando de qualquer lugar',[
+'Colors Yunk. A song still tints it while it plays.']=
+'Colore o Yunk. Uma m\u{fa}sica ainda tinge o tema enquanto toca.',[
+[[Type a request in the command bar and it answers in the Island. Uses your own key.]]
+]=
+'Digite um pedido na barra de comandos e ele responde na Ilha. Usa sua pr\u{f3}pria chave.'
+,[
+[[From your provider's developer page. Kept in Yunk/assistant.json on this device only.]]
+]=
+'Da p\u{e1}gina do desenvolvedor do seu provedor. Guardada s\u{f3} em Yunk/assistant.json neste dispositivo.'
+,['Paste your key']='Cole sua chave',['Model']='Modelo',[
+'The model id exactly as your provider writes it.']=
+'O id do modelo exatamente como seu provedor escreve.',['Model id']=
+'Id do modelo',[
+[[Only for Custom. Any OpenAI-style endpoint, https or localhost.]] ]=
+'S\u{f3} para Personalizado. Qualquer endpoint estilo OpenAI, https ou localhost.'
+,['Run code without asking']='Executar c\u{f3}digo sem perguntar',[
+[[Lets the agent run its own checks, clicks and the Cobalt remote spy without a tap each time.]]
+]=
+'Deixa o agente rodar verifica\u{e7}\u{f5}es, cliques e o remote spy Cobalt sem um toque toda vez.'
+,['Suggested scripts']='Scripts sugeridos',[
+[[Shows scripts made for the game you join. Nothing runs unless you pick it.]] ]
+=
+'Mostra scripts feitos para o jogo que voc\u{ea} entrou. Nada roda sem voc\u{ea} escolher.'
+,['Web access']='Acesso \u{e0} web',[
+'Lets the agent search the web and read pages.']=
+'Deixa o agente pesquisar na web e ler p\u{e1}ginas.',['Your instructions']=
+'Suas instru\u{e7}\u{f5}es',[
+[[Anything the agent should always keep in mind, such as how you like scripts written.]]
+]=
+'Qualquer coisa que o agente deva sempre lembrar, como voc\u{ea} prefere que os scripts sejam escritos.'
+,['For example: keep answers short']='Por exemplo: respostas curtas',[
+[[Move tabs, hide the ones you skip, and pin the one Yunk opens on. Keys 1 to 7 switch tabs.]]
+]=
+'Mova as abas, oculte as que voc\u{ea} pula e fixe a que o Yunk abre. As teclas 1 a 7 trocam de aba.'
+,['Panels']='Pain\u{e9}is',[
+'Pick a tab, then switch off the panels you do not use.']=
+'Escolha uma aba e desligue os pain\u{e9}is que voc\u{ea} n\u{e3}o usa.',[
+'Replay intro']='Rever introdu\u{e7}\u{e3}o',['Watch the welcome tour again']=
+'Ver o tour de boas-vindas novamente',['Replay']='Rever',["What's new"]=
+'Novidades',['See what changed in each Yunk update']=
+'Veja o que mudou em cada atualiza\u{e7}\u{e3}o do Yunk',[
+'Paste an image id or link. Leave empty to show the game.']=
+[[Cole um id ou link de imagem. Deixe vazio para mostrar o jogo.]],[
+'Image id or https link']='Id da imagem ou link https',['See-through']=
+'Transpar\u{ea}ncia',['How much of the game shows through the wallpaper']=
+'Quanto do jogo aparece atrav\u{e9}s do papel de parede',[
+'See-through top buttons']='Transpar\u{ea}ncia dos bot\u{f5}es superiores',[
+"Fade the backing behind Roblox's top bar buttons"]=
+'Esmaece o fundo atr\u{e1}s dos bot\u{f5}es da barra superior da Roblox',[
+'Yunk logo']='Logo do Yunk',['Replace the Roblox logo in the top bar']=
+'Substitui o logo da Roblox na barra superior',[
+'Double-click the strip for a gradient']=
+'Clique duas vezes na faixa para um gradiente',['Menu opacity']=
+'Opacidade do menu',['How solid the K menu is. Text stays fully visible.']=
+'Qu\u{e3}o s\u{f3}lido \u{e9} o menu K. O texto continua totalmente vis\u{ed}vel.'
+,['Pop-out opacity']='Opacidade dos pop-outs',[
+'How solid pop-outs and notifications are']=
+'Qu\u{e3}o s\u{f3}lidos s\u{e3}o os pop-outs e as notifica\u{e7}\u{f5}es',[
+'Immersive music']='M\u{fa}sica imersiva',[
+'Tint the menu with the song cover when no theme is set']=
+'Tinge o menu com a capa da m\u{fa}sica quando nenhum tema est\u{e1} definido',[
+'Island position']='Posi\u{e7}\u{e3}o da Ilha',[
+'Dock the Island to the top or left']='Fixar a Ilha no topo ou na esquerda',[
+'Top']='Topo',['Left']='Esquerda',['Music source']='Fonte de m\u{fa}sica',[
+'Play music from']='Tocar m\u{fa}sica pelo',['Spotify account']=
+'Conta do Spotify',['Needs Spotify Premium']='Precisa de Spotify Premium',[
+'Apple Music helper']='Assistente do Apple Music',[
+'Copies the command to run in Terminal on your Mac']=
+'Copia o comando para rodar no Terminal do seu Mac',['Setup guide']=
+'Guia de configura\u{e7}\u{e3}o',[
+'Steps and what the helper does, at yunk.pro/applemusic']=
+'Passos e o que o assistente faz, em yunk.pro/applemusic',[
+'Spotify needs Premium, Apple Music needs a Mac']=
+'Spotify precisa de Premium, Apple Music precisa de um Mac',['Hide Nametags']=
+'Ocultar nametags',['Anti-Spam Bot']='Bot anti-spam',['Spam Notifications']=
+'Notifica\u{e7}\u{f5}es de spam',['Spatial Shield']='Escudo espacial',[
+'KEYBINDS']='ATALHOS',['SPOOFER']='SPOOFER',['NAMETAGS']='NAMETAGS',[
+'CHAT SAFETY']='SEGURAN\u{c7}A DO CHAT',['WEBHOOK LOGGING']=
+'REGISTRO DE WEBHOOK',['Click the badge, then press any key.  Esc = cancel.']=
+'Clique no selo e pressione qualquer tecla. Esc = cancelar.',['Assistant']=
+'Assistente',['Display name']='Nome de exibi\u{e7}\u{e3}o',[
+'Shown instead of yours']='Mostrado no lugar do seu',['Username']=
+'Nome de usu\u{e1}rio',['Shown after the @']='Mostrado depois do @',[
+'Wear avatar']='Usar avatar',["Anyone's avatar, by username"]=
+'Avatar de qualquer pessoa, pelo nome de usu\u{e1}rio',['Verified badge']=
+'Selo verificado',['Show a verified check by your name']=
+'Mostrar um selo verificado no seu nome',[
+'Only you can see this. Leave empty to use your own.']=
+'S\u{f3} voc\u{ea} v\u{ea} isso. Deixe vazio para usar o seu.',[
+'Only you can see these changes.']=
+'S\u{f3} voc\u{ea} v\u{ea} essas mudan\u{e7}as.',['Save config']='Salvar perfil'
+,['Save layout']='Salvar layout',['Saved windows']='Janelas salvas',[
+[[Saves where every widget sits and how big it is, on every tab.]] ]=
+'Salva onde cada widget fica e o tamanho dele em cada aba.',['Join webhook']=
+'Webhook de entrada',['Where join and leave posts go']=
+'Para onde v\u{e3}o os posts de entrada e sa\u{ed}da',['Where chat messages go']
+='Para onde v\u{e3}o as mensagens do chat',['Model']='Modelo',[
+'Reset to defaults']='Voltar ao padr\u{e3}o',['AK Admin emotes']=
+'Emotes AK Admin',['From custom_animations.json']='De custom_animations.json',[
+'From moist_config.json']='De moist_config.json',['From folders']='De pastas',[
+'From their customs folders']='Das pastas personalizadas deles',[
+'Imported emotes appear in the Custom tab.']=
+'Emotes importados aparecem na aba Personalizado.',['M7 emotes']='Emotes M7',[
+'Slate and Onyx emotes']='Emotes Slate e Onyx',['Imports']=
+'Importa\u{e7}\u{f5}es',['Tools']='Ferramentas',['Chat log']='Registro do chat',
+['Join log']='Registro de entradas',['Auto-exec on teleport']=
+'Auto-executar ao teleportar',['Reset to defaults']='Voltar ao padr\u{e3}o'}
+local MONTHS={january='janeiro',february='fevereiro',march='mar\u{e7}o',april=
+'abril',may='maio',june='junho',july='julho',august='agosto',september=
+'setembro',october='outubro',november='novembro',december='dezembro'}local
+WEEKDAYS={Mon='Seg',Tue='Ter',Wed='Qua',Thu='Qui',Fri='Sex',Sat='S\u{e1}b',Sun=
+'Dom'}local function translate(text)if type(text)~='string'or text==''then
+return text end if lang~='pt'then return text end local hit=DICT[text]if hit
+then return hit end local name=text:match('^Welcome back, (.+)$')if name then
+return'Bem-vindo de volta, '..name end local welcome=text:match(
 '^Welcome, (.+)$')if welcome then return'Bem-vindo, '..welcome end local place=
 text:match('^Place (%d+)$')if place then return'Lugar '..place end local by=text
 :match('^By (.+)$')if by then return'Por '..by end local month,year=text:match(
@@ -30373,17 +30491,23 @@ lp=players.LocalPlayer local SUBTLE=kit.SUBTLE local WHITE,INK=Color3.fromRGB(
 124)local quick=TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.
 Out)local catPan=TweenInfo.new(0.26,Enum.EasingStyle.Quint,Enum.EasingDirection.
 Out)local uis=game:GetService('UserInputService')local textService=game:
-GetService('TextService')local deck={}_G._nv_decks[6]=deck kit.title(deck,
-'Settings','Make Yunk feel like yours')local SPECS=(function()local function
-respoof()if _G._nv_disableSpoof then _G._nv_disableSpoof()end if(_nvL.
-spoofEnabled or _nvL.spoofVerified)and _G._nv_enableSpoof then _G.
+GetService('TextService')local deck={}_G._nv_decks[6]=deck local function tr(
+text)local I=_G._nv_i18n return(I and type(text)=='string')and I.t(text)or text
+end kit.title(deck,'Settings','Make Yunk feel like yours')local SPECS=(function(
+)local function respoof()if _G._nv_disableSpoof then _G._nv_disableSpoof()end if
+(_nvL.spoofEnabled or _nvL.spoofVerified)and _G._nv_enableSpoof then _G.
 _nv_enableSpoof()end end local function flag(cat,group,label,desc,keys,get,set)
 return{cat=cat,group=group,kind='toggle',label=label,desc=desc,keys=keys,get=get
-,set=set}end local list={{cat='General',group='Commands',kind='prefix',label=
-'Prefix',desc='Starts a chat command',keys='command chat',get=function()return
-_nvL.commandPrefix end,set=function(ch)_nvL.commandPrefix=ch _G.
-_nv_commandPrefix=ch saveSettings()end},{cat='Configs',group='Configs',kind=
-'layoutSave',label='Save config',desc='',keys=
+,set=set}end local list={{cat='General',group='Interface',kind='select',label=
+'Language',desc='Switch the interface between Portuguese and English',keys=
+'language idioma portuguese english pt br en translate',options=function()return
+{{'en','English'},{'pt','Portugu\u{ea}s'}}end,get=function()return _G._nv_i18n
+and _G._nv_i18n.getLang()or'en'end,set=function(v)if _G._nv_i18n then _G.
+_nv_i18n.setLang(v=='pt'and'pt'or'en')end end},{cat='General',group='Commands',
+kind='prefix',label='Prefix',desc='Starts a chat command',keys='command chat',
+get=function()return _nvL.commandPrefix end,set=function(ch)_nvL.commandPrefix=
+ch _G._nv_commandPrefix=ch saveSettings()end},{cat='Configs',group='Configs',
+kind='layoutSave',label='Save config',desc='',keys=
 'config preset save aimbot values settings loadout',api=function()return _G.
 _nv_configs end,placeholder='Name this config'},{cat='Configs',group=
 'Saved configs',kind='layoutList',label='Saved configs',desc='',keys=
@@ -30787,7 +30911,7 @@ build.switch(parent,on)local set=_G._nv_switch(parent,on,{position=UDim2.new(1,-
 12,0.5,0),z=22})return function(v)set(v,true)end end local GAP=16 function build
 .labelW(controlLeft)return controlLeft-GAP-14 end function build.height(spec,
 labelW,compact)if compact then return COMPACT_H end local d=spec.desc or''if d==
-''then return ROW_H end local th=textService:GetTextSize(d,11,Enum.Font.
+''then return ROW_H end local th=textService:GetTextSize(tr(d),11,Enum.Font.
 GothamMedium,Vector2.new(math.max(1,labelW),1000)).Y local lines=math.clamp(math
 .ceil(th/14-0.05),1,3)return ROW_H+(lines-1)*14 end function build.row(parent,
 spec,x,y,w,h,labelW,clickable,compact,wrap)local row=createInstance(clickable
@@ -30898,7 +31022,7 @@ sync()local on=spec.get()==true paint(on)hit.Visible=on if descLbl then descLbl.
 Visible=not on end end build.live(row,sync)sync()return h end function kinds.
 slider(parent,spec,x,y,W,compact)local VW=52 local lw=W-28-VW-8 local text=
 compact and setmetatable({desc=''},{__index=spec})or spec local dh=0 if(text.
-desc or'')~=''then local th=textService:GetTextSize(text.desc,11,Enum.Font.
+desc or'')~=''then local th=textService:GetTextSize(tr(text.desc),11,Enum.Font.
 GothamMedium,Vector2.new(lw,1000)).Y dh=math.clamp(math.ceil(th/14-0.05),1,3)*14
 end local sy=dh>0 and 30+dh+15 or 41 local h=sy+18 local row,desc=build.row(
 parent,text,x,y,W,h,lw,false,false)if desc then desc.Size=UDim2.fromOffset(lw,
@@ -31005,18 +31129,18 @@ function()if spec.get()~=opt[1]then commit(spec,opt[1])end end)cx+=w+6 end build
 end return h end function kinds.text(parent,spec,x,y,W,compact)if spec.wide and
 not compact then local row=build.row(parent,spec,x,y,W,92,W-28,false)build.
 field(row,spec,14,50,W-28)return 92 end local h=compact and COMPACT_H or ROW_H
-local words=math.max(textService:GetTextSize(spec.label,13,Enum.Font.GothamBold,
-Vector2.new(1e4,1e4)).X,compact and 0 or textService:GetTextSize(spec.desc or'',
-11,Enum.Font.GothamMedium,Vector2.new(1e4,1e4)).X)local w=math.clamp(W-42-math.
-ceil(words),92,spec.boxW or 128)local lw=build.labelW(W-12-w)h=build.height(spec
-,lw,compact)local row=build.row(parent,spec,x,y,W,h,lw,false,compact,true)build.
-field(row,spec,W-12-w,(h-30)/2,w)return h end function kinds.prefix(parent,spec,
-x,y,W,compact)local lw=build.labelW(W-104)local h=build.height(spec,lw,compact)
-local row=build.row(parent,spec,x,y,W,h,lw,true,compact,true)local pill=build.
-tile(row,W-12-92,(h-28)/2,92,28,14)pill.ZIndex=22 local g=pill:
-FindFirstChildOfClass('UIGradient')local label=kit.text(pill,tostring(spec.get()
-or''),Enum.Font.GothamBold,13,C.TEXT,0,0,92,28,Enum.TextXAlignment.Center)label.
-ZIndex=23 local catcher=createInstance('TextBox',{Parent=row,Name=
+local words=math.max(textService:GetTextSize(tr(spec.label),13,Enum.Font.
+GothamBold,Vector2.new(1e4,1e4)).X,compact and 0 or textService:GetTextSize(tr(
+spec.desc or''),11,Enum.Font.GothamMedium,Vector2.new(1e4,1e4)).X)local w=math.
+clamp(W-42-math.ceil(words),92,spec.boxW or 128)local lw=build.labelW(W-12-w)h=
+build.height(spec,lw,compact)local row=build.row(parent,spec,x,y,W,h,lw,false,
+compact,true)build.field(row,spec,W-12-w,(h-30)/2,w)return h end function kinds.
+prefix(parent,spec,x,y,W,compact)local lw=build.labelW(W-104)local h=build.
+height(spec,lw,compact)local row=build.row(parent,spec,x,y,W,h,lw,true,compact,
+true)local pill=build.tile(row,W-12-92,(h-28)/2,92,28,14)pill.ZIndex=22 local g=
+pill:FindFirstChildOfClass('UIGradient')local label=kit.text(pill,tostring(spec.
+get()or''),Enum.Font.GothamBold,13,C.TEXT,0,0,92,28,Enum.TextXAlignment.Center)
+label.ZIndex=23 local catcher=createInstance('TextBox',{Parent=row,Name=
 'PrefixCatcher',Text='',BackgroundTransparency=1,TextTransparency=1,
 BorderSizePixel=0,Size=UDim2.fromOffset(1,1),ClearTextOnFocus=true,ZIndex=1})
 local listening=false local function look()g.Enabled=not listening pill.

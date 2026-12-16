@@ -25,6 +25,10 @@ local tween = env.tween
  local textService = game:GetService("TextService")
  local deck = {}
  _G._nv_decks[6] = deck
+ local function tr(text)
+  local I = _G._nv_i18n
+  return (I and type(text) == "string") and I.t(text) or text
+ end
  kit.title(deck, "Settings", "Make Yunk feel like yours")
 
  local SPECS = (function()
@@ -36,6 +40,10 @@ local tween = env.tween
    return {cat = cat, group = group, kind = "toggle", label = label, desc = desc, keys = keys, get = get, set = set}
   end
   local list = {
+   {cat = "General", group = "Interface", kind = "select", label = "Language", desc = "Switch the interface between Portuguese and English", keys = "language idioma portuguese english pt br en translate",
+    options = function() return {{"en", "English"}, {"pt", "Português"}} end,
+    get = function() return _G._nv_i18n and _G._nv_i18n.getLang() or "en" end,
+    set = function(v) if _G._nv_i18n then _G._nv_i18n.setLang(v == "pt" and "pt" or "en") end end},
    {cat = "General", group = "Commands", kind = "prefix", label = "Prefix", desc = "Starts a chat command", keys = "command chat",
     get = function() return _nvL.commandPrefix end,
     set = function(ch) _nvL.commandPrefix = ch; _G._nv_commandPrefix = ch; saveSettings() end},
@@ -582,7 +590,7 @@ local tween = env.tween
   if compact then return COMPACT_H end
   local d = spec.desc or ""
   if d == "" then return ROW_H end
-  local th = textService:GetTextSize(d, 11, Enum.Font.GothamMedium, Vector2.new(math.max(1, labelW), 1000)).Y
+  local th = textService:GetTextSize(tr(d), 11, Enum.Font.GothamMedium, Vector2.new(math.max(1, labelW), 1000)).Y
   local lines = math.clamp(math.ceil(th / 14 - 0.05), 1, 3)
   return ROW_H + (lines - 1) * 14
  end
@@ -841,7 +849,7 @@ local tween = env.tween
   local text = compact and setmetatable({desc = ""}, {__index = spec}) or spec
   local dh = 0
   if (text.desc or "") ~= "" then
-   local th = textService:GetTextSize(text.desc, 11, Enum.Font.GothamMedium, Vector2.new(lw, 1000)).Y
+   local th = textService:GetTextSize(tr(text.desc), 11, Enum.Font.GothamMedium, Vector2.new(lw, 1000)).Y
    dh = math.clamp(math.ceil(th / 14 - 0.05), 1, 3) * 14
   end
   local sy = dh > 0 and 30 + dh + 15 or 41
@@ -1098,8 +1106,8 @@ local tween = env.tween
    return 92
   end
   local h = compact and COMPACT_H or ROW_H
-  local words = math.max(textService:GetTextSize(spec.label, 13, Enum.Font.GothamBold, Vector2.new(1e4, 1e4)).X,
-   compact and 0 or textService:GetTextSize(spec.desc or "", 11, Enum.Font.GothamMedium, Vector2.new(1e4, 1e4)).X)
+  local words = math.max(textService:GetTextSize(tr(spec.label), 13, Enum.Font.GothamBold, Vector2.new(1e4, 1e4)).X,
+   compact and 0 or textService:GetTextSize(tr(spec.desc or ""), 11, Enum.Font.GothamMedium, Vector2.new(1e4, 1e4)).X)
   local w = math.clamp(W - 42 - math.ceil(words), 92, spec.boxW or 128)
   local lw = build.labelW(W - 12 - w)
   h = build.height(spec, lw, compact)
